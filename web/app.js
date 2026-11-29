@@ -116,17 +116,29 @@ function pasaBusqueda(a) {
 
 function grupos(apps) {
   const visibles = apps.filter((a) => pasaFiltro(a) && pasaBusqueda(a));
+  // En «Instaladas» van todas juntas en un solo bloque (en el orden elegido), sin separarlas por
+  // colección: es la lista de lo que ya está en el PC.
+  if (ui.filtro === "instaladas") {
+    const juntas = ordenar(visibles);
+    return juntas.length ? [{ id: "instaladas", nombre: t("filtro.instaladas"), apps: juntas }] : [];
+  }
   if (ui.orden === "suite") {
     return ui.estado.categorias
       .map((c) => ({ id: c.id, nombre: c.nombre, apps: visibles.filter((a) => a.categoria === c.id) }))
       .concat([{ id: "otras", nombre: t("grupo.otras"), apps: visibles.filter((a) => !ui.estado.categorias.some((c) => c.id === a.categoria)) }])
       .filter((g) => g.apps.length);
   }
-  const ordenadas = [...visibles];
+  const ordenadas = ordenar(visibles);
+  return ordenadas.length ? [{ id: "todas", nombre: t("grupo.todas"), apps: ordenadas }] : [];
+}
+
+// ordenar aplica el orden elegido; «Orden de la suite» deja el del catálogo.
+function ordenar(apps) {
+  const ordenadas = [...apps];
   if (ui.orden === "nombre") ordenadas.sort((a, b) => (a.nombre + a.sufijo).localeCompare(b.nombre + b.sufijo, localeActual()));
   if (ui.orden === "recientes") ordenadas.sort((a, b) => new Date(b.ultima?.fecha || 0) - new Date(a.ultima?.fecha || 0));
   if (ui.orden === "estado") ordenadas.sort((a, b) => ORDEN_ESTADO[a.estado] - ORDEN_ESTADO[b.estado]);
-  return ordenadas.length ? [{ id: "todas", nombre: t("grupo.todas"), apps: ordenadas }] : [];
+  return ordenadas;
 }
 
 /* ---------------- Piezas comunes ---------------- */
@@ -137,7 +149,9 @@ function iconoApp(a) {
   const caja = el("div", { class: "icono-app", "data-id": a.id, style: { background: `linear-gradient(145deg, ${a.color}, ${tintaOscura(a.color)})`, color: textoSobre(a.color) } });
   caja.textContent = a.nombre.slice(0, 1).toUpperCase();
   if (a.icono) {
-    const img = el("img", { src: a.icono, alt: "", decoding: "async", onerror: () => img.remove(), onload: () => { caja.textContent = ""; caja.append(img); caja.classList.add("con-imagen"); } });
+    const poner = () => { caja.textContent = ""; caja.append(img); caja.classList.add("con-imagen"); };
+    const img = el("img", { src: a.icono, alt: "", decoding: "async", onerror: () => img.remove(), onload: poner });
+    if (img.complete && img.naturalWidth) poner();
   }
   return caja;
 }
@@ -415,6 +429,7 @@ function pintar() {
     ui.ultimoAviso = e.aviso.id;
   }
 
+  actualizarSelectores();
   pintarDetalles();
 }
 
@@ -435,6 +450,144 @@ async function refrescar() {
   }
   temporizador = setTimeout(refrescar, ocupado ? 700 : 10000);
 }
+
+/* ---------------- Selectores al estilo macOS ----------------
+   La lista que despliega un <select> la dibuja Windows y no acepta estilos. Cada selector queda
+   en la página (guarda el valor y avisa con «change», así sus funciones no cambian), pero se
+   muestra un botón propio que abre un menú como los de macOS: redondeado, translúcido, con ✓ en
+   la opción elegida y la fila en azul al pasar. Con teclado: flechas, Enter, Escape, Inicio y Fin. */
+
+let selectorAbierto = null; // { select, boton, lista, activo }
+
+function mejorarSelector(select) {
+  const caja = select.closest(".selector");
+  caja.classList.add("mejorado");
+  select.tabIndex = -1;
+  select.setAttribute("aria-hidden", "true");
+  const boton = el("button", { type: "button", class: "selector-boton", "aria-haspopup": "listbox", "aria-expanded": "false" },
+    el("span", { class: "selector-texto" }),
+    el("span", { class: "selector-flechas", "aria-hidden": "true" }));
+  boton.addEventListener("click", () => (selectorAbierto?.select === select ? cerrarSelector(true) : abrirSelector(select, boton)));
+  boton.addEventListener("keydown", (ev) => {
+    if (["ArrowDown", "ArrowUp", "Enter", " "].includes(ev.key) && !selectorAbierto) { ev.preventDefault(); abrirSelector(select, boton); }
+  });
+  caja.append(boton);
+  select._boton = boton;
+  select.addEventListener("change", () => actualizarSelector(select));
+  actualizarSelector(select);
+}
+
+// El botón muestra la opción elegida y lleva el nombre del selector para los lectores de pantalla.
+function actualizarSelector(select) {
+  const b = select._boton;
+  if (!b) return;
+  b.querySelector(".selector-texto").textContent = select.selectedOptions[0]?.textContent || "";
+  const nombre = select.getAttribute("aria-label") || document.querySelector(`label[for="${select.id}"] span`)?.textContent || "";
+  b.setAttribute("aria-label", `${nombre}: ${select.selectedOptions[0]?.textContent || ""}`);
+}
+const actualizarSelectores = () => $$(".selector.mejorado select").forEach(actualizarSelector);
+
+function abrirSelector(select, boton) {
+  cerrarSelector(false);
+  cerrarMenu();
+  const lista = el("div", { class: "lista-selector", role: "listbox", "aria-label": select.getAttribute("aria-label") || "" },
+    [...select.options].map((o, i) => el("button", {
+      type: "button", role: "option", class: "opcion" + (o.selected ? " elegida" : ""), "aria-selected": String(o.selected), tabindex: "-1",
+      "data-i": i, onclick: () => elegirOpcion(i),
+      onmousemove: () => marcarOpcion(i),
+    }, el("span", { class: "marca-opcion", "aria-hidden": "true" }), el("span", { text: o.textContent }))));
+  document.body.append(lista);
+  // Debajo del botón, alineada a su izquierda; si no cabe abajo, se abre hacia arriba.
+  const r = boton.getBoundingClientRect();
+  const ancho = Math.max(lista.offsetWidth, r.width);
+  lista.style.minWidth = `${Math.round(r.width)}px`;
+  lista.style.left = `${Math.round(Math.min(r.left, innerWidth - ancho - 8))}px`;
+  const alto = lista.offsetHeight;
+  lista.style.top = `${Math.round(r.bottom + 6 + alto > innerHeight - 8 ? r.top - alto - 6 : r.bottom + 6)}px`;
+  boton.setAttribute("aria-expanded", "true");
+  boton.classList.add("abierto");
+  selectorAbierto = { select, boton, lista, activo: -1 };
+  marcarOpcion(Math.max(0, select.selectedIndex));
+
+}
+
+function marcarOpcion(i) {
+  if (!selectorAbierto) return;
+  const opciones = selectorAbierto.lista.querySelectorAll(".opcion");
+  opciones.forEach((o, j) => o.classList.toggle("activa", j === i));
+  selectorAbierto.activo = i;
+  opciones[i]?.focus({ preventScroll: true });
+}
+
+function elegirOpcion(i) {
+  const { select } = selectorAbierto;
+  cerrarSelector(true);
+  if (select.selectedIndex !== i) {
+    select.selectedIndex = i;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+}
+
+function cerrarSelector(devolverFoco) {
+  if (!selectorAbierto) return;
+  const { boton, lista } = selectorAbierto;
+  selectorAbierto = null;
+  lista.remove();
+  boton.setAttribute("aria-expanded", "false");
+  boton.classList.remove("abierto");
+  if (devolverFoco) boton.focus();
+}
+
+document.addEventListener("keydown", (ev) => {
+  if (!selectorAbierto) return;
+  const n = selectorAbierto.select.options.length;
+  const i = selectorAbierto.activo;
+  const teclas = {
+    ArrowDown: () => marcarOpcion((i + 1) % n),
+    ArrowUp: () => marcarOpcion((i - 1 + n) % n),
+    Home: () => marcarOpcion(0),
+    End: () => marcarOpcion(n - 1),
+    Enter: () => elegirOpcion(i),
+    " ": () => elegirOpcion(i),
+    Escape: () => cerrarSelector(true),
+    Tab: () => cerrarSelector(false),
+  };
+  if (teclas[ev.key]) {
+    if (ev.key !== "Tab") ev.preventDefault();
+    ev.stopImmediatePropagation();
+    teclas[ev.key]();
+  }
+}, true);
+document.addEventListener("mousedown", (ev) => {
+  if (selectorAbierto && !ev.target.closest(".lista-selector, .selector-boton")) cerrarSelector(false);
+}, true);
+addEventListener("resize", () => cerrarSelector(false));
+addEventListener("blur", () => cerrarSelector(false));
+// Si se desplaza lo que está detrás (la lista de apps, los ajustes), el menú se cierra.
+document.addEventListener("scroll", (ev) => { if (!ev.target.closest?.(".lista-selector")) cerrarSelector(false); }, true);
+
+$$(".selector select").forEach(mejorarSelector);
+
+/* ---------------- Barras de desplazamiento al estilo macOS ----------------
+   Se ven mientras algo se desplaza o con el mouse junto a su borde derecho (para poder
+   arrastrarlas), y se ocultan un momento después. */
+
+const DESPLAZABLES = ".principal, .tabla-contenido, .lateral, .det-cuerpo, .ajustes, .lista-selector";
+const ocultarBarra = new WeakMap();
+
+function mostrarBarra(n) {
+  n.classList.add("desplazando");
+  clearTimeout(ocultarBarra.get(n));
+  ocultarBarra.set(n, setTimeout(() => n.classList.remove("desplazando"), 900));
+}
+document.addEventListener("scroll", (ev) => {
+  if (ev.target instanceof Element && ev.target.matches(DESPLAZABLES)) mostrarBarra(ev.target);
+}, true);
+document.addEventListener("mousemove", (ev) => {
+  const n = ev.target.closest?.(DESPLAZABLES);
+  if (!n || n.scrollHeight <= n.clientHeight) return;
+  if (ev.clientX >= n.getBoundingClientRect().right - 16) mostrarBarra(n);
+}, { passive: true });
 
 /* ---------------- Menú «…» ---------------- */
 
@@ -471,7 +624,7 @@ document.addEventListener("keydown", (ev) => {
     cerrarAjustes();
   }
   // En el panel de detalles, las flechas pasan a la app anterior o a la siguiente.
-  if (ui.detalle && $("#menu").hidden && !ev.target.closest("input, select, textarea")) {
+  if (ui.detalle && $("#menu").hidden && !ev.target.closest?.("input, select, textarea")) {
     if (ev.key === "ArrowLeft") navegarDetalles(-1);
     if (ev.key === "ArrowRight") navegarDetalles(1);
   }
@@ -488,16 +641,29 @@ const cacheDetalles = new Map(); // "id@tag" → respuesta de /api/detalles (nul
 const claveDetalles = (a) => `${a.id}@${a.ultima?.tag || ""}`;
 const appsEnOrden = () => grupos(ui.estado.apps).flatMap((g) => g.apps);
 
-async function cargarDetalles(a) {
+const cargandoDetalles = new Map(); // "id@tag" → promesa en curso
+
+function cargarDetalles(a) {
   const clave = claveDetalles(a);
-  if (cacheDetalles.has(clave)) return;
+  if (cacheDetalles.get(clave)) return Promise.resolve();
+  if (cargandoDetalles.has(clave)) return cargandoDetalles.get(clave);
   cacheDetalles.set(clave, null);
-  try {
-    cacheDetalles.set(clave, await api(`/api/detalles?id=${encodeURIComponent(a.id)}`));
-  } catch (e) {
-    cacheDetalles.set(clave, { error: e.message });
-  }
-  if (ui.detalle?.id === a.id) pintarDetalles();
+  const promesa = api(`/api/detalles?id=${encodeURIComponent(a.id)}`)
+    .then((r) => cacheDetalles.set(clave, r), (e) => cacheDetalles.set(clave, { error: e.message }))
+    .then(() => {
+      cargandoDetalles.delete(clave);
+      if (ui.detalle?.id === a.id) pintarDetalles();
+    });
+  cargandoDetalles.set(clave, promesa);
+  return promesa;
+}
+
+// Las apps de al lado se piden por adelantado: al pasar a ellas, su página ya está lista.
+function precargarVecinas() {
+  const lista = appsEnOrden();
+  const i = lista.findIndex((x) => x.id === ui.detalle?.id);
+  if (i < 0 || lista.length < 2) return;
+  for (const paso of [1, -1]) cargarDetalles(lista[(i + paso + lista.length) % lista.length]);
 }
 
 function abrirDetalles(id) {
@@ -508,6 +674,7 @@ function abrirDetalles(id) {
   const panel = $("#detalles .detalles");
   if (panel) panel.querySelector(".det-cuerpo").scrollTop = 0;
   if (enfocar) $("#detalles .det-cerrar")?.focus();
+  precargarVecinas();
 }
 
 function cerrarDetalles() {
@@ -518,11 +685,28 @@ function cerrarDetalles() {
   document.querySelector(`.losa[data-id="${x}"], .fila[data-id="${x}"]`)?.focus();
 }
 
-function navegarDetalles(paso) {
+let navegandoDetalles = null;
+let destinoDetalles = null; // app a la que va el último cambio pedido (aunque no haya terminado)
+
+async function navegarDetalles(paso) {
   const lista = appsEnOrden();
-  const i = lista.findIndex((x) => x.id === ui.detalle?.id);
+  const i = lista.findIndex((x) => x.id === (destinoDetalles || ui.detalle?.id));
   if (i < 0) return;
-  abrirDetalles(lista[(i + paso + lista.length) % lista.length].id);
+  const destino = lista[(i + paso + lista.length) % lista.length];
+  destinoDetalles = destino.id;
+  const cambiar = () => abrirDetalles(destino.id);
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { destinoDetalles = null; return cambiar(); }
+  // Se espera un momento su página (normalmente ya precargada) para no deslizar un «Cargando…».
+  await Promise.race([cargarDetalles(destino), new Promise((r) => setTimeout(r, 400))]);
+  if (!ui.detalle || destinoDetalles !== destino.id) return; // ya se pidió otra más adelante
+  navegandoDetalles?.skipTransition();
+  const raiz = document.documentElement;
+  raiz.dataset.detDireccion = paso > 0 ? "siguiente" : "anterior";
+  const transicion = document.startViewTransition(cambiar);
+  navegandoDetalles = transicion;
+  transicion.finished.finally(() => {
+    if (navegandoDetalles === transicion) { navegandoDetalles = null; destinoDetalles = null; delete raiz.dataset.detDireccion; }
+  });
 }
 
 function botonNav(trazo, clase, texto, f) {
@@ -650,7 +834,7 @@ function pintarDetalles() {
 
   const panel = el("div", { id: "detalles" },
     el("div", { class: "velo-detalles", onclick: cerrarDetalles }),
-    el("section", { class: "detalles", role: "dialog", "aria-modal": "true", "aria-labelledby": "det-nombre", style: { "--color-app": a.color } },
+    el("section", { class: viejo ? "detalles sin-entrada" : "detalles", role: "dialog", "aria-modal": "true", "aria-labelledby": "det-nombre", style: { "--color-app": a.color } },
       el("header", { class: "det-cabecera" },
         el("div", { class: "det-barra" },
           el("span", { class: "det-etiqueta", text: t("det.etiqueta") }),
@@ -832,9 +1016,15 @@ if (typeof window.caArrastrar === "function") {
     const max = await window.caMaximizada();
     document.body.classList.toggle("maximizada", max);
     $("#btn-max").setAttribute("aria-label", t(max ? "restaurar" : "maximizar"));
+    $("#btn-max").title = t(max ? "restaurar" : "maximizar");
   };
   window.addEventListener("resize", actualizarMaximizada);
   actualizarMaximizada();
+  // Como en macOS: con la ventana en segundo plano, el semáforo se pone gris.
+  const actualizarActiva = () => document.body.classList.toggle("inactiva", !document.hasFocus());
+  window.addEventListener("focus", actualizarActiva);
+  window.addEventListener("blur", actualizarActiva);
+  actualizarActiva();
 } else {
   $$(".redim").forEach((r) => r.remove());
 }

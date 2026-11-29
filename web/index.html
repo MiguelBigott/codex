@@ -14,7 +14,7 @@
 
 <header class="barra" id="barra">
   <div class="barra-izq">
-    <div class="marca"><img class="marca-logo" src="logo.svg" alt=""><span class="marca-texto">Codex</span></div>
+    <div class="marca"><span class="marca-texto">Codex</span> <span class="marca-suite">app suite</span></div>
     <div class="segmento-vista" role="group" aria-label="Vista" data-t-aria="vista">
       <button type="button" data-modo="cuadricula" data-t="vista.cuadricula">Cuadrícula</button>
       <button type="button" data-modo="tabla" data-t="vista.tabla">Tabla</button>
@@ -50,9 +50,9 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
     </button>
     <div class="controles" id="controles" hidden>
-      <button type="button" id="btn-min" aria-label="Minimizar" data-t-aria="minimizar"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5h10"/></svg></button>
-      <button type="button" id="btn-max" aria-label="Maximizar" data-t-aria="maximizar"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x=".5" y=".5" width="9" height="9"/></svg></button>
-      <button type="button" id="btn-cerrar" class="cerrar" aria-label="Cerrar" data-t-aria="cerrar"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 10M10 0L0 10"/></svg></button>
+      <button type="button" id="btn-min" class="minimizar" title="Minimizar" aria-label="Minimizar" data-t-title="minimizar" data-t-aria="minimizar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6"/></svg></button>
+      <button type="button" id="btn-max" class="ampliar" title="Maximizar" aria-label="Maximizar" data-t-title="maximizar" data-t-aria="maximizar"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="ampliar-abrir" d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z"/><path class="ampliar-cerrar" d="M6.6 2.6v2.8h2.8zM5.4 9.4V6.6H2.6z"/></svg></button>
+      <button type="button" id="btn-cerrar" class="cerrar" title="Cerrar" aria-label="Cerrar" data-t-title="cerrar" data-t-aria="cerrar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4"/></svg></button>
     </div>
   </div>
 </header>

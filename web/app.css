@@ -94,7 +94,18 @@ button:disabled { cursor: default; }
 [hidden] { display: none !important; }
 svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 ::selection { background: color-mix(in srgb, var(--azul) 28%, transparent); }
-* { scrollbar-width: thin; scrollbar-color: var(--relleno-hover) transparent; }
+/* Barras de desplazamiento como en macOS: finas, redondeadas y sin flechas. Se ven mientras se
+   desplaza o con el mouse junto al borde (app.js pone «desplazando») y luego se ocultan. Van con
+   ::-webkit-scrollbar: si se usara scrollbar-width o scrollbar-color, Edge volvería a la barra de
+   Windows con sus flechas. */
+:root { --barra-scroll: rgba(0, 0, 0, .32); --barra-scroll-hover: rgba(0, 0, 0, .5); }
+:root[data-tema="oscuro"] { --barra-scroll: rgba(255, 255, 255, .32); --barra-scroll-hover: rgba(255, 255, 255, .5); }
+::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { min-height: 44px; border: 3.5px solid transparent; border-radius: 999px; background-clip: padding-box; background-color: transparent; }
+.desplazando::-webkit-scrollbar-thumb { background-color: var(--barra-scroll); }
+.desplazando::-webkit-scrollbar-thumb:hover, .desplazando::-webkit-scrollbar-thumb:active { border-width: 2.5px; background-color: var(--barra-scroll-hover); }
 
 /* ---------- Bordes superiores para redimensionar (sin barra de título nativa) ---------- */
 .redim { position: fixed; top: 0; z-index: 80; height: 5px; }
@@ -117,9 +128,9 @@ body.maximizada .redim { display: none; }
   z-index: 20;
   min-width: 0;
 }
-.barra-izq { display: flex; align-items: center; gap: 18px; min-width: 0; }
-.marca { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13.5px; white-space: nowrap; }
-.marca-logo { width: 22px; height: 22px; }
+.barra-izq { display: flex; align-items: center; gap: 18px; min-width: 0; height: 100%; }
+.marca { display: flex; align-items: center; font-weight: 600; font-size: 14px; letter-spacing: -.015em; white-space: nowrap; }
+.marca-suite { margin-left: .3em; font-weight: 400; color: var(--texto-2); }
 .segmento-vista { display: inline-flex; background: var(--relleno); border-radius: 8px; padding: 2px; }
 .segmento-vista button { height: 26px; padding: 0 12px; border-radius: 6px; font-size: 12.5px; font-weight: 500; color: var(--texto-2); white-space: nowrap; }
 .segmento-vista button:hover { color: var(--texto); }
@@ -140,6 +151,48 @@ body.modo-tabla .solo-cuadricula { display: none; }
 .selector select:hover { background: var(--relleno-hover); }
 .selector select option { background: var(--fondo); color: var(--texto); }
 .selector-orden { margin-right: 6px; }
+/* Selector mejorado: el <select> queda oculto (guarda el valor) y se ve un botón como el pop-up
+   de macOS, con su doble flecha, que abre una lista propia. */
+.selector.mejorado::after { display: none; }
+.selector.mejorado select { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.selector-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 28px;
+  padding: 0 8px 0 11px;
+  border-radius: 7px;
+  background: var(--relleno);
+  color: var(--texto);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.selector-boton:hover, .selector-boton.abierto { background: var(--relleno-hover); }
+.selector-boton:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--azul) 45%, transparent); }
+.selector-texto { overflow: hidden; text-overflow: ellipsis; }
+.selector-flechas { position: relative; width: 8px; height: 13px; flex: none; }
+.selector-flechas::before, .selector-flechas::after { content: ""; position: absolute; left: 1.5px; width: 4.5px; height: 4.5px; border: solid var(--texto-2); }
+.selector-flechas::before { top: 2px; border-width: 1.5px 0 0 1.5px; transform: rotate(45deg); }
+.selector-flechas::after { bottom: 2px; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+
+/* Lista del selector: como un menú de macOS, translúcida y con la opción elegida marcada. */
+.lista-selector {
+  position: fixed;
+  z-index: 75;
+  display: grid;
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--menu-fondo);
+  backdrop-filter: saturate(180%) blur(24px);
+  box-shadow: 0 0 0 .5px color-mix(in srgb, var(--texto) 14%, transparent), 0 12px 36px rgba(0, 0, 0, .22);
+  animation: aparecer-lista .12s ease-out;
+}
+@keyframes aparecer-lista { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+.opcion { display: flex; align-items: center; gap: 4px; height: 26px; padding: 0 16px 0 6px; border-radius: 6px; font-size: 13px; color: var(--texto); text-align: left; white-space: nowrap; outline: none; }
+.opcion.activa { background: var(--azul); color: #fff; }
+.marca-opcion { width: 16px; height: 16px; flex: none; display: grid; place-items: center; }
+.opcion.elegida .marca-opcion::before { content: ""; width: 4px; height: 8px; margin-top: -2px; border: solid currentColor; border-width: 0 1.7px 1.7px 0; transform: rotate(45deg); }
 .buscador-barra { width: 0; opacity: 0; padding: 0; margin: 0; border: 0; border-radius: 7px; height: 28px; background: var(--relleno); color: var(--texto); font-size: 12.5px; outline: none; transition: width .22s ease, opacity .18s ease, padding .22s ease; }
 .buscador-barra::placeholder { color: var(--texto-3); }
 body.buscando .buscador-barra { width: 190px; opacity: 1; padding: 0 10px; margin-left: 4px; }
@@ -159,11 +212,26 @@ body.buscando .buscador-barra { width: 190px; opacity: 1; padding: 0 10px; margi
 .boton-tema .sol path { transform-origin: 12px 12px; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1) .04s; }
 .boton-tema:not([data-icono="sol"]) .sol path { transform: scale(.4); }
 
-.controles { display: flex; align-self: stretch; margin-left: 8px; }
-.controles button { width: 46px; display: grid; place-items: center; color: var(--texto); }
-.controles svg { width: 10px; height: 10px; stroke-width: 1; }
-.controles button:hover { background: color-mix(in srgb, var(--texto) 7%, transparent); }
-.controles button.cerrar:hover { background: #c42b1c; color: #fff; }
+/* Botones de la ventana: el semáforo de macOS, arriba a la derecha, en el orden de Windows
+   (minimizar, ampliar y cerrar en la esquina), cada uno con su color de macOS. Los símbolos aparecen al pasar el mouse por el grupo; con la ventana inactiva, los
+   tres quedan grises. */
+.controles { display: flex; align-items: center; gap: 8px; padding: 0 18px 0 12px; height: 100%; }
+.controles button { width: 12px; height: 12px; border-radius: 50%; display: grid; place-items: center; position: relative; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .12); }
+.controles button::before { content: ""; position: absolute; inset: -6px -4px; } /* área de clic más generosa */
+.controles .cerrar { background: #ff5f57; }
+.controles .minimizar { background: #febc2e; }
+.controles .ampliar { background: #28c840; }
+.controles svg { width: 12px; height: 12px; opacity: 0; transition: opacity .12s ease; }
+.controles .cerrar svg, .controles .minimizar svg { fill: none; stroke: rgba(77, 0, 0, .72); stroke-width: 1.3; }
+.controles .minimizar svg { stroke: rgba(99, 52, 0, .78); }
+.controles .ampliar svg { fill: rgba(0, 72, 0, .72); stroke: none; }
+.controles .ampliar .ampliar-cerrar { display: none; }
+body.maximizada .controles .ampliar .ampliar-abrir { display: none; }
+body.maximizada .controles .ampliar .ampliar-cerrar { display: inline; }
+.controles:hover svg, .controles button:focus-visible svg { opacity: 1; }
+.controles button:active { filter: brightness(.82); }
+.controles button:focus-visible { outline-offset: 3px; border-radius: 50%; }
+body.inactiva .controles:not(:hover) button { background: var(--relleno-hover); box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--texto) 10%, transparent); }
 
 /* Con la búsqueda abierta, el campo ocupa el lugar de los filtros (como en apple.com). */
 body.buscando .nav-filtros { visibility: hidden; }
@@ -402,9 +470,10 @@ body.buscando .nav-filtros { visibility: hidden; }
 .interruptor input:checked + .interruptor-pista::after { transform: translateX(16px); }
 .interruptor input:focus-visible + .interruptor-pista { outline: 2px solid var(--foco); outline-offset: 2px; }
 .ajuste-fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
-.selector-chico select { min-width: 140px; }
+.selector-chico select, .selector-chico .selector-boton { min-width: 140px; }
 .selector-idioma { display: block; }
 .selector-idioma select { width: 100%; height: 32px; font-size: 13.5px; }
+.selector-idioma .selector-boton { width: 100%; height: 32px; font-size: 13.5px; }
 .selector-idioma::after { right: 24px; }
 .casilla { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 14px; line-height: 1.4; }
 .casilla input { position: absolute; opacity: 0; }
@@ -463,6 +532,28 @@ body.cargando .barra, body.cargando .principal, body.cargando .vista-tabla { vis
   animation: aparecer-hoja .26s cubic-bezier(.2, .8, .2, 1);
 }
 @keyframes aparecer-hoja { from { transform: translateY(12px) scale(.985); opacity: 0; } }
+.detalles.sin-entrada { animation: none; }
+
+/* Pasar de una app a otra: la cabecera y el cuerpo se deslizan a los lados (siguiente: de
+   derecha a izquierda; anterior: al revés) con la curva de iOS. El marco de la hoja y los botones
+   de arriba se quedan quietos. Los nombres solo existen mientras dura el cambio, para no
+   interferir con el cambio de modo claro / oscuro. */
+:root[data-det-direccion] .det-identidad { view-transition-name: det-identidad; }
+:root[data-det-direccion] .det-enlaces { view-transition-name: det-enlaces; }
+:root[data-det-direccion] .det-cuerpo { view-transition-name: det-cuerpo; }
+::view-transition-group(det-identidad), ::view-transition-group(det-enlaces), ::view-transition-group(det-cuerpo) {
+  animation-duration: .5s;
+  animation-timing-function: cubic-bezier(.32, .72, 0, 1);
+}
+::view-transition-image-pair(det-identidad), ::view-transition-image-pair(det-enlaces), ::view-transition-image-pair(det-cuerpo) { overflow: clip; }
+:root[data-det-direccion="siguiente"]::view-transition-old(det-identidad), :root[data-det-direccion="siguiente"]::view-transition-old(det-enlaces), :root[data-det-direccion="siguiente"]::view-transition-old(det-cuerpo) { animation: det-salir-izq .22s cubic-bezier(.4, 0, 1, 1) both; }
+:root[data-det-direccion="siguiente"]::view-transition-new(det-identidad), :root[data-det-direccion="siguiente"]::view-transition-new(det-enlaces), :root[data-det-direccion="siguiente"]::view-transition-new(det-cuerpo) { animation: det-entrar-der .46s cubic-bezier(.32, .72, 0, 1) .05s both; }
+:root[data-det-direccion="anterior"]::view-transition-old(det-identidad), :root[data-det-direccion="anterior"]::view-transition-old(det-enlaces), :root[data-det-direccion="anterior"]::view-transition-old(det-cuerpo) { animation: det-salir-der .22s cubic-bezier(.4, 0, 1, 1) both; }
+:root[data-det-direccion="anterior"]::view-transition-new(det-identidad), :root[data-det-direccion="anterior"]::view-transition-new(det-enlaces), :root[data-det-direccion="anterior"]::view-transition-new(det-cuerpo) { animation: det-entrar-izq .46s cubic-bezier(.32, .72, 0, 1) .05s both; }
+@keyframes det-salir-izq { to { transform: translateX(-56px); opacity: 0; } }
+@keyframes det-salir-der { to { transform: translateX(56px); opacity: 0; } }
+@keyframes det-entrar-der { from { transform: translateX(56px); opacity: 0; } }
+@keyframes det-entrar-izq { from { transform: translateX(-56px); opacity: 0; } }
 .det-cabecera { padding: 18px 28px 22px; background: var(--hoja-cabeza); border-bottom: 1px solid var(--linea-suave); }
 .det-barra { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 4px; }
 .det-etiqueta { display: none; }

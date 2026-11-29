@@ -3,6 +3,19 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.5.1] - 2026-11-29
+
+### Cambiado
+- En el filtro «Instaladas», todas las apps instaladas se ven juntas en un solo bloque, en cuadrícula y en tabla, sin separarlas por colección.
+- Los selectores (el orden de la barra y los de Ajustes) abren un menú propio al estilo macOS, translúcido y con ✓ en la opción elegida, en vez de la lista de Windows. Se manejan igual con el teclado.
+- Las barras de desplazamiento son como las de macOS: finas, redondeadas y sin flechas. Aparecen al desplazar o al acercar el mouse al borde, y se ocultan solas.
+- Los botones de la ventana son el semáforo de macOS, arriba a la derecha y en el orden de Windows: minimizar en amarillo, maximizar en verde y cerrar en rojo, en la esquina. Muestran sus símbolos al pasar el mouse y se ponen grises cuando la ventana no está activa.
+- Arriba a la izquierda dice «Codex app suite», sin el logo.
+- En el panel de detalles, pasar a la app siguiente o anterior (flechas de arriba o del teclado) desliza el contenido hacia el lado que corresponde, con la curva de iOS. Las apps vecinas se cargan por adelantado, así que el cambio es inmediato.
+
+### Corregido
+- El panel de detalles ya no repite su animación de entrada cada vez que se redibuja, por ejemplo durante una instalación.
+
 ## [0.5.0] - 2026-11-29
 
 ### Cambiado
