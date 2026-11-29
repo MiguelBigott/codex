@@ -118,70 +118,68 @@ function grupos(apps) {
   const visibles = apps.filter((a) => pasaFiltro(a) && pasaBusqueda(a));
   if (ui.orden === "suite") {
     return ui.estado.categorias
-      .map((c) => ({ nombre: c.nombre, apps: visibles.filter((a) => a.categoria === c.id) }))
-      .concat([{ nombre: t("grupo.otras"), apps: visibles.filter((a) => !ui.estado.categorias.some((c) => c.id === a.categoria)) }])
+      .map((c) => ({ id: c.id, nombre: c.nombre, apps: visibles.filter((a) => a.categoria === c.id) }))
+      .concat([{ id: "otras", nombre: t("grupo.otras"), apps: visibles.filter((a) => !ui.estado.categorias.some((c) => c.id === a.categoria)) }])
       .filter((g) => g.apps.length);
   }
   const ordenadas = [...visibles];
   if (ui.orden === "nombre") ordenadas.sort((a, b) => (a.nombre + a.sufijo).localeCompare(b.nombre + b.sufijo, localeActual()));
   if (ui.orden === "recientes") ordenadas.sort((a, b) => new Date(b.ultima?.fecha || 0) - new Date(a.ultima?.fecha || 0));
   if (ui.orden === "estado") ordenadas.sort((a, b) => ORDEN_ESTADO[a.estado] - ORDEN_ESTADO[b.estado]);
-  return ordenadas.length ? [{ nombre: t("grupo.todas"), apps: ordenadas }] : [];
+  return ordenadas.length ? [{ id: "todas", nombre: t("grupo.todas"), apps: ordenadas }] : [];
 }
 
 /* ---------------- Piezas comunes ---------------- */
 
+// Icono oficial de la app, sin recortarlo (cada creador ya le da su forma); si no carga, queda la
+// inicial sobre el color de la app.
 function iconoApp(a) {
-  const caja = el("div", { class: "icono-app", style: { background: `linear-gradient(145deg, ${a.color}, ${tintaOscura(a.color)})`, color: textoSobre(a.color) } });
+  const caja = el("div", { class: "icono-app", "data-id": a.id, style: { background: `linear-gradient(145deg, ${a.color}, ${tintaOscura(a.color)})`, color: textoSobre(a.color) } });
   caja.textContent = a.nombre.slice(0, 1).toUpperCase();
   if (a.icono) {
-    // Icono oficial de la app; si no carga, queda la inicial.
-    const img = el("img", { src: a.icono, alt: "", onerror: () => img.remove(), onload: () => { caja.textContent = ""; caja.append(img); caja.classList.add("con-imagen"); } });
+    const img = el("img", { src: a.icono, alt: "", decoding: "async", onerror: () => img.remove(), onload: () => { caja.textContent = ""; caja.append(img); caja.classList.add("con-imagen"); } });
   }
   return caja;
 }
 
-const credito = (a) => a.autor ? el("p", { class: "autor", text: t("de", { autor: a.autor }) }) : null;
+const nombreCompleto = (a) => a.nombre + a.sufijo;
 
 function nombreApp(a, etiqueta = "h3") {
-  return el(etiqueta, { class: "nombre" }, a.nombre, el("span", { text: a.sufijo, style: { color: a.colorSufijo || a.color } }));
+  return el(etiqueta, { class: "nombre", text: nombreCompleto(a) });
 }
 
-function pastillaEstado(a) {
+// Estado en una línea de texto de color, bajo el nombre (o el avance de la tarea en curso).
+function estadoTexto(a) {
   if (a.tarea) {
-    const pct = a.tarea.progreso >= 0 && a.tarea.texto === "descargando" ? ` · ${Math.round(a.tarea.progreso * 100)} %` : "";
-    return el("span", { class: "estado estado-tarea", text: `${t("tarea." + a.tarea.texto)}${pct}` });
+    const pct = a.tarea.progreso >= 0 && a.tarea.texto === "descargando" ? ` ${Math.round(a.tarea.progreso * 100)} %` : "";
+    return el("p", { class: "estado estado-tarea", text: `${t("tarea." + a.tarea.texto)}${pct}` });
   }
-  return el("span", { class: `estado estado-${a.estado}`, text: t("estado." + a.estado) });
+  return el("p", { class: `estado estado-${a.estado}`, text: t("estado." + a.estado) });
 }
 
-// Versión arriba a la izquierda, en la cabecera de la tarjeta: solo el número.
-function versionChip(a) {
-  if (!a.ultima) return el("span", { class: "version-chip" });
-  // En actualización se muestra la versión que se va a instalar; el estado ya dice que hay una nueva.
-  if (a.estado === "actualizacion") return el("span", { class: "version-chip", text: `v${a.ultima.version}` });
-  return el("span", { class: "version-chip", text: `v${a.instalada ? a.versionInstalada : a.ultima.version}` });
+// Versión y fecha. En actualización se muestra la versión que se va a instalar; las apps que se
+// actualizan solas pueden ir por delante de la que conoce Codex, así que instaladas no muestran
+// la fecha de otra.
+function versionTexto(a) {
+  if (!a.ultima) return { version: "", fecha: t(a.estado === "proximamente" ? "version.aunSin" : "version.sin") };
+  const version = a.estado === "actualizacion" ? a.ultima.version : (a.instalada && a.versionInstalada) || a.ultima.version;
+  const fecha = a.seActualizaSola && a.instalada ? "" : a.ultima.fecha ? formatoFecha(a.ultima.fecha) : "";
+  return { version, fecha };
 }
 
-// Debajo de la descripción solo queda la fecha (o el error / el aviso de que no hay versión).
-function lineaVersion(a) {
-  if (a.error && !a.ultima) return el("p", { class: "version" }, el("span", { class: "error", text: tm(a.error) }));
-  if (!a.ultima) return el("p", { class: "version", text: t(a.estado === "proximamente" ? "version.aunSin" : "version.sin") });
-  // Las apps que se actualizan solas pueden ir por delante de la versión que conoce Codex:
-  // instaladas, no se muestra la fecha de otra.
-  if (a.seActualizaSola && a.instalada) return el("p", { class: "version" });
-  return el("p", { class: "version", text: a.ultima.fecha ? formatoFecha(a.ultima.fecha) : "" });
+function errorApp(a) {
+  return a.error && !a.ultima ? el("p", { class: "error-app", text: tm(a.error) }) : null;
 }
 
 function botonPrincipal(a) {
   if (a.tarea) {
-    const b = el("button", { class: "boton boton-contorno", type: "button", disabled: true });
+    const b = el("button", { class: "boton boton-progreso", type: "button", disabled: true });
     const p = a.tarea.progreso >= 0 ? a.tarea.progreso : 1;
     b.append(el("span", { class: "relleno", style: { width: `${Math.round(p * 100)}%` } }), el("span", { text: t(TAREAS.includes(a.tarea.tipo) ? "boton." + a.tarea.tipo : "boton.trabajando") }));
     return b;
   }
   // El botón se desactiva mientras dura la acción (evita el doble clic) y se vuelve a activar
-  // al terminar: abrir una app no cambia su estado, así que la tarjeta no se redibuja sola.
+  // al terminar: abrir una app no cambia su estado, así que la vista no se redibuja sola.
   const accion = (ruta) => async (ev) => {
     const boton = ev.currentTarget;
     boton.disabled = true;
@@ -190,82 +188,149 @@ function botonPrincipal(a) {
     refrescar();
   };
   switch (a.estado) {
-    case "instalada": return el("button", { class: "boton boton-contorno", type: "button", onclick: accion("/api/abrir") }, el("span", { text: t("abrir") }));
-    case "actualizacion": return el("button", { class: "boton boton-claro", type: "button", onclick: accion("/api/instalar") }, el("span", { text: t("actualizar") }));
+    case "instalada": return el("button", { class: "boton boton-abrir", type: "button", onclick: accion("/api/abrir") }, el("span", { text: t("abrir") }));
+    case "actualizacion": return el("button", { class: "boton boton-accion", type: "button", onclick: accion("/api/instalar") }, el("span", { text: t("actualizar") }));
     case "disponible":
       // Apps que no publican un instalador verificable: «Instalar» abre su página oficial.
-      if (a.instalarDesdeWeb) return el("button", { class: "boton boton-claro", type: "button", title: a.web, onclick: () => abrirEnlace(a.web) }, el("span", { text: `${t("instalar")} ↗` }));
-      return el("button", { class: "boton boton-claro", type: "button", onclick: accion("/api/instalar") }, el("span", { text: t("instalar") }));
-    default: return el("button", { class: "boton boton-contorno", type: "button", disabled: true }, el("span", { text: t(a.estado === "proximamente" ? "proximamente" : "noDisponible") }));
+      if (a.instalarDesdeWeb) return el("button", { class: "boton boton-accion", type: "button", title: a.web, onclick: () => abrirEnlace(a.web) }, el("span", { text: `${t("instalar")} ↗` }));
+      return el("button", { class: "boton boton-accion", type: "button", onclick: accion("/api/instalar") }, el("span", { text: t("instalar") }));
+    default: return el("button", { class: "boton boton-apagado", type: "button", disabled: true }, el("span", { text: t(a.estado === "proximamente" ? "proximamente" : "noDisponible") }));
   }
 }
 
 function botonMenu(a) {
-  return el("button", { class: "boton-cuadro", type: "button", "aria-label": t("masOpciones", { app: a.nombre + a.sufijo }), onclick: (ev) => abrirMenu(a, ev.currentTarget) },
+  return el("button", { class: "boton-cuadro", type: "button", "aria-label": t("masOpciones", { app: nombreCompleto(a) }), onclick: (ev) => abrirMenu(a, ev.currentTarget) },
     el("span", { class: "puntos", "aria-hidden": "true" }, el("i", {}), el("i", {}), el("i", {})));
 }
 
-/* ---------------- Vistas ---------------- */
+// Fuera del panel de detalles solo va GitHub: con el sitio web también, el nombre chocaba con los
+// enlaces en las losas angostas. El panel trae los tres.
+const enlaceGitHub = (a, clase) => a.urlRepo ? el("button", { type: "button", class: clase, text: t("github"), onclick: () => abrirEnlace(a.urlRepo) }) : null;
 
-function tarjeta(a) {
-  const enlaces = el("div", { class: "tarjeta-enlaces" },
-    a.web && el("button", { type: "button", text: t("sitioWeb"), onclick: () => abrirEnlace(a.web) }),
-    a.urlRepo && el("button", { type: "button", text: t("github"), onclick: () => abrirEnlace(a.urlRepo) }));
-  const estilo = { "--color-app": a.color };
-  if (a.categoria === "artcraft") estilo["--color-barra"] = a.color; // apps de ArtCraft: barra de su color
-  // Un clic en la tarjeta (fuera de sus botones) abre el panel de detalles; con teclado, Enter.
-  return el("article", {
-    class: "tarjeta", style: estilo, "data-id": a.id, tabindex: "0",
-    "aria-label": t("det.ver", { app: a.nombre + a.sufijo }),
+// Un clic en la app (fuera de sus botones) abre el panel de detalles; con teclado, Enter.
+function abreDetalles(a) {
+  return {
+    "data-id": a.id, tabindex: "0", "aria-label": t("det.ver", { app: nombreCompleto(a) }),
     onclick: (ev) => { if (!ev.target.closest("button, a")) abrirDetalles(a.id); },
     onkeydown: (ev) => { if ((ev.key === "Enter" || ev.key === " ") && ev.target === ev.currentTarget) { ev.preventDefault(); abrirDetalles(a.id); } },
-  },
-    el("div", { class: "tarjeta-cabecera" }, versionChip(a), enlaces),
-    // Placa: icono con el nombre a su derecha, texto debajo, estado y fecha en una línea y una
-    // barra de botones al pie.
-    el("div", { class: "tarjeta-cuerpo" },
-      el("div", { class: "tarjeta-titulo" }, iconoApp(a), nombreApp(a)),
-      el("div", { class: "tarjeta-texto" }, el("p", { class: "descripcion", text: descripcion(a) }), similar(a) && el("p", { class: "similar", text: similar(a) }), credito(a)),
-      el("div", { class: "tarjeta-estado" }, pastillaEstado(a), lineaVersion(a))),
-    el("div", { class: "acciones" }, botonPrincipal(a), botonMenu(a)));
+  };
 }
 
-// indice: posición de la fila en la tabla, desde la primera (ClipVault) hacia abajo.
+/* ---------------- Cuadrícula «Vitrina» ----------------
+   Cada colección abre con su nombre grande y un lema, una tira con los iconos de sus apps y las
+   losas: icono con nombre y estado, GitHub arriba a la derecha, la descripción y al pie la acción,
+   «Detalles ›», la versión con su fecha y el «…». */
+
+function losa(a) {
+  const { version, fecha } = versionTexto(a);
+  return el("article", { class: "losa", ...abreDetalles(a) },
+    el("div", { class: "losa-titulo" }, iconoApp(a),
+      el("div", { class: "losa-nombre" }, nombreApp(a), estadoTexto(a)),
+      enlaceGitHub(a, "losa-enlace")),
+    el("p", { class: "losa-desc", text: descripcion(a) }),
+    a.autor && a.categoria !== "artcraft" ? el("p", { class: "autor", text: t("de", { autor: a.autor }) }) : null,
+    errorApp(a),
+    el("div", { class: "losa-pie" },
+      botonPrincipal(a),
+      el("button", { type: "button", class: "losa-detalles", text: t("detalles"), onclick: () => abrirDetalles(a.id) }),
+      el("span", { class: "losa-version" }, version && el("span", { text: version }), fecha && el("span", { text: fecha })),
+      botonMenu(a)));
+}
+
+const lema = (g) => (TEXTOS.es["lema." + g.id] ? t("lema." + g.id) : "");
+
+function pintarCuadricula(lista, contenido) {
+  lista.forEach((g) => {
+    contenido.append(el("section", { class: "coleccion", "data-grupo": g.id },
+      el("header", { class: "coleccion-cabeza" }, el("h2", { text: g.nombre }), lema(g) ? el("p", { text: lema(g) }) : null),
+      el("nav", { class: "tira", "aria-label": g.nombre }, g.apps.map((a) => el("button", {
+        type: "button", class: "tira-app", title: nombreCompleto(a),
+        onclick: () => resaltarLosa(a.id),
+      }, iconoApp(a), el("span", { text: nombreCompleto(a) })))),
+      el("div", { class: "losas" }, g.apps.map(losa))));
+  });
+}
+
+// Un clic en la tira lleva a la losa de esa app y la marca un momento.
+function resaltarLosa(id) {
+  const l = $(`.losa[data-id="${CSS.escape(id)}"]`);
+  if (!l) return;
+  l.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  l.classList.remove("resaltada");
+  void l.offsetWidth;
+  l.classList.add("resaltada");
+  setTimeout(() => l.classList.remove("resaltada"), 1400);
+}
+
+/* ---------------- Tabla «Ajustes» ----------------
+   Barra lateral con búsqueda, filtros y colecciones; a la derecha, las apps en listas agrupadas
+   por colección, numeradas seguido desde la primera (ClipVault). */
+
 function filaTabla(a, indice) {
-  const instalada = a.instalada ? a.versionInstalada || "—" : "—";
-  const ultima = a.ultima ? a.ultima.version : "—";
-  const fecha = a.ultima?.fecha ? formatoFecha(a.ultima.fecha) : "—";
-  return el("tr", { style: { "--color-app": a.color }, class: "fila-app", onclick: (ev) => { if (!ev.target.closest("button, a")) abrirDetalles(a.id); } },
-    el("td", {}, el("div", { class: "celda-app" }, el("span", { class: "hueco-numero", text: String(indice + 1).padStart(2, "0") }), iconoApp(a),
-      el("div", {}, nombreApp(a, "div"), el("div", { class: "similar", text: a.autor ? `${descripcion(a)} · ${t("de", { autor: a.autor })}` : descripcion(a) })))),
-    el("td", {}, pastillaEstado(a)),
-    el("td", { class: a.instalada ? "ver" : null, text: instalada }),
-    el("td", { class: a.ultima ? "ver" : null, text: ultima }),
-    el("td", { text: fecha }),
-    el("td", {}, el("div", { class: "acciones" }, botonPrincipal(a), botonMenu(a))));
+  const { version, fecha } = versionTexto(a);
+  return el("div", { class: "fila", ...abreDetalles(a) },
+    el("span", { class: "fila-numero", text: String(indice + 1).padStart(2, "0") }),
+    iconoApp(a),
+    el("div", { class: "fila-texto" }, nombreApp(a, "div"),
+      el("div", { class: "fila-desc" }, descripcion(a), a.autor ? el("span", { text: ` ${t("de", { autor: a.autor })}` }) : null),
+      errorApp(a)),
+    el("div", { class: "fila-enlaces" }, enlaceGitHub(a, "fila-enlace")),
+    el("div", { class: "fila-meta" }, estadoTexto(a), el("p", { text: [version, fecha].filter(Boolean).join(", ") })),
+    botonPrincipal(a),
+    botonMenu(a));
+}
+
+function pintarTabla(lista, contenido) {
+  const e = ui.estado;
+  const n = lista.reduce((s, g) => s + g.apps.length, 0);
+  const instaladas = e.apps.filter((a) => a.instalada).length;
+  const titulo = ui.filtro === "todas" ? t("grupo.todas") : t({ instaladas: "filtro.instaladas", actualizaciones: "filtro.actualizaciones", "no-instaladas": "filtro.noInstaladas" }[ui.filtro]);
+  contenido.append(el("header", { class: "tabla-titular" }, el("h2", { text: titulo }),
+    el("p", { text: `${n === 1 ? t("apps.una") : t("apps.varias", { n })}. ${t("tabla.instaladasPC", { n: instaladas })}` })));
+  let indice = 0;
+  lista.forEach((g) => {
+    contenido.append(el("section", { class: "tabla-grupo", "data-grupo": g.id },
+      el("div", { class: "tabla-grupo-cabeza" }, el("h3", { text: g.nombre }), el("span", { text: g.apps.length === 1 ? t("apps.una") : t("apps.varias", { n: g.apps.length }) })),
+      el("div", { class: "tabla-lista" }, g.apps.map((a) => filaTabla(a, indice++)))));
+  });
+}
+
+// Colecciones de la barra lateral, con su cuenta total; un clic lleva a la colección.
+function pintarLateral() {
+  const e = ui.estado;
+  $("#lateral-colecciones").replaceChildren(...e.categorias.map((c) => {
+    const chip = c.id === "codex" ? el("span", { class: "chip chip-codex" }, el("img", { src: "logo.svg", alt: "" }))
+      : el("span", { class: `chip chip-coleccion chip-${c.id}`, text: c.nombre.slice(0, 1) });
+    return el("button", { type: "button", onclick: () => irAColeccion(c.id) }, chip,
+      el("span", { class: "lateral-texto", text: c.nombre }), el("span", { class: "cuenta", text: e.apps.filter((a) => a.categoria === c.id).length }));
+  }));
+}
+
+function irAColeccion(id) {
+  if (ui.filtro !== "todas" || ui.busqueda || ui.orden !== "suite") {
+    ui.filtro = "todas"; ui.busqueda = ""; ui.orden = "suite";
+    guardar("ca.filtro", ui.filtro); guardar("ca.orden", ui.orden);
+    $("#orden").value = "suite";
+    $$("#buscar, #buscar-lateral").forEach((i) => { i.value = ""; });
+    pintar();
+  }
+  $(`.tabla-grupo[data-grupo="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "start" });
 }
 
 function pintarContenido() {
   const e = ui.estado;
   const lista = grupos(e.apps);
-  const contenido = $("#contenido");
+  const tabla = ui.modo === "tabla";
+  const contenido = tabla ? $("#tabla-contenido") : $("#contenido");
   contenido.replaceChildren();
+  (tabla ? $("#contenido") : $("#tabla-contenido")).replaceChildren();
+  if (tabla) pintarLateral();
   if (!lista.length) {
+    if (tabla) pintarTabla(lista, contenido);
     contenido.append(el("p", { class: "vacio", text: t(ui.busqueda ? "vacio.busqueda" : "vacio.filtro") }));
     return;
   }
-  if (ui.modo === "tabla") {
-    contenido.append(el("div", { class: "tabla-caja" }, el("table", { class: "tabla" },
-      el("thead", {}, el("tr", {}, ...["tabla.app", "tabla.estado", "tabla.instalada", "tabla.ultima", "tabla.publicada"].map((c) => el("th", { text: t(c) })), el("th"))),
-      el("tbody", {}, lista.flatMap((g) => g.apps).map(filaTabla)))));
-    return;
-  }
-  lista.forEach((g, i) => {
-    contenido.append(el("div", { class: "seccion" },
-      el("span", {}, el("b", { text: `${String(i + 1).padStart(2, "0")} / ` }), g.nombre),
-      el("span", { text: g.apps.length === 1 ? t("apps.una") : t("apps.varias", { n: g.apps.length }) })));
-    contenido.append(el("div", { class: "rejilla" }, g.apps.map(tarjeta)));
-  });
+  (tabla ? pintarTabla : pintarCuadricula)(lista, contenido);
 }
 
 // textosAjustes: las opciones de los selectores de ajustes, que dependen del idioma.
@@ -301,12 +366,20 @@ function pintar() {
     actualizaciones: e.apps.filter((a) => a.estado === "actualizacion").length,
     "no-instaladas": e.apps.filter((a) => !a.instalada).length,
   };
-  $$("#filtros button").forEach((b) => {
+  // Los filtros están dos veces: en la barra (cuadrícula) y en la barra lateral (tabla).
+  $$("[data-filtro]").forEach((b) => {
     b.querySelector(".cuenta").textContent = cuentas[b.dataset.filtro];
     b.classList.toggle("activo", b.dataset.filtro === ui.filtro);
+    b.setAttribute("aria-pressed", String(b.dataset.filtro === ui.filtro));
   });
-  $$(".segmento-vista button").forEach((b) => b.classList.toggle("activo", b.dataset.modo === ui.modo));
-  document.body.classList.toggle("modo-tabla", ui.modo === "tabla");
+  $$(".segmento-vista button").forEach((b) => {
+    b.classList.toggle("activo", b.dataset.modo === ui.modo);
+    b.setAttribute("aria-pressed", String(b.dataset.modo === ui.modo));
+  });
+  const tabla = ui.modo === "tabla";
+  document.body.classList.toggle("modo-tabla", tabla);
+  $("#principal").hidden = tabla;
+  $("#vista-tabla").hidden = !tabla;
 
   // Solo se vuelve a dibujar el contenido si algo cambió (no se pierde el foco ni el hover).
   const firma = JSON.stringify([e.apps, ui.filtro, ui.modo, ui.orden, ui.busqueda, idiomaActual]);
@@ -319,10 +392,12 @@ function pintar() {
   $("#btn-revisar").classList.toggle("girando", e.revisando);
   const pausa = e.limiteHasta && new Date(e.limiteHasta) > new Date()
     ? new Date(e.limiteHasta).toLocaleTimeString(localeActual(), { hour: "2-digit", minute: "2-digit" }) : "";
-  $("#pie-revisado").textContent = e.revisando ? t("pie.buscando")
+  const revisado = e.revisando ? t("pie.buscando")
     : pausa ? t("pie.pausa", { hora: pausa })
     : e.revisado ? t("pie.revisado", { cuando: haceCuanto(e.revisado) }) : t("pie.sinRevisar");
-  $("#pie-plataforma").textContent = t("pie.plataforma", { plataforma: e.plataforma });
+  $$(".pie-revisado").forEach((n) => { n.textContent = revisado; });
+  $$(".pie-plataforma").forEach((n) => { n.textContent = t("pie.plataforma", { plataforma: e.plataforma }); });
+  textoBotonTema();
 
   // Ajustes
   $("#aj-auto").checked = e.ajustes.revisarAuto;
@@ -439,7 +514,8 @@ function cerrarDetalles() {
   const id = ui.detalle?.id;
   ui.detalle = null;
   $("#detalles")?.remove();
-  document.querySelector(`.tarjeta[data-id="${CSS.escape(id || "")}"]`)?.focus();
+  const x = CSS.escape(id || "");
+  document.querySelector(`.losa[data-id="${x}"], .fila[data-id="${x}"]`)?.focus();
 }
 
 function navegarDetalles(paso) {
@@ -634,10 +710,73 @@ function avisar(texto, esError = false) {
 }
 
 $$(".segmento-vista button").forEach((b) => b.addEventListener("click", () => { ui.modo = b.dataset.modo; guardar("ca.modo", ui.modo); pintar(); }));
-$$("#filtros button").forEach((b) => b.addEventListener("click", () => { ui.filtro = b.dataset.filtro; guardar("ca.filtro", ui.filtro); pintar(); }));
+$$("[data-filtro]").forEach((b) => b.addEventListener("click", () => { ui.filtro = b.dataset.filtro; guardar("ca.filtro", ui.filtro); pintar(); }));
 $("#orden").value = ui.orden;
 $("#orden").addEventListener("change", (ev) => { ui.orden = ev.target.value; guardar("ca.orden", ui.orden); pintar(); });
-$("#buscar").addEventListener("input", (ev) => { ui.busqueda = ev.target.value; pintar(); });
+// Dos buscadores (barra y barra lateral) con la misma búsqueda.
+$$("#buscar, #buscar-lateral").forEach((campo) => campo.addEventListener("input", (ev) => {
+  ui.busqueda = ev.target.value;
+  $$("#buscar, #buscar-lateral").forEach((otro) => { if (otro !== campo) otro.value = ui.busqueda; });
+  pintar();
+}));
+// En la cuadrícula el buscador se despliega con la lupa; Escape lo cierra y borra la búsqueda.
+$("#btn-buscar").addEventListener("click", () => {
+  const abierto = document.body.classList.toggle("buscando");
+  if (abierto) return $("#buscar").focus();
+  if (ui.busqueda) { ui.busqueda = ""; $$("#buscar, #buscar-lateral").forEach((i) => { i.value = ""; }); pintar(); }
+});
+$("#buscar").addEventListener("keydown", (ev) => { if (ev.key === "Escape") { ev.stopPropagation(); $("#btn-buscar").click(); } });
+
+/* ---------------- Modo claro / oscuro ----------------
+   Claro por defecto (tema.js lo aplica antes de pintar). Al cambiar, el modo nuevo se abre en un
+   círculo desde el botón; la página anterior se queda quieta y solo se apaga un poco cuando llega
+   la noche. Al terminar, el sol y la luna se cambian con un pequeño rebote. */
+
+const temaActual = () => (document.documentElement.dataset.tema === "oscuro" ? "oscuro" : "claro");
+
+function textoBotonTema() {
+  const b = $("#btn-tema");
+  const texto = t(temaActual() === "oscuro" ? "tema.aClaro" : "tema.aOscuro");
+  b.title = texto;
+  b.setAttribute("aria-label", texto);
+}
+
+function ponerTema(tema) {
+  document.documentElement.dataset.tema = tema;
+  guardar("ca.tema", tema);
+  textoBotonTema();
+}
+const iconoTema = () => { $("#btn-tema").dataset.icono = temaActual() === "oscuro" ? "sol" : "luna"; };
+iconoTema();
+
+let temaEnCurso = false;
+$("#btn-tema").addEventListener("click", () => {
+  // Un clic durante el cambio se ignora: si no, el anterior se corta a medias.
+  if (temaEnCurso) return;
+  const nuevo = temaActual() === "oscuro" ? "claro" : "oscuro";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.startViewTransition) {
+    ponerTema(nuevo);
+    iconoTema();
+    return;
+  }
+  const r = $("#btn-tema").getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  // El círculo termina un 10 % más allá de la esquina más lejana: así esa esquina queda cubierta
+  // antes del final de la curva, sin un pedazo del modo anterior achicándose lento.
+  const radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1.1;
+  temaEnCurso = true;
+  const transicion = document.startViewTransition(() => ponerTema(nuevo));
+  transicion.ready.then(() => {
+    const opciones = { duration: 460, easing: "cubic-bezier(.6, 0, .3, 1)" };
+    document.documentElement.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radio}px at ${x}px ${y}px)`] },
+      { ...opciones, pseudoElement: "::view-transition-new(root)" });
+    if (nuevo === "oscuro") {
+      document.documentElement.animate({ filter: ["brightness(1)", "brightness(.72)"] }, { ...opciones, pseudoElement: "::view-transition-old(root)" });
+    }
+  }).catch(() => {});
+  // Lo que pasa durante el revelado queda tapado por las capturas: el icono gira al terminar.
+  transicion.finished.then(iconoTema, iconoTema).finally(() => { temaEnCurso = false; });
+});
 
 $("#btn-revisar").addEventListener("click", async () => {
   try { await api("/api/revisar", {}); } catch (e) { avisar(e.message, true); }

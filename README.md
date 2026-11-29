@@ -6,7 +6,7 @@
 
 > Un solo lugar para **instalar, actualizar y abrir** mis apps de Windows: eliges una app, Codex baja su instalador oficial, verifica su firma SHA-256 y la deja lista.
 
-[![Versión](https://img.shields.io/badge/versión-v0.4.4-ffb454)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versión-v0.5.0-ffb454)](CHANGELOG.md)
 [![CI](https://github.com/MiguelBigott/codex/actions/workflows/ci.yml/badge.svg)](https://github.com/MiguelBigott/codex/actions/workflows/ci.yml)
 [![Go](https://img.shields.io/badge/Go-1.27+-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![Windows](https://img.shields.io/badge/Windows-10%20·%2011-0078D4)](#-instalación)
@@ -44,7 +44,7 @@
 - **Instala con un clic**: baja el instalador, **verifica su SHA-256** y lo ejecuta como administrador (Windows muestra el aviso de UAC). Acepta setups `.exe` (NSIS e Inno Setup) y paquetes `.msi`, y también desinstala.
 - **Accesos directos**: crea uno para cada app instalada del catálogo, tanto las propias como las de ArtCraft; al iniciar, repara los que falten y actualiza los que apunten a una ruta anterior.
 - **Se actualiza solo**: avisa cuando hay una versión nueva del propio launcher y se pone al día con un clic.
-- **Skin «Terminal»**: fondo negro con una rejilla suave, cada app en su propia tarjeta de esquinas rectas (versión arriba, nombre junto al icono y barra de botones al pie), textos en Inter, versiones en monoespaciada y un solo acento ámbar, con el cursor de `~/codex_`.
+- **Skin «Vitrina»**: limpio, al estilo Apple. En cuadrícula, cada colección abre con su nombre grande, una tira con sus iconos y losas redondeadas; en tabla, una barra lateral con filtros y colecciones y las apps en listas agrupadas, como los Ajustes de macOS. Modo claro por defecto y modo oscuro con los colores del iPhone, que se cambian con un botón de sol y luna. «Abrir» va en azul; «Instalar» y «Actualizar», en naranja.
 - **Ventana propia**: ventana nativa de Windows (WebView2) con su icono nítido en la barra de tareas, sin barra de título del sistema.
 - **En segundo plano**: al cerrar la ventana, Codex sigue en la bandeja del sistema (clic en el icono para volver, clic derecho para salir), y puede abrirse solo al iniciar sesión. Las dos opciones están en Ajustes.
 - **8 idiomas**: español, inglés, francés, alemán, ruso, portugués, chino y japonés. Por defecto usa el idioma del PC (si no es ninguno de esos, inglés), y se puede elegir otro en Ajustes.

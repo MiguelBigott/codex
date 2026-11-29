@@ -3,6 +3,17 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.5.0] - 2026-11-29
+
+### Cambiado
+- Nuevo skin «Vitrina», limpio y al estilo Apple:
+  - **Cuadrícula:** cada colección abre con su nombre grande y un lema, una tira con los iconos de sus apps y losas redondeadas. Cada losa trae nombre y estado, el enlace a GitHub, la descripción y, al pie, la acción, «Detalles ›», la versión con su fecha y el menú «…».
+  - **Tabla:** barra lateral con búsqueda, filtros y colecciones, y las apps en listas agrupadas por colección, numeradas seguido desde ClipVault.
+  - **Panel de detalles:** pasa a ser una hoja redondeada, como en iOS, con el sitio web, GitHub y las versiones.
+  - **Colores:** «Abrir» va en el azul de Apple; «Instalar» y «Actualizar», en naranja.
+  - **Iconos:** se muestran tal como los entrega cada app, sin recortarlos. El de Orchard lleva las esquinas curvas.
+- Modo claro por defecto y modo oscuro con los colores de sistema del iPhone. El botón de sol y luna los cambia con un revelado circular desde el botón, y Codex recuerda la elección.
+
 ## [0.4.4] - 2026-11-29
 
 ### Añadido

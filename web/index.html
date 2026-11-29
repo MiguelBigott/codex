@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Codex</title>
 <link rel="stylesheet" href="app.css">
+<script src="tema.js"></script>
 </head>
 <body class="cargando">
 <div class="redim redim-arriba" data-borde="arriba"></div>
@@ -12,65 +13,83 @@
 <div class="redim redim-arriba-der" data-borde="arriba-der"></div>
 
 <header class="barra" id="barra">
-  <div class="segmento-vista" role="group" aria-label="Vista" data-t-aria="vista">
-    <button type="button" data-modo="cuadricula" class="activo" data-t="vista.cuadricula">Cuadrícula</button>
-    <button type="button" data-modo="tabla" data-t="vista.tabla">Tabla</button>
+  <div class="barra-izq">
+    <div class="marca"><img class="marca-logo" src="logo.svg" alt=""><span class="marca-texto">Codex</span></div>
+    <div class="segmento-vista" role="group" aria-label="Vista" data-t-aria="vista">
+      <button type="button" data-modo="cuadricula" data-t="vista.cuadricula">Cuadrícula</button>
+      <button type="button" data-modo="tabla" data-t="vista.tabla">Tabla</button>
+    </div>
   </div>
-  <div class="marca"><img class="marca-logo" src="logo.svg" alt=""><span class="marca-texto">codex</span><span class="marca-suite">app suite</span></div>
-  <div class="arrastre"></div>
-  <button class="boton-icono" id="btn-revisar" type="button" title="Buscar actualizaciones" aria-label="Buscar actualizaciones" data-t-title="revisar" data-t-aria="revisar">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
-  </button>
-  <button class="boton-icono" id="btn-ajustes" type="button" title="Ajustes" aria-label="Ajustes" data-t-title="ajustes" data-t-aria="ajustes">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
-  </button>
-  <div class="controles" id="controles" hidden>
-    <button type="button" id="btn-min" aria-label="Minimizar" data-t-aria="minimizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
-    <button type="button" id="btn-max" aria-label="Maximizar" data-t-aria="maximizar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11"/></svg></button>
-    <button type="button" id="btn-cerrar" class="cerrar" aria-label="Cerrar" data-t-aria="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+  <nav class="nav-filtros" aria-label="Filtrar apps" data-t-aria="filtros">
+    <button type="button" data-filtro="todas"><span data-t="filtro.todas">Todas</span><span class="cuenta"></span></button>
+    <button type="button" data-filtro="instaladas"><span data-t="filtro.instaladas">Instaladas</span><span class="cuenta"></span></button>
+    <button type="button" data-filtro="actualizaciones"><span data-t="filtro.actualizaciones">Actualizaciones</span><span class="cuenta"></span></button>
+    <button type="button" data-filtro="no-instaladas"><span data-t="filtro.noInstaladas">No instaladas</span><span class="cuenta"></span></button>
+  </nav>
+  <div class="barra-der">
+    <span class="selector selector-orden">
+      <select id="orden" aria-label="Orden" data-t-aria="orden">
+        <option value="suite" data-t="orden.suite">Orden de la suite</option>
+        <option value="nombre" data-t="orden.nombre">Nombre</option>
+        <option value="recientes" data-t="orden.recientes">Más recientes</option>
+        <option value="estado" data-t="orden.estado">Estado</option>
+      </select>
+    </span>
+    <input class="buscador-barra solo-cuadricula" id="buscar" type="search" placeholder="Buscar apps" aria-label="Buscar apps" data-t-placeholder="buscar" data-t-aria="buscar" autocomplete="off" spellcheck="false">
+    <button class="boton-icono solo-cuadricula" id="btn-buscar" type="button" title="Buscar apps" aria-label="Buscar apps" data-t-title="buscar" data-t-aria="buscar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    </button>
+    <button class="boton-icono boton-tema" id="btn-tema" type="button">
+      <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7L5.3 5.3"/></svg>
+    </button>
+    <button class="boton-icono" id="btn-revisar" type="button" title="Buscar actualizaciones" aria-label="Buscar actualizaciones" data-t-title="revisar" data-t-aria="revisar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+    </button>
+    <button class="boton-icono" id="btn-ajustes" type="button" title="Ajustes" aria-label="Ajustes" data-t-title="ajustes" data-t-aria="ajustes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+    </button>
+    <div class="controles" id="controles" hidden>
+      <button type="button" id="btn-min" aria-label="Minimizar" data-t-aria="minimizar"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5h10"/></svg></button>
+      <button type="button" id="btn-max" aria-label="Maximizar" data-t-aria="maximizar"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x=".5" y=".5" width="9" height="9"/></svg></button>
+      <button type="button" id="btn-cerrar" class="cerrar" aria-label="Cerrar" data-t-aria="cerrar"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 10M10 0L0 10"/></svg></button>
+    </div>
   </div>
 </header>
 
-<main class="principal" id="principal">
-  <section class="banner" id="banner" hidden aria-live="polite">
-    <span class="banner-etiqueta" data-t="banner.etiqueta">Actualización</span>
-    <p class="banner-texto" id="banner-texto"></p>
-    <button class="enlace-mono" type="button" id="banner-novedades" data-t="banner.novedades">Novedades ↗</button>
-    <button class="boton boton-claro" type="button" id="banner-actualizar" data-t="banner.actualizar">Actualizar y reiniciar</button>
-    <button class="boton-cuadro" type="button" id="banner-cerrar" aria-label="Ocultar aviso" data-t-aria="banner.ocultar">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
-    </button>
-  </section>
+<section class="banner" id="banner" hidden aria-live="polite">
+  <span class="banner-etiqueta" data-t="banner.etiqueta">Actualización</span>
+  <p class="banner-texto" id="banner-texto"></p>
+  <button class="enlace" type="button" id="banner-novedades" data-t="banner.novedades">Novedades ↗</button>
+  <button class="boton boton-accion" type="button" id="banner-actualizar" data-t="banner.actualizar">Actualizar y reiniciar</button>
+  <button class="boton-cuadro" type="button" id="banner-cerrar" aria-label="Ocultar aviso" data-t-aria="banner.ocultar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+  </button>
+</section>
 
-  <section id="vista-lanzador">
-    <div class="filtros">
-      <div class="segmentos" id="filtros" role="group" aria-label="Filtrar apps" data-t-aria="filtros">
-        <button type="button" data-filtro="todas"><span data-t="filtro.todas">Todas</span> <span class="cuenta"></span></button>
-        <button type="button" data-filtro="instaladas"><span data-t="filtro.instaladas">Instaladas</span> <span class="cuenta"></span></button>
-        <button type="button" data-filtro="actualizaciones"><span data-t="filtro.actualizaciones">Actualizaciones</span> <span class="cuenta"></span></button>
-        <button type="button" data-filtro="no-instaladas"><span data-t="filtro.noInstaladas">No instaladas</span> <span class="cuenta"></span></button>
-      </div>
-      <div class="orden">
-        <label class="etiqueta-mono solo-cuadricula" for="orden" data-t="orden">Orden</label>
-        <div class="selector solo-cuadricula">
-          <select id="orden">
-            <option value="suite" data-t="orden.suite">Orden de la suite</option>
-            <option value="nombre" data-t="orden.nombre">Nombre</option>
-            <option value="recientes" data-t="orden.recientes">Más recientes</option>
-            <option value="estado" data-t="orden.estado">Estado</option>
-          </select>
-        </div>
-        <input class="buscador" id="buscar" type="search" placeholder="Buscar apps" data-t-placeholder="buscar" autocomplete="off" spellcheck="false">
-      </div>
-    </div>
-    <div id="contenido"></div>
-  </section>
+<main class="principal" id="principal">
+  <div id="contenido"></div>
+  <footer class="pie"><span class="pie-revisado" data-t="pie.sinRevisar">Sin revisar todavía</span><span class="pie-plataforma"></span></footer>
 </main>
 
-<footer class="pie">
-  <span id="pie-revisado" data-t="pie.sinRevisar">Sin revisar todavía</span>
-  <span id="pie-plataforma"></span>
-</footer>
+<div class="vista-tabla" id="vista-tabla" hidden>
+  <nav class="lateral" aria-label="Filtros y colecciones" data-t-aria="lateral">
+    <label class="lateral-buscar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      <input id="buscar-lateral" type="search" placeholder="Buscar apps" aria-label="Buscar apps" data-t-placeholder="buscar" data-t-aria="buscar" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="lateral-filtros" role="group" aria-label="Filtrar apps" data-t-aria="filtros">
+      <button type="button" data-filtro="todas"><span class="chip chip-todas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><span class="lateral-texto" data-t="filtro.todas">Todas</span><span class="cuenta"></span></button>
+      <button type="button" data-filtro="instaladas"><span class="chip chip-instaladas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="lateral-texto" data-t="filtro.instaladas">Instaladas</span><span class="cuenta"></span></button>
+      <button type="button" data-filtro="actualizaciones"><span class="chip chip-actualizaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="lateral-texto" data-t="filtro.actualizaciones">Actualizaciones</span><span class="cuenta"></span></button>
+      <button type="button" data-filtro="no-instaladas"><span class="chip chip-no-instaladas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="lateral-texto" data-t="filtro.noInstaladas">No instaladas</span><span class="cuenta"></span></button>
+    </div>
+    <div class="lateral-seccion" data-t="colecciones">Colecciones</div>
+    <div class="lateral-colecciones" id="lateral-colecciones"></div>
+    <div class="lateral-pie"><span class="pie-revisado"></span><span class="pie-plataforma"></span></div>
+  </nav>
+  <main class="tabla-contenido" id="tabla-contenido"></main>
+</div>
 
 <div class="menu" id="menu" role="menu" hidden></div>
 
