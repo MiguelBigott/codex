@@ -212,16 +212,18 @@ body.buscando .buscador-barra { width: 190px; opacity: 1; padding: 0 10px; margi
 .boton-tema .sol path { transform-origin: 12px 12px; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1) .04s; }
 .boton-tema:not([data-icono="sol"]) .sol path { transform: scale(.4); }
 
-/* Botones de la ventana: el semáforo de macOS, arriba a la derecha, en el orden de Windows
-   (minimizar, ampliar y cerrar en la esquina), cada uno con su color de macOS. Los símbolos aparecen al pasar el mouse por el grupo; con la ventana inactiva, los
-   tres quedan grises. */
-.controles { display: flex; align-items: center; gap: 8px; padding: 0 18px 0 12px; height: 100%; }
-.controles button { width: 12px; height: 12px; border-radius: 50%; display: grid; place-items: center; position: relative; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .12); }
-.controles button::before { content: ""; position: absolute; inset: -6px -4px; } /* área de clic más generosa */
-.controles .cerrar { background: #ff5f57; }
-.controles .minimizar { background: #febc2e; }
-.controles .ampliar { background: #28c840; }
-.controles svg { width: 12px; height: 12px; opacity: 0; transition: opacity .12s ease; }
+/* Botones de la ventana: el semáforo de macOS, arriba a la derecha y en el orden de Windows
+   (minimizar, ampliar y cerrar en la esquina), cada uno con su color de macOS. Los símbolos
+   aparecen al pasar el mouse por el grupo; con la ventana inactiva, las luces quedan grises. */
+.controles { display: flex; align-items: stretch; height: 100%; margin-left: 4px; }
+/* El botón es el área de clic, como en Windows (46 px de ancho y todo el alto de la barra); la
+   luz de color va centrada adentro. */
+.controles button { width: 46px; height: 100%; display: grid; place-items: center; }
+.controles .luz { width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .12); transition: filter .1s ease; }
+.controles .cerrar .luz { background: #ff5f57; }
+.controles .minimizar .luz { background: #febc2e; }
+.controles .ampliar .luz { background: #28c840; }
+.controles svg { width: 14px; height: 14px; opacity: 0; transition: opacity .12s ease; }
 .controles .cerrar svg, .controles .minimizar svg { fill: none; stroke: rgba(77, 0, 0, .72); stroke-width: 1.3; }
 .controles .minimizar svg { stroke: rgba(99, 52, 0, .78); }
 .controles .ampliar svg { fill: rgba(0, 72, 0, .72); stroke: none; }
@@ -229,9 +231,10 @@ body.buscando .buscador-barra { width: 190px; opacity: 1; padding: 0 10px; margi
 body.maximizada .controles .ampliar .ampliar-abrir { display: none; }
 body.maximizada .controles .ampliar .ampliar-cerrar { display: inline; }
 .controles:hover svg, .controles button:focus-visible svg { opacity: 1; }
-.controles button:active { filter: brightness(.82); }
-.controles button:focus-visible { outline-offset: 3px; border-radius: 50%; }
-body.inactiva .controles:not(:hover) button { background: var(--relleno-hover); box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--texto) 10%, transparent); }
+.controles button:active .luz { filter: brightness(.82); }
+.controles button:focus-visible { outline: none; }
+.controles button:focus-visible .luz { outline: 2px solid var(--foco); outline-offset: 2px; }
+body.inactiva .controles:not(:hover) .luz { background: var(--relleno-hover); box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--texto) 10%, transparent); }
 
 /* Con la búsqueda abierta, el campo ocupa el lugar de los filtros (como en apple.com). */
 body.buscando .nav-filtros { visibility: hidden; }

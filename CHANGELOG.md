@@ -3,6 +3,11 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.5.2] - 2026-11-29
+
+### Cambiado
+- Las luces del semáforo son un poco más grandes y cada botón tiene el área de clic de los botones de Windows: 46 px de ancho y todo el alto de la barra.
+
 ## [0.5.1] - 2026-11-29
 
 ### Cambiado
