@@ -359,7 +359,7 @@ func (l *Launcher) Instalar(id string) error {
 		defer os.Remove(archivo)
 		l.avance(id, "instalando", -1)
 		carpeta := filepath.Join(carpetaSuite(), nombre)
-		exe, args := archivo, "/S /D="+carpeta // NSIS: /D= siempre al final y sin comillas
+		exe, args := archivo, argumentosInstalador(app, carpeta)
 		if app.EsMSI() {
 			exe, args = "msiexec.exe", `/i "`+archivo+`" /qn /norestart`
 			if app.PropiedadCarpeta != "" {
@@ -371,8 +371,8 @@ func (l *Launcher) Instalar(id string) error {
 		}
 		ejecutar := ejecutarElevado
 		if app.PorUsuario {
-			// Se instala para el usuario, en la carpeta que elige: sin /D= ni permiso de administrador.
-			args, ejecutar = "/S", ejecutarNormal
+			// Se instala para el usuario, en la carpeta que elige, sin permiso de administrador.
+			ejecutar = ejecutarNormal
 		}
 		codigo, err := ejecutar(exe, args, true)
 		switch {
@@ -398,6 +398,23 @@ func (l *Launcher) Instalar(id string) error {
 	return nil
 }
 
+// argumentosInstalador arma la línea para instalar en silencio un setup .exe (el MSI va aparte).
+func argumentosInstalador(app AppCatalogo, carpeta string) string {
+	if app.EsInno() {
+		// Inno Setup: sin ventanas ni preguntas. Por usuario se queda en la carpeta que elige el
+		// setup; para todo el PC, en la de la suite.
+		args := "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-"
+		if app.PorUsuario {
+			return args + " /CURRENTUSER"
+		}
+		return args + ` /ALLUSERS /DIR="` + carpeta + `"`
+	}
+	if app.PorUsuario {
+		return "/S" // NSIS por usuario: sin /D=, elige su propia carpeta
+	}
+	return "/S /D=" + carpeta // NSIS: /D= siempre al final y sin comillas
+}
+
 func (l *Launcher) Desinstalar(id string) error {
 	app, ok := l.app(id)
 	if !ok {
@@ -416,6 +433,8 @@ func (l *Launcher) Desinstalar(id string) error {
 		if guid := codigoProductoMSI(inst.Desinstalar); guid != "" {
 			// MSI: «MsiExec.exe /I{...}» abre el asistente; /x desinstala en silencio.
 			exe, args = "msiexec.exe", "/x "+guid+" /qn /norestart"
+		} else if !inst.Silencioso && app.EsInno() {
+			args += " /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
 		} else if !inst.Silencioso && !app.PorUsuario {
 			// /S es de NSIS; las apps por usuario traen su propio desinstalador.
 			args += " /S"

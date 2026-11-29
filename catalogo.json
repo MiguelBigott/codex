@@ -1013,6 +1013,82 @@
       "porUsuario": true,
       "seActualizaSola": true,
       "archivoInstalador": "Recordly-windows-x64.exe"
+    },
+    {
+      "id": "concat",
+      "nombre": "Concat",
+      "sufijo": "",
+      "descripcion": "Editor de video gratuito y de código abierto",
+      "color": "#0568fd",
+      "categoria": "sfg545",
+      "repo": "jub0t/concat",
+      "web": "https://concatapp.com",
+      "autor": "jub0t",
+      "icono": "https://raw.githubusercontent.com/jub0t/concat/HEAD/assets/icons/concat_logo_256.png",
+      "formato": "inno",
+      "traducciones": {
+        "en": {
+          "descripcion": "Free, open-source video editor"
+        },
+        "fr": {
+          "descripcion": "Éditeur vidéo gratuit et open source"
+        },
+        "de": {
+          "descripcion": "Kostenloser Open-Source-Videoeditor"
+        },
+        "ru": {
+          "descripcion": "Бесплатный видеоредактор с открытым кодом"
+        },
+        "pt": {
+          "descripcion": "Editor de vídeo gratuito e de código aberto"
+        },
+        "zh": {
+          "descripcion": "免费开源的视频编辑器"
+        },
+        "ja": {
+          "descripcion": "無料でオープンソースの動画編集ソフト"
+        }
+      },
+      "porUsuario": true,
+      "seActualizaSola": true
+    },
+    {
+      "id": "ytm-rs",
+      "nombre": "ytm-rs",
+      "sufijo": "",
+      "descripcion": "Reproductor de música nativo y liviano",
+      "color": "#ff4e45",
+      "categoria": "sfg545",
+      "repo": "grapedjuice/ytm-rs",
+      "web": "https://grapedjuice.github.io/ytm-rs/",
+      "autor": "grapedjuice",
+      "icono": "https://raw.githubusercontent.com/grapedjuice/ytm-rs/HEAD/assets/icon/icon.png",
+      "formato": "inno",
+      "traducciones": {
+        "en": {
+          "descripcion": "Light, native music player"
+        },
+        "fr": {
+          "descripcion": "Lecteur de musique natif et léger"
+        },
+        "de": {
+          "descripcion": "Schlanker, nativer Musikplayer"
+        },
+        "ru": {
+          "descripcion": "Лёгкий нативный музыкальный плеер"
+        },
+        "pt": {
+          "descripcion": "Player de música nativo e leve"
+        },
+        "zh": {
+          "descripcion": "轻巧的原生音乐播放器"
+        },
+        "ja": {
+          "descripcion": "軽快なネイティブ音楽プレーヤー"
+        }
+      },
+      "porUsuario": true,
+      "seActualizaSola": true
     }
   ]
 }

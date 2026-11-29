@@ -6,11 +6,11 @@
 
 > Un solo lugar para **instalar, actualizar y abrir** mis apps de Windows: eliges una app, Codex baja su instalador oficial, verifica su firma SHA-256 y la deja lista.
 
-[![Versión](https://img.shields.io/badge/versión-v0.4.3-ffb454)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versión-v0.4.4-ffb454)](CHANGELOG.md)
 [![CI](https://github.com/MiguelBigott/codex/actions/workflows/ci.yml/badge.svg)](https://github.com/MiguelBigott/codex/actions/workflows/ci.yml)
 [![Go](https://img.shields.io/badge/Go-1.27+-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![Windows](https://img.shields.io/badge/Windows-10%20·%2011-0078D4)](#-instalación)
-[![Apps](https://img.shields.io/badge/apps-25-c9a45c)](#-catálogo)
+[![Apps](https://img.shields.io/badge/apps-27-c9a45c)](#-catálogo)
 [![Licencia](https://img.shields.io/badge/licencia-MIT-3f9d6e)](LICENSE)
 
 [Historial de versiones](CHANGELOG.md) · [Releases](../../releases) · [Descargar el instalador](../../releases/latest)
@@ -41,7 +41,7 @@
 - **Panel de detalles**: un clic en una app abre su página, como en el launcher de ArtCraft: titular, descripción, funciones y plataformas, y de la última versión el número, la fecha, el tamaño y las novedades. Está en español y en inglés (se abre en el idioma de Codex y un botón ES / EN lo cambia); las flechas pasan de app y Esc lo cierra.
 - **Sabe qué tienes**: detecta qué apps están instaladas y en qué versión leyendo el registro de Windows, aunque no las hayas instalado desde Codex.
 - **Siempre al día**: consulta la última versión de cada app en sus releases de GitHub y marca las que tienen actualización. Mira primero la página pública de releases, que no cuenta para el límite de consultas de GitHub, y usa la API solo cuando hay una versión nueva; si GitHub pausa las consultas, sigue mostrando las últimas versiones conocidas.
-- **Instala con un clic**: baja el instalador, **verifica su SHA-256** y lo ejecuta como administrador (Windows muestra el aviso de UAC). Acepta setups `.exe` (NSIS) y paquetes `.msi`, y también desinstala.
+- **Instala con un clic**: baja el instalador, **verifica su SHA-256** y lo ejecuta como administrador (Windows muestra el aviso de UAC). Acepta setups `.exe` (NSIS e Inno Setup) y paquetes `.msi`, y también desinstala.
 - **Accesos directos**: crea uno para cada app instalada del catálogo, tanto las propias como las de ArtCraft; al iniciar, repara los que falten y actualiza los que apunten a una ruta anterior.
 - **Se actualiza solo**: avisa cuando hay una versión nueva del propio launcher y se pone al día con un clic.
 - **Skin «Terminal»**: fondo negro con una rejilla suave, cada app en su propia tarjeta de esquinas rectas (versión arriba, nombre junto al icono y barra de botones al pie), textos en Inter, versiones en monoespaciada y un solo acento ámbar, con el cursor de `~/codex_`.
@@ -51,7 +51,7 @@
 
 ## 📚 Catálogo
 
-La tabla numera las apps en el orden del catálogo, desde ClipVault (01) hasta Recordly (25). Los colores de ArtCraft son los mismos que en su propio launcher. La colección Gallery reúne apps de terceros: Orchard, SolidCraft, MailCraft (de la comunidad, que el launcher de ArtCraft también instala), OBS Studio y Recordly.
+La tabla numera las apps en el orden del catálogo, desde ClipVault (01) hasta ytm-rs (27). Los colores de ArtCraft son los mismos que en su propio launcher. La colección Gallery reúne apps de terceros: Orchard, SolidCraft, MailCraft (de la comunidad, que el launcher de ArtCraft también instala), OBS Studio, Recordly, Concat y ytm-rs.
 
 | # | App | Qué hace | Autor | Repositorio |
 |---|---|---|---|---|
@@ -80,6 +80,8 @@ La tabla numera las apps en el orden del catálogo, desde ClipVault (01) hasta R
 | 23 | <img src="https://raw.githubusercontent.com/UCS-Care-Group/mailcraft/HEAD/assets/app-icon/hicolor/256x256/apps/io.github.billsecond.mailcraft.png" width="20" alt=""> **MailCraft** | Correo, calendario y contactos | [UCS Care Group](https://mailcraft.work) | [UCS-Care-Group/mailcraft](https://github.com/UCS-Care-Group/mailcraft) |
 | 24 | **OBS Studio** | Grabación y transmisión de video en directo | [OBS Project](https://obsproject.com) | [obsproject/obs-studio](https://github.com/obsproject/obs-studio) |
 | 25 | <img src="https://raw.githubusercontent.com/webadderallorg/recordly/HEAD/icons/icons/png/256x256.png" width="20" alt=""> **Recordly** | Grabación de pantalla para videos de demostración | [webadderall](https://recordly.dev) | [webadderallorg/recordly](https://github.com/webadderallorg/recordly) |
+| 26 | <img src="https://raw.githubusercontent.com/jub0t/concat/HEAD/assets/icons/concat_logo_256.png" width="20" alt=""> **Concat** | Editor de video gratuito y de código abierto | [jub0t](https://concatapp.com) | [jub0t/concat](https://github.com/jub0t/concat) |
+| 27 | <img src="https://raw.githubusercontent.com/grapedjuice/ytm-rs/HEAD/assets/icon/icon.png" width="20" alt=""> **ytm-rs** | Reproductor de música nativo y liviano | [grapedjuice](https://grapedjuice.github.io/ytm-rs/) | [grapedjuice/ytm-rs](https://github.com/grapedjuice/ytm-rs) |
 
 Cada app nueva entra al catálogo cuando tiene su primera versión publicada.
 
@@ -129,7 +131,7 @@ Para revisar la interfaz en un navegador, sin ventana, ejecuta el launcher con `
 | `main.go` | Arranque, instancia única y ventana |
 | `ventana.go` | Ventana nativa sin barra de título (el encabezado de la interfaz hace de barra) |
 | `servidor.go` | Servidor local (solo `127.0.0.1`, con clave por sesión) que usa la interfaz |
-| `launcher.go` | Estado, revisión de versiones, descargas verificadas e instalaciones (NSIS y MSI) |
+| `launcher.go` | Estado, revisión de versiones, descargas verificadas e instalaciones (NSIS, Inno Setup y MSI) |
 | `releases.go` | Consulta a la API de GitHub y sumas SHA-256 |
 | `instalados.go` | Apps instaladas según el registro de Windows |
 | `elevar.go` | Ejecución como administrador (UAC) |
@@ -156,7 +158,7 @@ Cada app vive en su propio repositorio público y se define en [`catalogo.json`]
 | `categoria` | Sección donde aparece |
 | `repo` | Repositorio de GitHub (`usuario/repo`) donde publica sus versiones |
 | `web` | Sitio web (opcional) |
-| `formato` | `nsis` (setup `.exe`, por defecto) o `msi` |
+| `formato` | `nsis` (setup `.exe`, por defecto), `msi` o `inno` (setup de Inno Setup) |
 | `propiedadCarpeta` | Solo MSI: propiedad que fija la carpeta (p. ej. `INSTALLFOLDER`) |
 | `nombreRegistro` | Nombre con el que se registra en Windows (por defecto `nombre`+`sufijo`) |
 | `ejecutable` | `.exe` dentro de su carpeta (por defecto `nombre`+`sufijo`.exe) |
@@ -191,6 +193,8 @@ Las apps del catálogo tienen sus propias licencias y Codex las descarga de sus 
 - [Orchard](https://github.com/sfg5453/orchard) es de [SFG545](https://sfg545.dev/orchard), con licencia AGPL 3.0 (su motor de mezcla, PolyForm Shield). Codex la muestra con su icono oficial y su crédito; su botón «Instalar» abre la [página oficial de descarga](https://sfg545.dev/orchard), porque su instalador de Windows ya no se publica en GitHub ni trae suma SHA-256, y la app se mantiene al día con su propio actualizador.
 - [OBS Studio](https://github.com/obsproject/obs-studio) es de [OBS Project](https://obsproject.com), con licencia GPL 2.0. Codex la muestra con su crédito y baja su instalador oficial de GitHub sin modificarlo.
 - [Recordly](https://github.com/webadderallorg/recordly) es de [webadderall](https://recordly.dev), con licencia AGPL 3.0. Codex la muestra con su icono oficial y su crédito, y baja su instalador oficial de GitHub sin modificarlo; la app se mantiene al día con su propio actualizador.
+- [Concat](https://github.com/jub0t/concat) es de [jub0t](https://concatapp.com), con licencia AGPL 3.0. Codex la muestra con su icono oficial y su crédito, y baja su instalador oficial de GitHub sin modificarlo; la app se mantiene al día con su propio actualizador.
+- [ytm-rs](https://github.com/grapedjuice/ytm-rs) es de [grapedjuice](https://grapedjuice.github.io/ytm-rs/), con licencia GPL 3.0. Codex la muestra con su icono oficial y su crédito, y baja su instalador oficial de GitHub sin modificarlo; la app se mantiene al día con su propio actualizador.
 - Tipografías [Inter](https://rsms.me/inter/) y [Space Mono](https://fonts.google.com/specimen/Space+Mono), con licencia SIL Open Font License.
 - Ventana con [go-webview2](https://github.com/jchv/go-webview2) (MIT).
 

@@ -53,8 +53,9 @@ func esCacheInstaladorWindows(ruta string) bool {
 }
 
 // coincideNombre dice si el DisplayName del registro es el de la app: igual, o el nombre seguido
-// de su versión («Recordly 1.4.0», como registran los instaladores de electron-builder). Tras el
-// espacio tiene que venir un número, así «Recordly Helper» no cuenta.
+// de su versión («Recordly 1.4.0», como registran los instaladores de electron-builder, o
+// «ytm-rs version 0.4.0», el nombre por defecto de Inno Setup). Tras el espacio tiene que venir
+// un número, así «Recordly Helper» no cuenta.
 func coincideNombre(registrado, nombre string) bool {
 	r := strings.TrimSpace(registrado)
 	if strings.EqualFold(r, nombre) {
@@ -63,7 +64,8 @@ func coincideNombre(registrado, nombre string) bool {
 	if nombre == "" || len(r) <= len(nombre)+1 || !strings.EqualFold(r[:len(nombre)], nombre) || r[len(nombre)] != ' ' {
 		return false
 	}
-	resto := strings.TrimPrefix(strings.ToLower(r[len(nombre)+1:]), "v")
+	resto := strings.ToLower(r[len(nombre)+1:])
+	resto = strings.TrimPrefix(strings.TrimPrefix(resto, "version "), "v")
 	return resto != "" && resto[0] >= '0' && resto[0] <= '9'
 }
 

@@ -440,6 +440,8 @@ func esInstaladorWin64(n string) bool {
 	if !strings.HasSuffix(n, ".exe") || !(strings.Contains(n, "setup") || strings.Contains(n, "installer")) {
 		return false
 	}
+	// «x86_64» es de 64 bits (Concat-0.2.13-windows-x86_64-setup.exe); «x86» a secas, de 32.
+	n = strings.ReplaceAll(n, "x86_64", "x64")
 	return !strings.Contains(n, "arm64") && !strings.Contains(n, "x86") && !strings.Contains(n, "win32")
 }
 

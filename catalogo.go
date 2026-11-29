@@ -34,7 +34,7 @@ type AppCatalogo struct {
 	Ejecutable string `json:"ejecutable"`
 	// Ejemplo: app que aún no existe; se muestra como «Próximamente».
 	Ejemplo bool `json:"ejemplo"`
-	// Formato del instalador: "nsis" (setup .exe, por defecto) o "msi".
+	// Formato del instalador: "nsis" (setup .exe, por defecto), "msi" o "inno" (setup de Inno Setup).
 	Formato string `json:"formato"`
 	// Propiedad del MSI que fija la carpeta de instalación (p. ej. INSTALLFOLDER).
 	PropiedadCarpeta string `json:"propiedadCarpeta"`
@@ -80,6 +80,8 @@ type Traduccion struct {
 
 func (a AppCatalogo) EsMSI() bool { return strings.EqualFold(a.Formato, "msi") }
 
+func (a AppCatalogo) EsInno() bool { return strings.EqualFold(a.Formato, "inno") }
+
 func (a AppCatalogo) NombreCompleto() string { return a.Nombre + a.Sufijo }
 
 func (a AppCatalogo) Registro() string {
@@ -121,7 +123,7 @@ func cargarCatalogo() (Catalogo, error) {
 		if a.Repo != "" && strings.Count(a.Repo, "/") != 1 {
 			return c, fmt.Errorf("catálogo: repo inválido en %s", a.ID)
 		}
-		if f := strings.ToLower(a.Formato); f != "" && f != "nsis" && f != "msi" {
+		if f := strings.ToLower(a.Formato); f != "" && f != "nsis" && f != "msi" && f != "inno" {
 			return c, fmt.Errorf("catálogo: formato %q desconocido en %s", a.Formato, a.ID)
 		}
 		if a.Icono != "" && !strings.HasPrefix(a.Icono, "https://") {

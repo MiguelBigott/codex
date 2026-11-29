@@ -3,6 +3,16 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.4.4] - 2026-11-29
+
+### Añadido
+- Concat, el editor de video gratuito y de código abierto, y ytm-rs, un reproductor de música nativo y liviano, en la colección Gallery, con su icono, su crédito y su página de detalles en español y en inglés. Se instalan para el usuario, sin permiso de administrador, y se mantienen al día con su propio actualizador.
+- Formato de instalador `inno` en el catálogo: Codex instala y desinstala en silencio los setups de Inno Setup.
+
+### Corregido
+- Los instaladores marcados `x86_64` se reconocen como de 64 bits; antes se descartaban como si fueran de 32.
+- Se detectan como instaladas las apps que Inno Setup registra con su nombre por defecto («ytm-rs version 0.4.0»).
+
 ## [0.4.3] - 2026-11-26
 
 ### Añadido

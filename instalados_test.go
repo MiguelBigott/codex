@@ -49,3 +49,57 @@ func TestReleaseDeArchivoExacto(t *testing.T) {
 		t.Error("sin archivoInstalador no debería reconocer ese nombre")
 	}
 }
+
+// Inno Setup registra «<nombre> version <versión>» si el script no fija UninstallDisplayName.
+func TestCoincideNombreInno(t *testing.T) {
+	casos := []struct {
+		registrado, nombre string
+		ok                 bool
+	}{
+		{"ytm-rs version 0.4.0", "ytm-rs", true},
+		{"ytm-rs version 0.4.1-nightly.20261128", "ytm-rs", true},
+		{"ytm-rs version", "ytm-rs", false},
+		{"ytm-rs versionado", "ytm-rs", false},
+		{"Concat", "Concat", true},
+	}
+	for _, c := range casos {
+		if got := coincideNombre(c.registrado, c.nombre); got != c.ok {
+			t.Errorf("coincideNombre(%q, %q) = %v", c.registrado, c.nombre, got)
+		}
+	}
+}
+
+// «x86_64» es de 64 bits; «x86» a secas y «win32», de 32.
+func TestInstaladorX86_64(t *testing.T) {
+	casos := map[string]bool{
+		"concat-0.2.13-windows-x86_64-setup.exe": true,
+		"ytm-rs-setup-0.4.0.exe":                 true,
+		"ytm-rs-setup-0.4.0-arm64.exe":           false,
+		"app-1.0-x86-setup.exe":                  false,
+		"app-1.0-win32-setup.exe":                false,
+	}
+	for n, ok := range casos {
+		if got := esInstaladorWin64(n); got != ok {
+			t.Errorf("esInstaladorWin64(%q) = %v", n, got)
+		}
+	}
+}
+
+// Inno Setup se instala en silencio con sus propios parámetros; NSIS sigue igual.
+func TestArgumentosInstalador(t *testing.T) {
+	carpeta := `C:\Program Files\Codex\App`
+	casos := []struct {
+		app  AppCatalogo
+		args string
+	}{
+		{AppCatalogo{Formato: "inno", PorUsuario: true}, "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CURRENTUSER"},
+		{AppCatalogo{Formato: "inno"}, `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /ALLUSERS /DIR="` + carpeta + `"`},
+		{AppCatalogo{PorUsuario: true}, "/S"},
+		{AppCatalogo{}, "/S /D=" + carpeta},
+	}
+	for _, c := range casos {
+		if got := argumentosInstalador(c.app, carpeta); got != c.args {
+			t.Errorf("%+v: %q", c.app, got)
+		}
+	}
+}

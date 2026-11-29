@@ -1454,5 +1454,133 @@
         ]
       }
     }
+  },
+  "concat": {
+    "idioma": "en",
+    "titular": "The free, open-source, cross-platform video editor.",
+    "acerca": "Concat is a free, open-source video editor for macOS, Windows, Linux and Android. It covers what most edits need, with no watermark, no account, no subscription and no upload.\n\nEverything runs on your machine. The AI models for captions, voices and cutouts download once and work offline after that, so your footage never leaves your disk.",
+    "plataformas": "macOS, Windows, Linux, Android",
+    "funciones": [
+      {
+        "titulo": "Auto-captions",
+        "texto": "Captions in the language you speak, made on your machine, styled and placed on the timeline."
+      },
+      {
+        "titulo": "Voice tools",
+        "texto": "Pull a voice out of its music or noise, clean it up with one switch, record a voiceover, or generate speech with a local voice."
+      },
+      {
+        "titulo": "Cutouts and masks",
+        "texto": "Background removal, a green screen that keys itself, and stacked masks on every clip, each with its own keyframes."
+      },
+      {
+        "titulo": "Effects and animation",
+        "texto": "Over 100 effects, filters and transitions, in, out and loop animations, keyframes with a curve editor, and speed ramps."
+      },
+      {
+        "titulo": "A precise timeline",
+        "texto": "Multiple tracks and timelines, split, trim, ripple and a magnetic timeline, with every cut landing on the frame."
+      },
+      {
+        "titulo": "Export",
+        "texto": "H.264, HEVC and AV1 on your computer's own encoder, up to 4K at 60 fps with 10-bit color."
+      }
+    ],
+    "traducciones": {
+      "es": {
+        "titular": "El editor de video gratuito, de código abierto y multiplataforma.",
+        "acerca": "Concat es un editor de video gratuito y de código abierto para macOS, Windows, Linux y Android. Cubre lo que necesitan la mayoría de las ediciones, sin marca de agua, sin cuenta, sin suscripción y sin subir nada.\n\nTodo funciona en tu equipo. Los modelos de IA para subtítulos, voces y recortes se descargan una vez y después funcionan sin conexión, así que tus videos nunca salen de tu disco.",
+        "funciones": [
+          {
+            "titulo": "Subtítulos automáticos",
+            "texto": "Subtítulos en el idioma que hablas, hechos en tu equipo, con estilo y ya puestos en la línea de tiempo."
+          },
+          {
+            "titulo": "Herramientas de voz",
+            "texto": "Separa una voz de la música o del ruido, límpiala con un interruptor, graba una narración o genera habla con una voz local."
+          },
+          {
+            "titulo": "Recortes y máscaras",
+            "texto": "Quita el fondo, usa una pantalla verde que se ajusta sola y apila máscaras en cada clip, cada una con sus fotogramas clave."
+          },
+          {
+            "titulo": "Efectos y animación",
+            "texto": "Más de 100 efectos, filtros y transiciones, animaciones de entrada, salida y bucle, fotogramas clave con editor de curvas y rampas de velocidad."
+          },
+          {
+            "titulo": "Línea de tiempo precisa",
+            "texto": "Varias pistas y líneas de tiempo, dividir, recortar, cerrar huecos y modo magnético, con cada corte justo en su fotograma."
+          },
+          {
+            "titulo": "Exportación",
+            "texto": "H.264, HEVC y AV1 con el codificador de tu equipo, hasta 4K a 60 fps con color de 10 bits."
+          }
+        ]
+      }
+    }
+  },
+  "ytm-rs": {
+    "idioma": "en",
+    "titular": "Your music in a fast, native desktop app.",
+    "acerca": "ytm-rs is a music player built in Rust, with no Electron and no browser running inside. It draws everything itself, so it starts quickly and uses around 130 MB of memory while playing.\n\nIt brings your feed, library and playlists, with karaoke lyrics, 30 themes and listening together with friends.",
+    "plataformas": "Windows, macOS, Linux",
+    "funciones": [
+      {
+        "titulo": "Karaoke lyrics",
+        "texto": "Word-by-word synced lyrics with automatic fallback, romanization, translations and per-song timing offsets."
+      },
+      {
+        "titulo": "30 themes",
+        "texto": "Each theme restyles the whole app in light or dark mode, with frosted glass where it has it, and an accent color of your choice."
+      },
+      {
+        "titulo": "Playback",
+        "texto": "Queue, song radio, smart shuffle, repeat, gapless playback and crossfade, with the next track ready for instant skips."
+      },
+      {
+        "titulo": "Sound",
+        "texto": "Volume normalization, a 10-band equalizer with presets, playback speed and transpose."
+      },
+      {
+        "titulo": "Listen together",
+        "texto": "Start a jam, share the link, and up to 16 people hear the same song at the same moment."
+      },
+      {
+        "titulo": "Desktop",
+        "texto": "System media controls, taskbar buttons, close to tray, a mini player, scrobbling and 21 interface languages."
+      }
+    ],
+    "traducciones": {
+      "es": {
+        "titular": "Tu música en una app de escritorio rápida y nativa.",
+        "acerca": "ytm-rs es un reproductor de música hecho en Rust, sin Electron y sin un navegador por dentro. Dibuja todo por sí mismo, así que abre rápido y usa unos 130 MB de memoria mientras suena.\n\nTrae tu inicio, tu biblioteca y tus listas, con letras tipo karaoke, 30 temas y la opción de escuchar junto a tus amigos.",
+        "funciones": [
+          {
+            "titulo": "Letras tipo karaoke",
+            "texto": "Letras sincronizadas palabra por palabra, con respaldo automático, romanización, traducciones y ajuste de tiempo por canción."
+          },
+          {
+            "titulo": "30 temas",
+            "texto": "Cada tema cambia toda la app, en modo claro u oscuro, con vidrio esmerilado donde lo trae, y un color de acento a tu gusto."
+          },
+          {
+            "titulo": "Reproducción",
+            "texto": "Cola, radio de canción, aleatorio inteligente, repetir, reproducción sin pausas y fundido, con la siguiente canción lista para saltar al instante."
+          },
+          {
+            "titulo": "Sonido",
+            "texto": "Normalización de volumen, ecualizador de 10 bandas con ajustes, velocidad de reproducción y cambio de tono."
+          },
+          {
+            "titulo": "Escuchar juntos",
+            "texto": "Abre una sesión, comparte el enlace y hasta 16 personas oyen la misma canción al mismo tiempo."
+          },
+          {
+            "titulo": "Escritorio",
+            "texto": "Controles multimedia del sistema, botones en la barra de tareas, minimizar a la bandeja, minirreproductor, scrobbling y 21 idiomas."
+          }
+        ]
+      }
+    }
   }
 }
