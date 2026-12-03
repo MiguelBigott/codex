@@ -144,6 +144,50 @@
       }
     },
     {
+      "id": "callcounter",
+      "nombre": "Call Counter",
+      "sufijo": "",
+      "descripcion": "Contador de llamadas",
+      "similar": "Métricas diarias y mensuales, con reportes en Excel y PDF",
+      "color": "#c64a3b",
+      "categoria": "codex",
+      "repo": "MiguelBigott/call-counter",
+      "web": "",
+      "ejecutable": "CallCounter.exe",
+      "icono": "https://raw.githubusercontent.com/MiguelBigott/call-counter/main/logo-contador.png",
+      "traducciones": {
+        "en": {
+          "descripcion": "Call counter",
+          "similar": "Daily and monthly metrics, with Excel and PDF reports"
+        },
+        "fr": {
+          "descripcion": "Compteur d'appels",
+          "similar": "Statistiques quotidiennes et mensuelles, avec rapports Excel et PDF"
+        },
+        "de": {
+          "descripcion": "Anrufzähler",
+          "similar": "Tages- und Monatswerte, mit Berichten als Excel und PDF"
+        },
+        "ru": {
+          "descripcion": "Счётчик звонков",
+          "similar": "Статистика по дням и месяцам, отчёты в Excel и PDF"
+        },
+        "pt": {
+          "descripcion": "Contador de chamadas",
+          "similar": "Métricas diárias e mensais, com relatórios em Excel e PDF"
+        },
+        "zh": {
+          "descripcion": "通话计数器",
+          "similar": "每日和每月统计，可导出 Excel 和 PDF 报告"
+        },
+        "ja": {
+          "descripcion": "通話カウンター",
+          "similar": "日別・月別の集計と Excel・PDF のレポート"
+        }
+      },
+      "porUsuario": true
+    },
+    {
       "id": "photocraft",
       "nombre": "Photo",
       "sufijo": "Craft",

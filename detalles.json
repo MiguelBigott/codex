@@ -191,6 +191,70 @@
       }
     }
   },
+  "callcounter": {
+    "idioma": "es",
+    "titular": "Registra tus llamadas de cada día y mira cómo van tus días y tus meses.",
+    "acerca": "Escribe el total de hoy, o el de cualquier otro día, y Call Counter arma los gráficos y las comparaciones solo. Cuando necesites entregar cuentas, exporta un reporte en Excel o PDF del periodo que elijas.\n\nTodo queda guardado en tu PC, sin cuentas ni internet.",
+    "plataformas": "Windows",
+    "funciones": [
+      {
+        "titulo": "El total de hoy",
+        "texto": "Escribe cuántas llamadas llevas; un anillo cambia de color a las 70 y a las 100, y se completa en 200."
+      },
+      {
+        "titulo": "Cualquier día",
+        "texto": "Elige una fecha y registra, corrige o borra su total."
+      },
+      {
+        "titulo": "Gráfico diario",
+        "texto": "Cada día frente al anterior: si subió, bajó o quedó casi igual."
+      },
+      {
+        "titulo": "Resumen mensual",
+        "texto": "Total, días registrados, promedio al día, mejor día y la comparación con el mes anterior."
+      },
+      {
+        "titulo": "Reportes en Excel y PDF",
+        "texto": "Hoy, esta semana, este mes, un rango de fechas o un mes comparado con otro."
+      },
+      {
+        "titulo": "Modo día y noche",
+        "texto": "Se queda como lo dejaste al volver a abrir la app."
+      }
+    ],
+    "traducciones": {
+      "en": {
+        "titular": "Log your calls each day and see how your days and months are going.",
+        "acerca": "Type today's total, or any other day's, and Call Counter builds the charts and comparisons for you. When you need to report your numbers, export an Excel or PDF report for the period you choose.\n\nEverything stays on your PC, with no account and no internet.",
+        "funciones": [
+          {
+            "titulo": "Today's total",
+            "texto": "Type how many calls you've taken; a ring changes color at 70 and at 100, and fills up at 200."
+          },
+          {
+            "titulo": "Any day",
+            "texto": "Pick a date and log, fix or delete its total."
+          },
+          {
+            "titulo": "Daily chart",
+            "texto": "Each day against the one before: whether it went up, down or stayed about the same."
+          },
+          {
+            "titulo": "Monthly summary",
+            "texto": "Total, days logged, daily average, best day and how it compares with the month before."
+          },
+          {
+            "titulo": "Excel and PDF reports",
+            "texto": "Today, this week, this month, a date range or one month compared with another."
+          },
+          {
+            "titulo": "Day and night mode",
+            "texto": "It stays the way you left it next time you open the app."
+          }
+        ]
+      }
+    }
+  },
   "photocraft": {
     "idioma": "en",
     "titular": "The image editor you already know how to use.",

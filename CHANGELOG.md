@@ -3,6 +3,11 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.5.3] - 2026-12-03
+
+### Agregado
+- Call Counter en la sección Codex: contador de llamadas con métricas diarias y mensuales y reportes en Excel y PDF. Se instala solo para tu usuario, sin permiso de administrador.
+
 ## [0.5.2] - 2026-11-29
 
 ### Cambiado
