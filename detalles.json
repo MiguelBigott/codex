@@ -1646,5 +1646,69 @@
         ]
       }
     }
+  },
+  "ghost-downloader": {
+    "idioma": "en",
+    "titular": "The only downloader you need.",
+    "acerca": "Ghost Downloader is a free, open-source download manager for Windows, macOS, Linux and Android. It handles HTTP, magnet and BitTorrent, FTP, M3U8, MPEG-DASH and eD2k links in one app, and it stays fast even on a poor connection.\n\nA browser extension spots the videos and files on a page and sends them straight to the desktop app, so there are no links to copy.",
+    "plataformas": "Windows, macOS, Linux, Android",
+    "funciones": [
+      {
+        "titulo": "Fast on bad connections",
+        "texto": "Smart chunking with no file merging at the end, and it detects your bandwidth on its own."
+      },
+      {
+        "titulo": "One app instead of five",
+        "texto": "HTTP, magnet and BitTorrent, FTP, M3U8, MPEG-DASH and eD2k, plus mirror acceleration for GitHub and HuggingFace."
+      },
+      {
+        "titulo": "Videos your way",
+        "texto": "Pick the clip, the quality and the subtitles, and download whole playlists or multi-part episodes."
+      },
+      {
+        "titulo": "Browser extension",
+        "texto": "A download button follows the video, and the popup lists every media file on the page."
+      },
+      {
+        "titulo": "Always in control",
+        "texto": "Change the URL, headers or proxy mid-download without losing progress. It also has an aria2-compatible RPC API and a command line tool."
+      },
+      {
+        "titulo": "Feature Packs",
+        "texto": "Add-on packs extend it with support for more sites and services, and they update on their own."
+      }
+    ],
+    "traducciones": {
+      "es": {
+        "titular": "El único gestor de descargas que necesitas.",
+        "acerca": "Ghost Downloader es un gestor de descargas gratuito y de código abierto para Windows, macOS, Linux y Android. Maneja enlaces HTTP, magnet y BitTorrent, FTP, M3U8, MPEG-DASH y eD2k en una sola app, y sigue siendo rápido incluso con una mala conexión.\n\nUna extensión del navegador detecta los videos y archivos de una página y los manda directo a la app de escritorio, sin copiar enlaces.",
+        "funciones": [
+          {
+            "titulo": "Rápido con mala conexión",
+            "texto": "Divide la descarga de forma inteligente, sin juntar archivos al final, y detecta tu ancho de banda solo."
+          },
+          {
+            "titulo": "Una app en vez de cinco",
+            "texto": "HTTP, magnet y BitTorrent, FTP, M3U8, MPEG-DASH y eD2k, y además aceleración por espejos para GitHub y HuggingFace."
+          },
+          {
+            "titulo": "Videos a tu manera",
+            "texto": "Elige el fragmento, la calidad y los subtítulos, y descarga listas de reproducción enteras o episodios de varias partes."
+          },
+          {
+            "titulo": "Extensión del navegador",
+            "texto": "Un botón de descarga acompaña al video, y la ventana de la extensión lista todos los archivos multimedia de la página."
+          },
+          {
+            "titulo": "Siempre en control",
+            "texto": "Cambia la URL, las cabeceras o el proxy en plena descarga sin perder el avance. También tiene una API RPC compatible con aria2 y una herramienta de línea de comandos."
+          },
+          {
+            "titulo": "Paquetes de funciones",
+            "texto": "Paquetes adicionales suman compatibilidad con más sitios y servicios, y se actualizan solos."
+          }
+        ]
+      }
+    }
   }
 }

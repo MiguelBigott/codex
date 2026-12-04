@@ -3,6 +3,15 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.5.4] - 2026-12-03
+
+### Agregado
+- Ghost Downloader en la colección Gallery: gestor de descargas rápido, de código abierto, que maneja enlaces HTTP, magnet, FTP y de streaming. Se instala solo para tu usuario, sin permiso de administrador, y se actualiza por su cuenta.
+
+### Cambiado
+- Las notas de versión del panel de detalles se ven limpias: sin las citas ni los avisos `[!NOTE]` de GitHub, y las notas publicadas en dos idiomas (inglés y chino) muestran solo el de la interfaz.
+- Un nombre largo de app pasa a una segunda línea en la tarjeta, en vez de cortarse con «…».
+
 ## [0.5.3] - 2026-12-03
 
 ### Agregado

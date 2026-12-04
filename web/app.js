@@ -727,12 +727,28 @@ function limpiarMd(s) {
     .trim();
 }
 
+// soloIdioma: algunas apps publican sus notas dos veces, una por idioma y separadas por una línea
+// «---» (inglés y chino). Se deja la parte que corresponde al idioma de la interfaz; si no se
+// puede distinguir, se dejan todas.
+function soloIdioma(md) {
+  const partes = md.split(/^[ \t]*-{3,}[ \t]*$/m);
+  if (partes.length < 2) return md;
+  const cjk = (s) => {
+    const letras = s.match(/\p{L}/gu) || [];
+    return letras.length > 0 && letras.filter((c) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(c)).length / letras.length > 0.3;
+  };
+  const asiaticas = partes.filter(cjk), otras = partes.filter((p) => !cjk(p) && /\p{L}/u.test(p));
+  if (!asiaticas.length || !otras.length) return md;
+  return (idiomaActual === "zh" || idiomaActual === "ja" ? asiaticas : otras).join("\n");
+}
+
 // entradasMd convierte las notas en títulos, viñetas y párrafos.
 function entradasMd(md) {
   const entradas = [];
-  for (const crudo of (md || "").split("\n")) {
-    const linea = crudo.trim();
-    if (!linea || /^(-{3,}|<!--.*)$/.test(linea) || /^\**full changelog/i.test(linea)) continue;
+  for (const crudo of soloIdioma(md || "").split("\n")) {
+    // Citas («> texto») como texto normal, y sin los avisos de GitHub («> [!NOTE]»).
+    const linea = crudo.trim().replace(/^(?:>\s?)+/, "").trim();
+    if (!linea || /^(-{3,}|<!--.*|\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\])$/i.test(linea) || /^\**full changelog/i.test(linea)) continue;
     let m;
     if ((m = linea.match(/^#{1,6}\s+(.*)$/))) entradas.push({ tipo: "h", texto: limpiarMd(m[1]) });
     else if ((m = linea.match(/^[-*+]\s+(.*)$/))) entradas.push({ tipo: "li", texto: limpiarMd(m[1]) });

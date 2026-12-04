@@ -1133,6 +1133,45 @@
       },
       "porUsuario": true,
       "seActualizaSola": true
+    },
+    {
+      "id": "ghost-downloader",
+      "nombre": "Ghost Downloader",
+      "sufijo": "",
+      "descripcion": "Gestor de descargas rápido para todo tipo de enlaces",
+      "color": "#9bb3e6",
+      "categoria": "sfg545",
+      "repo": "XiaoYouChR/Ghost-Downloader-3",
+      "web": "https://gd.xychr.com/",
+      "autor": "XiaoYouChR",
+      "ejecutable": "Ghost-Downloader-3.exe",
+      "icono": "https://raw.githubusercontent.com/XiaoYouChR/Ghost-Downloader-3/HEAD/app/assets/logo.png",
+      "formato": "inno",
+      "traducciones": {
+        "en": {
+          "descripcion": "Fast download manager for every kind of link"
+        },
+        "fr": {
+          "descripcion": "Gestionnaire de téléchargements rapide pour tous les types de liens"
+        },
+        "de": {
+          "descripcion": "Schneller Download-Manager für jede Art von Link"
+        },
+        "ru": {
+          "descripcion": "Быстрый менеджер загрузок для любых ссылок"
+        },
+        "pt": {
+          "descripcion": "Gerenciador de downloads rápido para todo tipo de link"
+        },
+        "zh": {
+          "descripcion": "适用于各类链接的高速下载管理器"
+        },
+        "ja": {
+          "descripcion": "あらゆるリンクに対応する高速ダウンロードマネージャー"
+        }
+      },
+      "porUsuario": true,
+      "seActualizaSola": true
     }
   ]
 }
