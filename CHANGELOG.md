@@ -3,6 +3,11 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.5.5] - 2026-12-08
+
+### Agregado
+- Easy Grid en la sección Codex: collages de fotos y recortes. Pega recortes con Ctrl+V, el lienzo toma el formato exacto de las fotos y el collage se copia al portapapeles listo para enviar.
+
 ## [0.5.4] - 2026-12-03
 
 ### Agregado

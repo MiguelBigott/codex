@@ -255,6 +255,70 @@
       }
     }
   },
+  "easygrid": {
+    "idioma": "es",
+    "titular": "Junta tus fotos y recortes en un collage, sin cortar nada.",
+    "acerca": "Arrastra fotos o pega recortes con Ctrl+V y Easy Grid arma el collage. Elige entre cuadrícula, filas, columnas y mosaicos, y el lienzo toma el formato exacto de tus fotos para que se vean completas. Cuando esté listo, cópialo para pegarlo en un chat o expórtalo en PNG o JPG.\n\nTodo pasa en tu PC, sin cuentas ni internet.",
+    "plataformas": "Windows",
+    "funciones": [
+      {
+        "titulo": "Pega con Ctrl+V",
+        "texto": "Cada recorte que copies se suma al collage, sin guardarlo antes."
+      },
+      {
+        "titulo": "Formato exacto",
+        "texto": "El lienzo se adapta a tus fotos para que se vean enteras."
+      },
+      {
+        "titulo": "Diseños",
+        "texto": "Cuadrícula, filas, columnas y mosaicos, con una vista previa de cada uno."
+      },
+      {
+        "titulo": "Copiar y listo",
+        "texto": "Ctrl+C deja el collage en el portapapeles para pegarlo donde quieras."
+      },
+      {
+        "titulo": "Bordes a tu gusto",
+        "texto": "Espaciado, esquinas, margen y fondo; se recuerdan para la próxima vez."
+      },
+      {
+        "titulo": "Encuadre y giros",
+        "texto": "Arrastra para intercambiar fotos, reencuádralas, gíralas o voltéalas."
+      }
+    ],
+    "traducciones": {
+      "en": {
+        "titular": "Put your photos and screenshots together in a collage, without cutting anything off.",
+        "acerca": "Drag in photos or paste screenshots with Ctrl+V and Easy Grid builds the collage. Choose a grid, rows, columns or a mosaic, and the canvas takes the exact shape of your photos so they show in full. When it's ready, copy it to paste into a chat or export it as PNG or JPG.\n\nEverything happens on your PC, with no account and no internet.",
+        "funciones": [
+          {
+            "titulo": "Paste with Ctrl+V",
+            "texto": "Every screenshot you copy joins the collage, no need to save it first."
+          },
+          {
+            "titulo": "Exact shape",
+            "texto": "The canvas fits your photos so they show in full."
+          },
+          {
+            "titulo": "Layouts",
+            "texto": "Grid, rows, columns and mosaics, with a preview of each one."
+          },
+          {
+            "titulo": "Copy and done",
+            "texto": "Ctrl+C puts the collage on the clipboard to paste wherever you like."
+          },
+          {
+            "titulo": "Borders your way",
+            "texto": "Spacing, corners, margin and background, remembered for next time."
+          },
+          {
+            "titulo": "Framing and turns",
+            "texto": "Drag to swap photos, reframe them, rotate or flip them."
+          }
+        ]
+      }
+    }
+  },
   "photocraft": {
     "idioma": "en",
     "titular": "The image editor you already know how to use.",

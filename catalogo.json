@@ -188,6 +188,49 @@
       "porUsuario": true
     },
     {
+      "id": "easygrid",
+      "nombre": "Easy Grid",
+      "sufijo": "",
+      "descripcion": "Collages de fotos y recortes",
+      "similar": "Pega recortes con Ctrl+V y copia el collage listo para enviar",
+      "color": "#c9a45c",
+      "categoria": "codex",
+      "repo": "MiguelBigott/easy-grid",
+      "web": "",
+      "ejecutable": "EasyGrid.exe",
+      "icono": "https://raw.githubusercontent.com/MiguelBigott/easy-grid/main/assets/logo.png",
+      "traducciones": {
+        "en": {
+          "descripcion": "Photo and screenshot collages",
+          "similar": "Paste screenshots with Ctrl+V and copy the collage ready to send"
+        },
+        "fr": {
+          "descripcion": "Collages de photos et de captures",
+          "similar": "Collez vos captures avec Ctrl+V et copiez le collage prêt à envoyer"
+        },
+        "de": {
+          "descripcion": "Collagen aus Fotos und Screenshots",
+          "similar": "Screenshots mit Strg+V einfügen und die Collage versandfertig kopieren"
+        },
+        "ru": {
+          "descripcion": "Коллажи из фото и скриншотов",
+          "similar": "Вставляйте скриншоты через Ctrl+V и копируйте готовый коллаж"
+        },
+        "pt": {
+          "descripcion": "Colagens de fotos e capturas",
+          "similar": "Cole capturas com Ctrl+V e copie a colagem pronta para enviar"
+        },
+        "zh": {
+          "descripcion": "照片和截图拼贴",
+          "similar": "用 Ctrl+V 粘贴截图，复制拼贴即可发送"
+        },
+        "ja": {
+          "descripcion": "写真とスクリーンショットのコラージュ",
+          "similar": "Ctrl+V でスクリーンショットを貼り付け、コラージュをそのままコピー"
+        }
+      }
+    },
+    {
       "id": "photocraft",
       "nombre": "Photo",
       "sufijo": "Craft",
