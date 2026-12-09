@@ -1774,5 +1774,69 @@
         ]
       }
     }
+  },
+  "arke": {
+    "idioma": "en",
+    "titular": "A file explorer for Windows that never makes you wait.",
+    "acerca": "Arke is a free, open-source file explorer for Windows, built in Rust and drawn by the GPU, in one small exe. Listing, sorting, thumbnails, search and file operations all run off the UI thread, so an offline network share or a folder with 100,000 files never stops you from scrolling, typing or switching tabs.\n\nNo telemetry, no accounts and no ads. Nothing changes in Windows unless you ask for it.",
+    "plataformas": "Windows",
+    "funciones": [
+      {
+        "titulo": "Always responsive",
+        "texto": "Opens a folder of 100,000 files in about 0.7 s and sends 20,000 files to the Recycle Bin in 0.2 s."
+      },
+      {
+        "titulo": "Finds everything instantly",
+        "texto": "Keeps an index of every file name on your local drives; results show up as you type, with filters and search inside files."
+      },
+      {
+        "titulo": "Many folders at once",
+        "texto": "Tabs in a vertical sidebar, workspaces and split panes that browse in sync or compare their contents."
+      },
+      {
+        "titulo": "Quick Look",
+        "texto": "Press Space to preview images, camera raw, PDF, Office, Markdown, code, archives, video and audio."
+      },
+      {
+        "titulo": "Your layout, your colors",
+        "texto": "Drag toolbar buttons and sidebar sections right in the window, with light, dark and dim themes, accent colors and a background image."
+      },
+      {
+        "titulo": "Every place you keep files",
+        "texto": "Network shares that fail fast when offline, OneDrive status, phones, SFTP and WebDAV, and zip, 7z, tar and RAR archives."
+      }
+    ],
+    "traducciones": {
+      "es": {
+        "titular": "Un explorador de archivos para Windows que nunca te hace esperar.",
+        "acerca": "Arke es un explorador de archivos gratuito y de código abierto para Windows, escrito en Rust y dibujado por la GPU, en un único exe pequeño. El listado, la ordenación, las miniaturas, la búsqueda y las operaciones con archivos corren fuera de la interfaz, así que un recurso de red sin conexión o una carpeta con 100 000 archivos nunca te impiden desplazarte, escribir ni cambiar de pestaña.\n\nSin telemetría, sin cuentas y sin anuncios. Nada cambia en Windows a menos que tú lo pidas.",
+        "funciones": [
+          {
+            "titulo": "Siempre responde",
+            "texto": "Abre una carpeta de 100 000 archivos en unos 0,7 s y manda 20 000 archivos a la Papelera en 0,2 s."
+          },
+          {
+            "titulo": "Lo encuentra todo al instante",
+            "texto": "Mantiene un índice de todos los nombres de archivo de tus discos; los resultados aparecen mientras escribes, con filtros y búsqueda dentro de los archivos."
+          },
+          {
+            "titulo": "Muchas carpetas a la vez",
+            "texto": "Pestañas en una barra lateral vertical, espacios de trabajo y dos paneles que navegan sincronizados o comparan su contenido."
+          },
+          {
+            "titulo": "Vista rápida",
+            "texto": "Con la barra espaciadora ves imágenes, raw de cámara, PDF, Office, Markdown, código, comprimidos, video y audio."
+          },
+          {
+            "titulo": "Tu diseño, tus colores",
+            "texto": "Arrastra los botones de la barra y las secciones de la barra lateral en la misma ventana, con temas claro, oscuro y gris oscuro, colores de énfasis e imagen de fondo."
+          },
+          {
+            "titulo": "Todos tus lugares",
+            "texto": "Recursos de red que fallan rápido sin conexión, estado de OneDrive, teléfonos, SFTP y WebDAV, y archivos zip, 7z, tar y RAR."
+          }
+        ]
+      }
+    }
   }
 }

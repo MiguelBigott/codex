@@ -10,7 +10,7 @@
 [![CI](https://github.com/MiguelBigott/codex/actions/workflows/ci.yml/badge.svg)](https://github.com/MiguelBigott/codex/actions/workflows/ci.yml)
 [![Go](https://img.shields.io/badge/Go-1.27+-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![Windows](https://img.shields.io/badge/Windows-10%20·%2011-0078D4)](#-instalación)
-[![Apps](https://img.shields.io/badge/apps-30-c9a45c)](#-catálogo)
+[![Apps](https://img.shields.io/badge/apps-31-c9a45c)](#-catálogo)
 [![Licencia](https://img.shields.io/badge/licencia-MIT-3f9d6e)](LICENSE)
 
 [Historial de versiones](CHANGELOG.md) · [Releases](../../releases) · [Descargar el instalador](../../releases/latest)
@@ -51,7 +51,7 @@
 
 ## 📚 Catálogo
 
-La tabla numera las apps en el orden del catálogo, desde ClipVault (01) hasta Ghost Downloader (30). Los colores de ArtCraft son los mismos que en su propio launcher. La colección Gallery reúne apps de terceros: Orchard, SolidCraft, MailCraft (de la comunidad, que el launcher de ArtCraft también instala), OBS Studio, Recordly, Concat, ytm-rs y Ghost Downloader.
+La tabla numera las apps en el orden del catálogo, desde ClipVault (01) hasta Arke (31). Los colores de ArtCraft son los mismos que en su propio launcher. La colección Gallery reúne apps de terceros: Orchard, SolidCraft, MailCraft (de la comunidad, que el launcher de ArtCraft también instala), OBS Studio, Recordly, Concat, ytm-rs, Ghost Downloader y Arke.
 
 | # | App | Qué hace | Autor | Repositorio |
 |---|---|---|---|---|
@@ -85,6 +85,7 @@ La tabla numera las apps en el orden del catálogo, desde ClipVault (01) hasta G
 | 28 | <img src="https://raw.githubusercontent.com/jub0t/concat/HEAD/assets/icons/concat_logo_256.png" width="20" alt=""> **Concat** | Editor de video gratuito y de código abierto | [jub0t](https://concatapp.com) | [jub0t/concat](https://github.com/jub0t/concat) |
 | 29 | <img src="https://raw.githubusercontent.com/grapedjuice/ytm-rs/HEAD/assets/icon/icon.png" width="20" alt=""> **ytm-rs** | Reproductor de música nativo y liviano | [grapedjuice](https://grapedjuice.github.io/ytm-rs/) | [grapedjuice/ytm-rs](https://github.com/grapedjuice/ytm-rs) |
 | 30 | <img src="https://raw.githubusercontent.com/XiaoYouChR/Ghost-Downloader-3/HEAD/app/assets/logo.png" width="20" alt=""> **Ghost Downloader** | Gestor de descargas rápido para todo tipo de enlaces | [XiaoYouChR](https://gd.xychr.com/) | [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) |
+| 31 | <img src="https://raw.githubusercontent.com/Koimsurai/Arke/HEAD/crates/app/assets/brand/arke-96.png" width="20" alt=""> **Arke** | Explorador de archivos rápido que nunca se congela | [Koimsurai](https://github.com/Koimsurai) | [Koimsurai/Arke](https://github.com/Koimsurai/Arke) |
 
 Cada app nueva entra al catálogo cuando tiene su primera versión publicada.
 

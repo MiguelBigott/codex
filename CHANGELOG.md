@@ -3,6 +3,11 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.5.6] - 2026-12-08
+
+### Agregado
+- Arke en la colección Gallery: explorador de archivos para Windows, rápido y de código abierto, que nunca se congela. Búsqueda instantánea en todo el disco, pestañas, paneles divididos y vista rápida. Se instala solo para tu usuario, sin permiso de administrador, y se actualiza por su cuenta.
+
 ## [0.5.5] - 2026-12-08
 
 ### Agregado

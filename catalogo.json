@@ -1215,6 +1215,45 @@
       },
       "porUsuario": true,
       "seActualizaSola": true
+    },
+    {
+      "id": "arke",
+      "nombre": "Arke",
+      "sufijo": "",
+      "descripcion": "Explorador de archivos rápido que nunca se congela",
+      "color": "#ec7e51",
+      "categoria": "sfg545",
+      "repo": "Koimsurai/Arke",
+      "web": "",
+      "autor": "Koimsurai",
+      "ejecutable": "arke.exe",
+      "icono": "https://raw.githubusercontent.com/Koimsurai/Arke/HEAD/crates/app/assets/brand/arke-96.png",
+      "formato": "inno",
+      "traducciones": {
+        "en": {
+          "descripcion": "Fast file explorer that never freezes"
+        },
+        "fr": {
+          "descripcion": "Explorateur de fichiers rapide qui ne se fige jamais"
+        },
+        "de": {
+          "descripcion": "Schneller Datei-Explorer, der nie einfriert"
+        },
+        "ru": {
+          "descripcion": "Быстрый проводник, который никогда не зависает"
+        },
+        "pt": {
+          "descripcion": "Explorador de arquivos rápido que nunca trava"
+        },
+        "zh": {
+          "descripcion": "从不卡顿的快速文件资源管理器"
+        },
+        "ja": {
+          "descripcion": "固まらない高速ファイルエクスプローラー"
+        }
+      },
+      "porUsuario": true,
+      "seActualizaSola": true
     }
   ]
 }
