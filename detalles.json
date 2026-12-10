@@ -1838,5 +1838,69 @@
         ]
       }
     }
+  },
+  "vlc": {
+    "idioma": "en",
+    "titular": "The free player that opens almost everything.",
+    "acerca": "VLC is a free and open-source multimedia player from VideoLAN, a non-profit organization. It plays most video and audio files, as well as DVDs, audio CDs, VCDs and network streams, and most formats need no extra codec packs.\n\nIt has no ads and no user tracking.",
+    "plataformas": "Windows, macOS, Linux, Android, iOS",
+    "funciones": [
+      {
+        "titulo": "Plays almost any file",
+        "texto": "MKV, MP4, AVI, WebM, MP3, FLAC and many more, with the codecs built in."
+      },
+      {
+        "titulo": "Discs and streams",
+        "texto": "Opens DVDs, audio CDs, webcams and network streams as well as files."
+      },
+      {
+        "titulo": "Subtitles",
+        "texto": "Loads subtitle files or embedded tracks, and lets you adjust their timing and look."
+      },
+      {
+        "titulo": "Hardware decoding",
+        "texto": "Uses the graphics card to play high-resolution video with less load on the processor."
+      },
+      {
+        "titulo": "Filters and equalizer",
+        "texto": "Adjust the image, rotate or crop the video, and tune the sound with an equalizer."
+      },
+      {
+        "titulo": "Convert and save",
+        "texto": "Converts video and audio to other formats without leaving the player."
+      }
+    ],
+    "traducciones": {
+      "es": {
+        "titular": "El reproductor gratuito que abre casi todo.",
+        "acerca": "VLC es un reproductor multimedia gratuito y de código abierto de VideoLAN, una organización sin fines de lucro. Reproduce la mayoría de los archivos de video y audio, además de DVD, CD de audio, VCD y transmisiones de red, y casi ningún formato necesita códecs aparte.\n\nNo tiene anuncios ni rastrea a quien lo usa.",
+        "funciones": [
+          {
+            "titulo": "Reproduce casi todo",
+            "texto": "MKV, MP4, AVI, WebM, MP3, FLAC y muchos más, con los códecs incluidos."
+          },
+          {
+            "titulo": "Discos y transmisiones",
+            "texto": "Abre DVD, CD de audio, cámaras web y transmisiones de red, además de archivos."
+          },
+          {
+            "titulo": "Subtítulos",
+            "texto": "Carga archivos de subtítulos o pistas incluidas en el video, y permite ajustar su tiempo y su aspecto."
+          },
+          {
+            "titulo": "Decodificación por hardware",
+            "texto": "Usa la tarjeta gráfica para reproducir video de alta resolución con menos carga del procesador."
+          },
+          {
+            "titulo": "Filtros y ecualizador",
+            "texto": "Ajusta la imagen, gira o recorta el video y afina el sonido con un ecualizador."
+          },
+          {
+            "titulo": "Convertir y guardar",
+            "texto": "Convierte video y audio a otros formatos sin salir del reproductor."
+          }
+        ]
+      }
+    }
   }
 }

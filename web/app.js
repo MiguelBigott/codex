@@ -841,7 +841,7 @@ function pintarDetalles() {
   const enlaces = [
     a.web && [t("sitioWeb"), a.web],
     a.urlRepo && [t("github"), a.urlRepo],
-    a.urlRepo && [t("det.versiones"), `${a.urlRepo}/releases`],
+    a.urlRepo && !a.descargaOficial && [t("det.versiones"), `${a.urlRepo}/releases`],
   ].filter(Boolean);
 
   const notas = !datos ? el("p", { class: "det-vacio", text: t("det.cargando") })

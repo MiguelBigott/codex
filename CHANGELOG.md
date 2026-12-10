@@ -3,6 +3,12 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.5.7] - 2026-12-10
+
+### Agregado
+- VLC media player en la colección Gallery: el reproductor de video y audio de VideoLAN, gratuito y de código abierto, que abre casi cualquier formato. Codex lo instala, lo actualiza y lo desinstala.
+- Codex puede instalar apps que publican su instalador en su propio servidor y no en GitHub, como VLC. Lee la versión y la suma SHA-256 del servidor oficial y solo ejecuta el instalador si coincide.
+
 ## [0.5.6] - 2026-12-08
 
 ### Agregado

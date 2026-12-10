@@ -10,7 +10,7 @@
 [![CI](https://github.com/MiguelBigott/codex/actions/workflows/ci.yml/badge.svg)](https://github.com/MiguelBigott/codex/actions/workflows/ci.yml)
 [![Go](https://img.shields.io/badge/Go-1.27+-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![Windows](https://img.shields.io/badge/Windows-10%20·%2011-0078D4)](#-instalación)
-[![Apps](https://img.shields.io/badge/apps-31-c9a45c)](#-catálogo)
+[![Apps](https://img.shields.io/badge/apps-32-c9a45c)](#-catálogo)
 [![Licencia](https://img.shields.io/badge/licencia-MIT-3f9d6e)](LICENSE)
 
 [Historial de versiones](CHANGELOG.md) · [Releases](../../releases) · [Descargar el instalador](../../releases/latest)
@@ -40,7 +40,7 @@
 - **La biblioteca**: las apps del catálogo en cuadrícula o en tabla, con filtros (todas, instaladas, con actualización, sin instalar), orden y búsqueda.
 - **Panel de detalles**: un clic en una app abre su página, como en el launcher de ArtCraft: titular, descripción, funciones y plataformas, y de la última versión el número, la fecha, el tamaño y las novedades. Está en español y en inglés (se abre en el idioma de Codex y un botón ES / EN lo cambia); las flechas pasan de app y Esc lo cierra.
 - **Sabe qué tienes**: detecta qué apps están instaladas y en qué versión leyendo el registro de Windows, aunque no las hayas instalado desde Codex.
-- **Siempre al día**: consulta la última versión de cada app en sus releases de GitHub y marca las que tienen actualización. Mira primero la página pública de releases, que no cuenta para el límite de consultas de GitHub, y usa la API solo cuando hay una versión nueva; si GitHub pausa las consultas, sigue mostrando las últimas versiones conocidas.
+- **Siempre al día**: consulta la última versión de cada app en sus releases de GitHub y marca las que tienen actualización. Mira primero la página pública de releases, que no cuenta para el límite de consultas de GitHub, y usa la API solo cuando hay una versión nueva; si GitHub pausa las consultas, sigue mostrando las últimas versiones conocidas. VLC no publica en GitHub: su versión y su suma SHA-256 salen del servidor oficial de VideoLAN.
 - **Instala con un clic**: baja el instalador, **verifica su SHA-256** y lo ejecuta como administrador (Windows muestra el aviso de UAC). Acepta setups `.exe` (NSIS e Inno Setup) y paquetes `.msi`, y también desinstala.
 - **Accesos directos**: crea uno para cada app instalada del catálogo, tanto las propias como las de ArtCraft; al iniciar, repara los que falten y actualiza los que apunten a una ruta anterior.
 - **Se actualiza solo**: avisa cuando hay una versión nueva del propio launcher y se pone al día con un clic.
@@ -51,7 +51,7 @@
 
 ## 📚 Catálogo
 
-La tabla numera las apps en el orden del catálogo, desde ClipVault (01) hasta Arke (31). Los colores de ArtCraft son los mismos que en su propio launcher. La colección Gallery reúne apps de terceros: Orchard, SolidCraft, MailCraft (de la comunidad, que el launcher de ArtCraft también instala), OBS Studio, Recordly, Concat, ytm-rs, Ghost Downloader y Arke.
+La tabla numera las apps en el orden del catálogo, desde ClipVault (01) hasta VLC media player (32). Los colores de ArtCraft son los mismos que en su propio launcher. La colección Gallery reúne apps de terceros: Orchard, SolidCraft, MailCraft (de la comunidad, que el launcher de ArtCraft también instala), OBS Studio, Recordly, Concat, ytm-rs, Ghost Downloader, Arke y VLC media player.
 
 | # | App | Qué hace | Autor | Repositorio |
 |---|---|---|---|---|
@@ -86,6 +86,7 @@ La tabla numera las apps en el orden del catálogo, desde ClipVault (01) hasta A
 | 29 | <img src="https://raw.githubusercontent.com/grapedjuice/ytm-rs/HEAD/assets/icon/icon.png" width="20" alt=""> **ytm-rs** | Reproductor de música nativo y liviano | [grapedjuice](https://grapedjuice.github.io/ytm-rs/) | [grapedjuice/ytm-rs](https://github.com/grapedjuice/ytm-rs) |
 | 30 | <img src="https://raw.githubusercontent.com/XiaoYouChR/Ghost-Downloader-3/HEAD/app/assets/logo.png" width="20" alt=""> **Ghost Downloader** | Gestor de descargas rápido para todo tipo de enlaces | [XiaoYouChR](https://gd.xychr.com/) | [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) |
 | 31 | <img src="https://raw.githubusercontent.com/Koimsurai/Arke/HEAD/crates/app/assets/brand/arke-96.png" width="20" alt=""> **Arke** | Explorador de archivos rápido que nunca se congela | [Koimsurai](https://github.com/Koimsurai) | [Koimsurai/Arke](https://github.com/Koimsurai/Arke) |
+| 32 | <img src="https://raw.githubusercontent.com/videolan/vlc/HEAD/share/icons/256x256/vlc.png" width="20" alt=""> **VLC media player** | Reproductor de video y audio para casi cualquier formato | [VideoLAN](https://www.videolan.org/vlc/) | [videolan/vlc](https://github.com/videolan/vlc) |
 
 Cada app nueva entra al catálogo cuando tiene su primera versión publicada.
 

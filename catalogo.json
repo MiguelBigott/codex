@@ -1254,6 +1254,45 @@
       },
       "porUsuario": true,
       "seActualizaSola": true
+    },
+    {
+      "id": "vlc",
+      "nombre": "VLC media player",
+      "sufijo": "",
+      "descripcion": "Reproductor de video y audio para casi cualquier formato",
+      "color": "#ff8800",
+      "categoria": "sfg545",
+      "repo": "videolan/vlc",
+      "web": "https://www.videolan.org/vlc/",
+      "autor": "VideoLAN",
+      "ejecutable": "vlc.exe",
+      "icono": "https://raw.githubusercontent.com/videolan/vlc/HEAD/share/icons/256x256/vlc.png",
+      "traducciones": {
+        "en": {
+          "descripcion": "Video and audio player for almost any format"
+        },
+        "fr": {
+          "descripcion": "Lecteur vidéo et audio pour presque tous les formats"
+        },
+        "de": {
+          "descripcion": "Video- und Audioplayer für fast jedes Format"
+        },
+        "ru": {
+          "descripcion": "Видео- и аудиоплеер почти для любых форматов"
+        },
+        "pt": {
+          "descripcion": "Player de vídeo e áudio para quase qualquer formato"
+        },
+        "zh": {
+          "descripcion": "支持几乎所有格式的视频和音频播放器"
+        },
+        "ja": {
+          "descripcion": "ほぼすべての形式に対応する動画・音声プレーヤー"
+        }
+      },
+      "estadoOficial": "https://update.videolan.org/vlc/status-win-x64",
+      "descargaOficial": "https://download.videolan.org/pub/videolan/vlc/{version}/win64/vlc-{version}-win64.exe",
+      "paginaVersion": "https://www.videolan.org/vlc/releases/{version}.html"
     }
   ]
 }

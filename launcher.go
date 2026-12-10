@@ -162,6 +162,8 @@ func (l *Launcher) Revisar() {
 		var err error
 		if app.ManifiestoVersion != "" {
 			rel, err = releaseDeManifiesto(app) // versiones fuera de GitHub (solo para mostrar)
+		} else if app.EstadoOficial != "" {
+			rel, err = releaseOficial(app) // instalador en el servidor de la app, con su suma
 		} else {
 			rel, err = ultimaRelease(app.Repo, app.EsMSI(), app.Betas, app.ArchivoInstalador)
 		}

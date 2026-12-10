@@ -71,6 +71,14 @@ type AppCatalogo struct {
 	// NotasVersion: las notas de esas versiones (lista de {version, date, title, sections}),
 	// para el panel de detalles.
 	NotasVersion string `json:"notasVersion,omitempty"`
+	// EstadoOficial: archivo de estado de las apps que publican su instalador en su propio
+	// servidor y no en GitHub (VLC). Su primera línea es la última versión.
+	EstadoOficial string `json:"estadoOficial,omitempty"`
+	// DescargaOficial: dirección del instalador en ese servidor, con {version}. Su suma SHA-256
+	// está en la misma dirección, terminada en «.sha256».
+	DescargaOficial string `json:"descargaOficial,omitempty"`
+	// PaginaVersion: página con las novedades de esa versión, con {version}.
+	PaginaVersion string `json:"paginaVersion,omitempty"`
 }
 
 type Traduccion struct {
@@ -129,10 +137,13 @@ func cargarCatalogo() (Catalogo, error) {
 		if a.Icono != "" && !strings.HasPrefix(a.Icono, "https://") {
 			return c, fmt.Errorf("catálogo: el icono de %s debe ser una URL https", a.ID)
 		}
-		for _, u := range []string{a.ManifiestoVersion, a.NotasVersion} {
+		for _, u := range []string{a.ManifiestoVersion, a.NotasVersion, a.EstadoOficial, a.DescargaOficial, a.PaginaVersion} {
 			if u != "" && !strings.HasPrefix(u, "https://") {
 				return c, fmt.Errorf("catálogo: las direcciones de versiones de %s deben ser https", a.ID)
 			}
+		}
+		if (a.EstadoOficial != "") != (a.DescargaOficial != "") || (a.EstadoOficial != "" && a.Repo == "") {
+			return c, fmt.Errorf("catálogo: a %s le falta el repo, el estado o la descarga oficial", a.ID)
 		}
 		if a.InstalarDesdeWeb && !strings.HasPrefix(a.Web, "https://") {
 			return c, fmt.Errorf("catálogo: %s se instala desde su web, pero no tiene una web https", a.ID)
