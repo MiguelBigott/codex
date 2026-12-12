@@ -96,6 +96,7 @@ func TestArgumentosInstalador(t *testing.T) {
 		{AppCatalogo{Formato: "inno"}, `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /ALLUSERS /DIR="` + carpeta + `"`},
 		{AppCatalogo{PorUsuario: true}, "/S"},
 		{AppCatalogo{}, "/S /D=" + carpeta},
+		{AppCatalogo{PorUsuario: true, ArgumentosInstalar: "--install-to {carpeta}"}, `--install-to "` + carpeta + `"`},
 	}
 	for _, c := range casos {
 		if got := argumentosInstalador(c.app, carpeta); got != c.args {

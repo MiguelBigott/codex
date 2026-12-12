@@ -3,6 +3,15 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.5.8] - 2026-12-11
+
+### Agregado
+- PixelPerch en la colección Gallery: una isla dinámica y un dock de cristal para Windows 11, con música, búsqueda, calendario, estante de archivos, portapapeles y más. Se instala solo para tu usuario, sin permiso de administrador, y se actualiza por su cuenta.
+
+### Corregido
+- El botón «Versiones ↗» del panel de detalles abre la página de versiones de la app; antes Codex lo rechazaba sin avisar.
+- Las apps cuyo desinstalador pregunta en su propia ventana se dan por desinstaladas cuando de verdad se van, no al abrirse esa ventana.
+
 ## [0.5.7] - 2026-12-10
 
 ### Agregado

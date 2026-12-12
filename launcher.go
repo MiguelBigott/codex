@@ -361,6 +361,9 @@ func (l *Launcher) Instalar(id string) error {
 		defer os.Remove(archivo)
 		l.avance(id, "instalando", -1)
 		carpeta := filepath.Join(carpetaSuite(), nombre)
+		if app.PorUsuario {
+			carpeta = carpetaUsuario(app)
+		}
 		exe, args := archivo, argumentosInstalador(app, carpeta)
 		if app.EsMSI() {
 			exe, args = "msiexec.exe", `/i "`+archivo+`" /qn /norestart`
@@ -402,6 +405,9 @@ func (l *Launcher) Instalar(id string) error {
 
 // argumentosInstalador arma la línea para instalar en silencio un setup .exe (el MSI va aparte).
 func argumentosInstalador(app AppCatalogo, carpeta string) string {
+	if app.ArgumentosInstalar != "" {
+		return strings.ReplaceAll(app.ArgumentosInstalar, "{carpeta}", `"`+carpeta+`"`)
+	}
 	if app.EsInno() {
 		// Inno Setup: sin ventanas ni preguntas. Por usuario se queda en la carpeta que elige el
 		// setup; para todo el PC, en la de la suite.
@@ -432,6 +438,7 @@ func (l *Launcher) Desinstalar(id string) error {
 	go func() {
 		defer l.terminar(id)
 		exe, args := separarComando(inst.Desinstalar)
+		conVentana := false
 		if guid := codigoProductoMSI(inst.Desinstalar); guid != "" {
 			// MSI: «MsiExec.exe /I{...}» abre el asistente; /x desinstala en silencio.
 			exe, args = "msiexec.exe", "/x "+guid+" /qn /norestart"
@@ -440,6 +447,9 @@ func (l *Launcher) Desinstalar(id string) error {
 		} else if !inst.Silencioso && !app.PorUsuario {
 			// /S es de NSIS; las apps por usuario traen su propio desinstalador.
 			args += " /S"
+		} else if !inst.Silencioso {
+			// Su desinstalador abre su propia ventana y pregunta: aún no está desinstalada.
+			conVentana = true
 		}
 		var codigo uint32
 		var err error
@@ -456,9 +466,14 @@ func (l *Launcher) Desinstalar(id string) error {
 			l.avisar(msj("permisoCancelado"), true)
 		case err != nil || codigo != 0:
 			l.avisar(msj("desinstalarFallo", "app", app.NombreCompleto()), true)
+		case conVentana:
+			// Se avisa cuando de verdad se fue; si se canceló en su ventana, no se dice nada.
+			if esperarDesinstalada(app, 10*time.Minute) {
+				l.avisar(msj("appDesinstalada", "app", app.NombreCompleto()), false)
+			}
 		default:
 			// El desinstalador de NSIS se copia y sigue un momento después de salir.
-			time.Sleep(1500 * time.Millisecond)
+			esperarDesinstalada(app, 30*time.Second)
 			l.avisar(msj("appDesinstalada", "app", app.NombreCompleto()), false)
 		}
 	}()
@@ -586,4 +601,31 @@ func (l *Launcher) descargar(id, nombre string, a *Archivo) (string, error) {
 		return "", fallo(err)
 	}
 	return destino, nil
+}
+
+// carpetaUsuario es la carpeta de una app que se instala solo para el usuario: la que ya tiene
+// o, la primera vez, %LOCALAPPDATA%\Programs\<App>, donde la pone su propio setup.
+func carpetaUsuario(app AppCatalogo) string {
+	if inst := buscarInstalada(app.Registro()); inst != nil {
+		if c := strings.Trim(strings.TrimSpace(inst.Carpeta), `"`); filepath.IsAbs(c) {
+			return filepath.Clean(c)
+		}
+	}
+	base := os.Getenv("LOCALAPPDATA")
+	if base == "" {
+		base, _ = os.UserCacheDir()
+	}
+	return filepath.Join(base, "Programs", app.NombreCompleto())
+}
+
+// esperarDesinstalada espera a que la app salga de la lista de Windows, sin pasar de max.
+func esperarDesinstalada(app AppCatalogo, max time.Duration) bool {
+	for fin := time.Now().Add(max); ; time.Sleep(500 * time.Millisecond) {
+		if buscarInstalada(app.Registro()) == nil {
+			return true
+		}
+		if time.Now().After(fin) {
+			return false
+		}
+	}
 }

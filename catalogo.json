@@ -1293,6 +1293,45 @@
       "estadoOficial": "https://update.videolan.org/vlc/status-win-x64",
       "descargaOficial": "https://download.videolan.org/pub/videolan/vlc/{version}/win64/vlc-{version}-win64.exe",
       "paginaVersion": "https://www.videolan.org/vlc/releases/{version}.html"
+    },
+    {
+      "id": "pixelperch",
+      "nombre": "PixelPerch",
+      "sufijo": "",
+      "descripcion": "Isla dinámica y dock de cristal para Windows 11",
+      "color": "#7b6cf6",
+      "categoria": "sfg545",
+      "repo": "Rover1218/PixelPerch",
+      "web": "",
+      "autor": "Rover1218",
+      "ejecutable": "pixelperch.exe",
+      "icono": "https://raw.githubusercontent.com/Rover1218/PixelPerch/HEAD/package/content/Assets/logo.png",
+      "traducciones": {
+        "en": {
+          "descripcion": "Dynamic Island and glass dock for Windows 11"
+        },
+        "fr": {
+          "descripcion": "Dynamic Island et dock en verre pour Windows 11"
+        },
+        "de": {
+          "descripcion": "Dynamic Island und Glas-Dock für Windows 11"
+        },
+        "ru": {
+          "descripcion": "Динамический остров и стеклянный док для Windows 11"
+        },
+        "pt": {
+          "descripcion": "Ilha dinâmica e dock de vidro para o Windows 11"
+        },
+        "zh": {
+          "descripcion": "适用于 Windows 11 的灵动岛和玻璃程序坞"
+        },
+        "ja": {
+          "descripcion": "Windows 11 用のダイナミックアイランドとガラスのドック"
+        }
+      },
+      "porUsuario": true,
+      "seActualizaSola": true,
+      "argumentosInstalar": "--install-to {carpeta}"
     }
   ]
 }

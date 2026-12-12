@@ -1902,5 +1902,69 @@
         ]
       }
     }
+  },
+  "pixelperch": {
+    "idioma": "en",
+    "titular": "A Dynamic Island and a glass dock for Windows 11.",
+    "acerca": "PixelPerch sits at the top of your screen as a small pill with the time. Point at it and it opens: music, search, clipboard history, notes, reminders, quick settings and more. If you like, it also replaces the taskbar with a glass dock.\n\nIt is one small file written in Rust, usually takes 15 to 40 MB of memory, and hides for games and fullscreen videos. No account and no tracking: what it keeps stays in one folder on your PC.",
+    "plataformas": "Windows 11",
+    "funciones": [
+      {
+        "titulo": "Music",
+        "texto": "Whatever plays on your PC, with a seek bar, volume and, if you like, synced lyrics."
+      },
+      {
+        "titulo": "Search",
+        "texto": "Alt+Space finds apps, settings and files, and shows the last things you opened."
+      },
+      {
+        "titulo": "Calendar and reminders",
+        "texto": "Write \"call mum 6pm\" and the island tells you then. It can show Google Calendar, Outlook or Todoist events too."
+      },
+      {
+        "titulo": "File shelf and clipboard",
+        "texto": "Drop files on the island and drag them out somewhere else; copied items wait to be pasted, pinned or searched."
+      },
+      {
+        "titulo": "Glass dock",
+        "texto": "If you like, a glass dock replaces the taskbar, with Win+1 to Win+9 for its apps."
+      },
+      {
+        "titulo": "Popups and controls",
+        "texto": "Volume, brightness, Caps Lock, Bluetooth and notifications show in the island, with quick settings one click away."
+      }
+    ],
+    "traducciones": {
+      "es": {
+        "titular": "Una isla dinámica y un dock de cristal para Windows 11.",
+        "acerca": "PixelPerch vive arriba de la pantalla como una pequeña píldora con la hora. Pasa el puntero y se abre: música, búsqueda, historial del portapapeles, notas, recordatorios, ajustes rápidos y más. Si quieres, también cambia la barra de tareas por un dock de cristal.\n\nEs un único archivo pequeño escrito en Rust, suele usar entre 15 y 40 MB de memoria y se esconde en juegos y videos a pantalla completa. Sin cuentas ni rastreo: lo que guarda se queda en una carpeta de tu PC.",
+        "funciones": [
+          {
+            "titulo": "Música",
+            "texto": "Lo que suene en tu PC, con barra de avance, volumen y, si quieres, letras sincronizadas."
+          },
+          {
+            "titulo": "Búsqueda",
+            "texto": "Alt+Espacio encuentra apps, ajustes y archivos, y muestra lo último que abriste."
+          },
+          {
+            "titulo": "Calendario y recordatorios",
+            "texto": "Escribe «llamar a mamá 6pm» y la isla te avisa a esa hora. También muestra eventos de Google Calendar, Outlook o Todoist."
+          },
+          {
+            "titulo": "Estante de archivos y portapapeles",
+            "texto": "Suelta archivos en la isla y sácalos en otro lugar; lo que copias queda listo para pegar, fijar o buscar."
+          },
+          {
+            "titulo": "Dock de cristal",
+            "texto": "Si quieres, un dock de cristal reemplaza la barra de tareas, con Win+1 a Win+9 para sus apps."
+          },
+          {
+            "titulo": "Avisos y controles",
+            "texto": "Volumen, brillo, Bloq Mayús, Bluetooth y notificaciones aparecen en la isla, con los ajustes rápidos a un clic."
+          }
+        ]
+      }
+    }
   }
 }

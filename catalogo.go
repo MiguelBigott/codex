@@ -79,6 +79,9 @@ type AppCatalogo struct {
 	DescargaOficial string `json:"descargaOficial,omitempty"`
 	// PaginaVersion: página con las novedades de esa versión, con {version}.
 	PaginaVersion string `json:"paginaVersion,omitempty"`
+	// ArgumentosInstalar: para setups propios, que no son NSIS, Inno ni MSI (PixelPerch), la
+	// línea que los instala sin ventanas; {carpeta} es la carpeta de la app.
+	ArgumentosInstalar string `json:"argumentosInstalar,omitempty"`
 }
 
 type Traduccion struct {
@@ -141,6 +144,9 @@ func cargarCatalogo() (Catalogo, error) {
 			if u != "" && !strings.HasPrefix(u, "https://") {
 				return c, fmt.Errorf("catálogo: las direcciones de versiones de %s deben ser https", a.ID)
 			}
+		}
+		if a.ArgumentosInstalar != "" && (a.Formato != "" || !strings.Contains(a.ArgumentosInstalar, "{carpeta}")) {
+			return c, fmt.Errorf("catálogo: los argumentos de %s no llevan {carpeta} o chocan con su formato", a.ID)
 		}
 		if (a.EstadoOficial != "") != (a.DescargaOficial != "") || (a.EstadoOficial != "" && a.Repo == "") {
 			return c, fmt.Errorf("catálogo: a %s le falta el repo, el estado o la descarga oficial", a.ID)

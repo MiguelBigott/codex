@@ -155,15 +155,18 @@ func (s *servidor) post(f http.HandlerFunc) http.HandlerFunc {
 	})
 }
 
-// abrirEnlace abre en el navegador solo enlaces que vienen del catálogo o de las releases.
-func (s *servidor) abrirEnlace(url string) error {
+// enlacePermitido dice si el enlace viene del catálogo o de las releases.
+func (s *servidor) enlacePermitido(url string) bool {
 	if !strings.HasPrefix(url, "https://") {
-		return msj("enlaceNoPermitido")
+		return false
 	}
 	permitidos := map[string]bool{}
 	e := s.l.Estado()
 	for _, a := range e.Apps {
 		permitidos[a.Web], permitidos[a.URLRepoGitHub] = true, true
+		if a.URLRepoGitHub != "" {
+			permitidos[a.URLRepoGitHub+"/releases"] = true // «Versiones», en el panel de detalles
+		}
 		if a.Ultima != nil {
 			permitidos[a.Ultima.Notas] = true
 		}
@@ -174,8 +177,12 @@ func (s *servidor) abrirEnlace(url string) error {
 	if repoLauncher != "" {
 		permitidos["https://github.com/"+repoLauncher] = true
 	}
-	delete(permitidos, "")
-	if !permitidos[url] {
+	return permitidos[url]
+}
+
+// abrirEnlace abre en el navegador solo enlaces permitidos.
+func (s *servidor) abrirEnlace(url string) error {
+	if !s.enlacePermitido(url) {
 		return msj("enlaceNoPermitido")
 	}
 	verbo, _ := windows.UTF16PtrFromString("open")

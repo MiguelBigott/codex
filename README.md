@@ -10,7 +10,7 @@
 [![CI](https://github.com/MiguelBigott/codex/actions/workflows/ci.yml/badge.svg)](https://github.com/MiguelBigott/codex/actions/workflows/ci.yml)
 [![Go](https://img.shields.io/badge/Go-1.27+-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![Windows](https://img.shields.io/badge/Windows-10%20·%2011-0078D4)](#-instalación)
-[![Apps](https://img.shields.io/badge/apps-32-c9a45c)](#-catálogo)
+[![Apps](https://img.shields.io/badge/apps-33-c9a45c)](#-catálogo)
 [![Licencia](https://img.shields.io/badge/licencia-MIT-3f9d6e)](LICENSE)
 
 [Historial de versiones](CHANGELOG.md) · [Releases](../../releases) · [Descargar el instalador](../../releases/latest)
@@ -51,7 +51,7 @@
 
 ## 📚 Catálogo
 
-La tabla numera las apps en el orden del catálogo, desde ClipVault (01) hasta VLC media player (32). Los colores de ArtCraft son los mismos que en su propio launcher. La colección Gallery reúne apps de terceros: Orchard, SolidCraft, MailCraft (de la comunidad, que el launcher de ArtCraft también instala), OBS Studio, Recordly, Concat, ytm-rs, Ghost Downloader, Arke y VLC media player.
+La tabla numera las apps en el orden del catálogo, desde ClipVault (01) hasta PixelPerch (33). Los colores de ArtCraft son los mismos que en su propio launcher. La colección Gallery reúne apps de terceros: Orchard, SolidCraft, MailCraft (de la comunidad, que el launcher de ArtCraft también instala), OBS Studio, Recordly, Concat, ytm-rs, Ghost Downloader, Arke, VLC media player y PixelPerch.
 
 | # | App | Qué hace | Autor | Repositorio |
 |---|---|---|---|---|
@@ -87,6 +87,7 @@ La tabla numera las apps en el orden del catálogo, desde ClipVault (01) hasta V
 | 30 | <img src="https://raw.githubusercontent.com/XiaoYouChR/Ghost-Downloader-3/HEAD/app/assets/logo.png" width="20" alt=""> **Ghost Downloader** | Gestor de descargas rápido para todo tipo de enlaces | [XiaoYouChR](https://gd.xychr.com/) | [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) |
 | 31 | <img src="https://raw.githubusercontent.com/Koimsurai/Arke/HEAD/crates/app/assets/brand/arke-96.png" width="20" alt=""> **Arke** | Explorador de archivos rápido que nunca se congela | [Koimsurai](https://github.com/Koimsurai) | [Koimsurai/Arke](https://github.com/Koimsurai/Arke) |
 | 32 | <img src="https://raw.githubusercontent.com/videolan/vlc/HEAD/share/icons/256x256/vlc.png" width="20" alt=""> **VLC media player** | Reproductor de video y audio para casi cualquier formato | [VideoLAN](https://www.videolan.org/vlc/) | [videolan/vlc](https://github.com/videolan/vlc) |
+| 33 | <img src="https://raw.githubusercontent.com/Rover1218/PixelPerch/HEAD/package/content/Assets/logo.png" width="20" alt=""> **PixelPerch** | Isla dinámica y dock de cristal para Windows 11 | [Rover1218](https://github.com/Rover1218) | [Rover1218/PixelPerch](https://github.com/Rover1218/PixelPerch) |
 
 Cada app nueva entra al catálogo cuando tiene su primera versión publicada.
 
