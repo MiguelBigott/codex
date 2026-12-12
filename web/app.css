@@ -1,7 +1,8 @@
 /* ================= Codex · skin «Vitrina» =================
    Limpio, al estilo Apple. La cuadrícula es una vitrina: cada colección abre con su nombre grande,
    una tira de iconos y losas redondeadas. La tabla es una lista agrupada con barra lateral, como
-   los Ajustes de macOS. Claro por defecto; el oscuro usa los colores de sistema del iPhone.
+   los Ajustes de macOS. Oscuro por defecto, con los colores de sistema del iPhone; también hay
+   modo claro.
    «Abrir» va en el azul de Apple; «Instalar» y «Actualizar», en naranja. */
 
 @font-face { font-family: "Inter"; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }

@@ -3,6 +3,11 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.5.9] - 2026-12-11
+
+### Cambiado
+- Codex abre en modo oscuro por defecto. Quien ya eligió el modo claro con el botón del sol y la luna lo sigue viendo claro.
+
 ## [0.5.8] - 2026-12-11
 
 ### Agregado

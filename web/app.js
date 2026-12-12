@@ -928,7 +928,7 @@ $("#btn-buscar").addEventListener("click", () => {
 $("#buscar").addEventListener("keydown", (ev) => { if (ev.key === "Escape") { ev.stopPropagation(); $("#btn-buscar").click(); } });
 
 /* ---------------- Modo claro / oscuro ----------------
-   Claro por defecto (tema.js lo aplica antes de pintar). Al cambiar, el modo nuevo se abre en un
+   Oscuro por defecto (tema.js lo aplica antes de pintar). Al cambiar, el modo nuevo se abre en un
    círculo desde el botón; la página anterior se queda quieta y solo se apaga un poco cuando llega
    la noche. Al terminar, el sol y la luna se cambian con un pequeño rebote. */
 
