@@ -171,19 +171,20 @@ function estadoTexto(a) {
   return el("p", { class: `estado estado-${a.estado}`, text: t("estado." + a.estado) });
 }
 
-// Versión y fecha. En actualización se muestra la versión que se va a instalar; las apps que se
-// actualizan solas pueden ir por delante de la que conoce Codex, así que instaladas no muestran
-// la fecha de otra.
+// Versión y fecha. En actualización se muestra la versión que se va a instalar. La fecha es la de
+// la última versión: si la instalada es otra (va por delante de la que conoce Codex), no se pone.
 function versionTexto(a) {
   if (!a.ultima) return { version: "", fecha: t(a.estado === "proximamente" ? "version.aunSin" : "version.sin") };
   const version = a.estado === "actualizacion" ? a.ultima.version : (a.instalada && a.versionInstalada) || a.ultima.version;
-  const fecha = a.seActualizaSola && a.instalada ? "" : a.ultima.fecha ? formatoFecha(a.ultima.fecha) : "";
+  const fecha = version === a.ultima.version && a.ultima.fecha ? formatoFecha(a.ultima.fecha) : "";
   return { version, fecha };
 }
 
 function errorApp(a) {
   return a.error && !a.ultima ? el("p", { class: "error-app", text: tm(a.error) }) : null;
 }
+
+const botonWeb = (a, texto) => el("button", { class: "boton boton-accion", type: "button", title: a.web, onclick: () => abrirEnlace(a.web) }, el("span", { text: `${t(texto)} ↗` }));
 
 function botonPrincipal(a) {
   if (a.tarea) {
@@ -203,10 +204,12 @@ function botonPrincipal(a) {
   };
   switch (a.estado) {
     case "instalada": return el("button", { class: "boton boton-abrir", type: "button", onclick: accion("/api/abrir") }, el("span", { text: t("abrir") }));
-    case "actualizacion": return el("button", { class: "boton boton-accion", type: "button", onclick: accion("/api/instalar") }, el("span", { text: t("actualizar") }));
+    case "actualizacion":
+      if (a.instalarDesdeWeb) return botonWeb(a, "actualizar");
+      return el("button", { class: "boton boton-accion", type: "button", onclick: accion("/api/instalar") }, el("span", { text: t("actualizar") }));
     case "disponible":
       // Apps que no publican un instalador verificable: «Instalar» abre su página oficial.
-      if (a.instalarDesdeWeb) return el("button", { class: "boton boton-accion", type: "button", title: a.web, onclick: () => abrirEnlace(a.web) }, el("span", { text: `${t("instalar")} ↗` }));
+      if (a.instalarDesdeWeb) return botonWeb(a, "instalar");
       return el("button", { class: "boton boton-accion", type: "button", onclick: accion("/api/instalar") }, el("span", { text: t("instalar") }));
     default: return el("button", { class: "boton boton-apagado", type: "button", disabled: true }, el("span", { text: t(a.estado === "proximamente" ? "proximamente" : "noDisponible") }));
   }
@@ -833,7 +836,7 @@ function pintarDetalles() {
 
   const d = detalleEnIdioma(datos?.detalle);
   const ultima = a.ultima;
-  const fecha = ultima?.fecha && !(a.seActualizaSola && a.instalada) ? formatoFecha(ultima.fecha) : "";
+  const fecha = ultima?.fecha ? formatoFecha(ultima.fecha) : "";
   const lineaVer = ultima ? [t("version", { version: ultima.version }), fecha].filter(Boolean).join(" · ") : t("version.sin");
   // Sin página propia, la descripción ya va como titular: abajo queda solo el lema.
   const parrafos = d ? d.acerca.split(/\n\s*\n/) : [similar(a)].filter(Boolean);

@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -24,6 +25,11 @@ type Release struct {
 	Fecha      time.Time `json:"fecha"`
 	Notas      string    `json:"notas"` // página de la release
 	Instalador *Archivo  `json:"instalador,omitempty"`
+}
+
+// completa dice si la versión ya trae su instalador con su suma.
+func (r *Release) completa() bool {
+	return r.Instalador != nil && esHex64(r.Instalador.SHA256)
 }
 
 type Archivo struct {
@@ -260,7 +266,9 @@ func ultimaRelease(repo string, msi, betas bool, archivo string) (*Release, erro
 
 	// Primero la página pública (gratis): si la etiqueta es la misma, no hace falta la API.
 	if etiqueta, err := etiquetaPublica(repo); err == nil {
-		if previa.Release != nil && previa.Release.Tag == etiqueta && previa.ConCambios {
+		// Muchas apps publican la versión y suben su instalador un rato después: mientras falte,
+		// se vuelve a preguntar.
+		if previa.Release != nil && previa.Release.Tag == etiqueta && previa.ConCambios && previa.Release.completa() {
 			return previa.Release, nil
 		}
 	} else if errors.Is(err, errSinVersiones) {
@@ -488,7 +496,8 @@ func versionDeEtiqueta(tag string) string {
 	return tag
 }
 
-// compararVersiones devuelve -1, 0 o 1 comparando "1.2.10" con "1.3".
+// compararVersiones devuelve -1, 0 o 1 comparando "1.2.10" con "1.3". Con los mismos números, una
+// versión previa («2.0.0-beta.3») va antes que la final, y las previas se comparan entre sí.
 func compararVersiones(a, b string) int {
 	pa, pb := partes(a), partes(b)
 	for i := 0; i < len(pa) || i < len(pb); i++ {
@@ -506,7 +515,44 @@ func compararVersiones(a, b string) int {
 			return 1
 		}
 	}
-	return 0
+	return compararPrevias(previa(a), previa(b))
+}
+
+// previa devuelve la parte de versión previa: «2.0.14-canary.1+7» → «canary.1».
+func previa(v string) string {
+	v, _, _ = strings.Cut(strings.TrimSpace(v), "+")
+	_, p, _ := strings.Cut(v, "-")
+	return p
+}
+
+// compararPrevias sigue el orden de SemVer: por tramos, los números como números.
+func compararPrevias(a, b string) int {
+	switch {
+	case a == b:
+		return 0
+	case a == "":
+		return 1
+	case b == "":
+		return -1
+	}
+	ta, tb := strings.Split(a, "."), strings.Split(b, ".")
+	for i := 0; i < len(ta) && i < len(tb); i++ {
+		na, errA := strconv.ParseUint(ta[i], 10, 64)
+		nb, errB := strconv.ParseUint(tb[i], 10, 64)
+		c := strings.Compare(ta[i], tb[i])
+		switch {
+		case errA == nil && errB == nil:
+			c = cmp.Compare(na, nb)
+		case errA == nil:
+			c = -1 // un número va antes que un texto
+		case errB == nil:
+			c = 1
+		}
+		if c != 0 {
+			return c
+		}
+	}
+	return cmp.Compare(len(ta), len(tb))
 }
 
 func partes(v string) []int {

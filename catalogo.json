@@ -944,7 +944,6 @@
         }
       },
       "porUsuario": true,
-      "seActualizaSola": true,
       "instalarDesdeWeb": true,
       "manifiestoVersion": "https://depot.sfg545.dev/releases/canary.json",
       "notasVersion": "https://depot.sfg545.dev/releases/canary-notes.json"
@@ -1098,7 +1097,6 @@
         }
       },
       "porUsuario": true,
-      "seActualizaSola": true,
       "archivoInstalador": "Recordly-windows-x64.exe"
     },
     {
@@ -1136,19 +1134,22 @@
           "descripcion": "無料でオープンソースの動画編集ソフト"
         }
       },
-      "porUsuario": true,
-      "seActualizaSola": true
+      "porUsuario": true
     },
     {
       "id": "ytm-rs",
-      "nombre": "ytm-rs",
+      "nombre": "Aeri",
       "sufijo": "",
       "descripcion": "Reproductor de música nativo y liviano",
       "color": "#ff4e45",
       "categoria": "sfg545",
       "repo": "grapedjuice/ytm-rs",
-      "web": "https://grapedjuice.github.io/ytm-rs/",
+      "web": "https://aerimusic.app/",
       "autor": "grapedjuice",
+      "ejecutable": "ytm-rs.exe",
+      "nombresAnteriores": [
+        "ytm-rs"
+      ],
       "icono": "https://raw.githubusercontent.com/grapedjuice/ytm-rs/HEAD/assets/icon/icon.png",
       "formato": "inno",
       "traducciones": {
@@ -1174,8 +1175,7 @@
           "descripcion": "軽快なネイティブ音楽プレーヤー"
         }
       },
-      "porUsuario": true,
-      "seActualizaSola": true
+      "porUsuario": true
     },
     {
       "id": "ghost-downloader",
@@ -1213,8 +1213,7 @@
           "descripcion": "あらゆるリンクに対応する高速ダウンロードマネージャー"
         }
       },
-      "porUsuario": true,
-      "seActualizaSola": true
+      "porUsuario": true
     },
     {
       "id": "arke",
@@ -1252,8 +1251,7 @@
           "descripcion": "固まらない高速ファイルエクスプローラー"
         }
       },
-      "porUsuario": true,
-      "seActualizaSola": true
+      "porUsuario": true
     },
     {
       "id": "vlc",
@@ -1330,7 +1328,6 @@
         }
       },
       "porUsuario": true,
-      "seActualizaSola": true,
       "argumentosInstalar": "--install-to {carpeta}"
     }
   ]

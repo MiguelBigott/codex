@@ -30,6 +30,9 @@ type AppCatalogo struct {
 	Web         string `json:"web"`
 	// Nombre con el que el instalador se registra en Windows (por defecto Nombre+Sufijo).
 	NombreRegistro string `json:"nombreRegistro"`
+	// NombresAnteriores: nombres con los que se registraba antes de cambiar de nombre (Aeri era
+	// ytm-rs), para reconocer también las instalaciones viejas.
+	NombresAnteriores []string `json:"nombresAnteriores,omitempty"`
 	// Ejecutable dentro de la carpeta de la app (por defecto Nombre+Sufijo+".exe").
 	Ejecutable string `json:"ejecutable"`
 	// Ejemplo: app que aún no existe; se muestra como «Próximamente».
@@ -51,9 +54,6 @@ type AppCatalogo struct {
 	// PorUsuario: el instalador se instala solo para el usuario, sin permiso de administrador,
 	// y elige su propia carpeta. Codex lo ejecuta sin elevar y sin /D=.
 	PorUsuario bool `json:"porUsuario,omitempty"`
-	// SeActualizaSola: la app trae su propio actualizador. Codex la instala, la abre y la
-	// desinstala, pero no ofrece actualizaciones (no pelea con el de la app).
-	SeActualizaSola bool `json:"seActualizaSola,omitempty"`
 	// Betas: si la última versión estable no trae instalador para Windows, se usa la versión
 	// más reciente que sí lo traiga, aunque sea beta.
 	Betas bool `json:"betas,omitempty"`

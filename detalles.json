@@ -1650,7 +1650,7 @@
   "ytm-rs": {
     "idioma": "en",
     "titular": "Your music in a fast, native desktop app.",
-    "acerca": "ytm-rs is a music player built in Rust, with no Electron and no browser running inside. It draws everything itself, so it starts quickly and uses around 130 MB of memory while playing.\n\nIt brings your feed, library and playlists, with karaoke lyrics, 30 themes and listening together with friends.",
+    "acerca": "Aeri (formerly ytm-rs) is a music player built in Rust, with no Electron and no browser running inside. It draws everything itself, so it starts quickly and uses around 130 MB of memory while playing.\n\nIt brings your feed, library and playlists, with karaoke lyrics, 30 themes and listening together with friends.",
     "plataformas": "Windows, macOS, Linux",
     "funciones": [
       {
@@ -1681,7 +1681,7 @@
     "traducciones": {
       "es": {
         "titular": "Tu música en una app de escritorio rápida y nativa.",
-        "acerca": "ytm-rs es un reproductor de música hecho en Rust, sin Electron y sin un navegador por dentro. Dibuja todo por sí mismo, así que abre rápido y usa unos 130 MB de memoria mientras suena.\n\nTrae tu inicio, tu biblioteca y tus listas, con letras tipo karaoke, 30 temas y la opción de escuchar junto a tus amigos.",
+        "acerca": "Aeri (antes ytm-rs) es un reproductor de música hecho en Rust, sin Electron y sin un navegador por dentro. Dibuja todo por sí mismo, así que abre rápido y usa unos 130 MB de memoria mientras suena.\n\nTrae tu inicio, tu biblioteca y tus listas, con letras tipo karaoke, 30 temas y la opción de escuchar junto a tus amigos.",
         "funciones": [
           {
             "titulo": "Letras tipo karaoke",

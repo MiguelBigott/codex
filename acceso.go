@@ -65,7 +65,7 @@ $l.Save()`
 // ejecutableInstalado encuentra la ruta registrada del ejecutable y si hay indicios de que
 // la app está instalada aunque falte su entrada normal en Agregar o quitar programas.
 func ejecutableInstalado(app AppCatalogo) (string, bool) {
-	inst := buscarInstalada(app.Registro())
+	inst := app.instalada()
 	if inst != nil {
 		if exe := ejecutableDe(app, inst); exe != "" {
 			return exe, true

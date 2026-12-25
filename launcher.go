@@ -223,7 +223,7 @@ func (l *Launcher) Estado() EstadoLauncher {
 	inst := map[string]*Instalada{}
 	for _, app := range l.cat.Apps {
 		if !app.Ejemplo {
-			inst[app.ID] = buscarInstalada(app.Registro())
+			inst[app.ID] = app.instalada()
 		}
 	}
 	l.mu.Lock()
@@ -244,25 +244,29 @@ func (l *Launcher) Estado() EstadoLauncher {
 		if i := inst[app.ID]; i != nil {
 			ea.Instalada, ea.VersionInstalada = true, i.Version
 		}
-		switch {
-		case app.Ejemplo:
-			ea.Estado = "proximamente"
-		case ea.Instalada && app.SeActualizaSola:
-			ea.Estado = "instalada" // su propio actualizador la mantiene al día
-		case ea.Instalada && ea.Ultima != nil && compararVersiones(ea.Ultima.Version, ea.VersionInstalada) > 0:
-			ea.Estado = "actualizacion"
-		case ea.Instalada:
-			ea.Estado = "instalada"
-		case app.InstalarDesdeWeb:
-			ea.Estado = "disponible" // «Instalar» abre su página oficial de descarga
-		case ea.Ultima != nil && ea.Ultima.Instalador != nil:
-			ea.Estado = "disponible"
-		default:
-			ea.Estado = "sin-version"
-		}
+		ea.Estado = ea.estado()
 		e.Apps = append(e.Apps, ea)
 	}
 	return e
+}
+
+// estado resume la app para la interfaz. Toda app instalada con una versión más nueva sale como
+// «actualizacion», también las que traen su propio actualizador.
+func (e EstadoApp) estado() string {
+	// Una versión sin instalador para Windows todavía no se puede instalar. Las que se instalan
+	// desde su web no lo traen nunca: su botón abre la página oficial de descarga.
+	sePuedeInstalar := e.InstalarDesdeWeb || (e.Ultima != nil && e.Ultima.Instalador != nil)
+	switch {
+	case e.Ejemplo:
+		return "proximamente"
+	case e.Instalada && e.Ultima != nil && sePuedeInstalar && compararVersiones(e.Ultima.Version, e.VersionInstalada) > 0:
+		return "actualizacion"
+	case e.Instalada:
+		return "instalada"
+	case sePuedeInstalar:
+		return "disponible"
+	}
+	return "sin-version"
 }
 
 // ---------- Acciones ----------
@@ -344,7 +348,7 @@ func (l *Launcher) Instalar(id string) error {
 		return msj("sinSumaPublicada")
 	}
 	tipo := "instalar"
-	if buscarInstalada(app.Registro()) != nil {
+	if app.instalada() != nil {
 		tipo = "actualizar"
 	}
 	if !l.empezar(id, &Tarea{Tipo: tipo, Texto: "preparando", Progreso: 0}) {
@@ -428,7 +432,7 @@ func (l *Launcher) Desinstalar(id string) error {
 	if !ok {
 		return msj("appDesconocida")
 	}
-	inst := buscarInstalada(app.Registro())
+	inst := app.instalada()
 	if inst == nil || inst.Desinstalar == "" {
 		return msj("appNoInstalada")
 	}
@@ -485,7 +489,7 @@ func (l *Launcher) Abrir(id string) error {
 	if !ok {
 		return msj("appDesconocida")
 	}
-	inst := buscarInstalada(app.Registro())
+	inst := app.instalada()
 	if inst == nil {
 		return msj("appNoInstalada")
 	}
@@ -606,7 +610,7 @@ func (l *Launcher) descargar(id, nombre string, a *Archivo) (string, error) {
 // carpetaUsuario es la carpeta de una app que se instala solo para el usuario: la que ya tiene
 // o, la primera vez, %LOCALAPPDATA%\Programs\<App>, donde la pone su propio setup.
 func carpetaUsuario(app AppCatalogo) string {
-	if inst := buscarInstalada(app.Registro()); inst != nil {
+	if inst := app.instalada(); inst != nil {
 		if c := strings.Trim(strings.TrimSpace(inst.Carpeta), `"`); filepath.IsAbs(c) {
 			return filepath.Clean(c)
 		}
@@ -621,7 +625,7 @@ func carpetaUsuario(app AppCatalogo) string {
 // esperarDesinstalada espera a que la app salga de la lista de Windows, sin pasar de max.
 func esperarDesinstalada(app AppCatalogo, max time.Duration) bool {
 	for fin := time.Now().Add(max); ; time.Sleep(500 * time.Millisecond) {
-		if buscarInstalada(app.Registro()) == nil {
+		if app.instalada() == nil {
 			return true
 		}
 		if time.Now().After(fin) {

@@ -19,7 +19,7 @@ func TestEtiquetaPublicaEvitaLaAPI(t *testing.T) {
 		if strings.HasPrefix(r.URL.Path, "/repos/") {
 			api.Add(1)
 			e := etiqueta.Load().(string)
-			_, _ = w.Write([]byte(`{"tag_name":"` + e + `","published_at":"2026-10-18T00:00:00Z","assets":[]}`))
+			_, _ = w.Write([]byte(`{"tag_name":"` + e + `","published_at":"2026-10-18T00:00:00Z","assets":[{"name":"App-Setup.exe","digest":"sha256:` + strings.Repeat("a", 64) + `"}]}`))
 			return
 		}
 		if r.URL.Path == "/yo/sinversion/releases/latest" {

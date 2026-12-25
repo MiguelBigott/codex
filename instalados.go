@@ -69,6 +69,16 @@ func coincideNombre(registrado, nombre string) bool {
 	return resto != "" && resto[0] >= '0' && resto[0] <= '9'
 }
 
+// instalada busca la app en Windows por su nombre actual y, si no está, por los anteriores.
+func (a AppCatalogo) instalada() *Instalada {
+	for _, nombre := range append([]string{a.Registro()}, a.NombresAnteriores...) {
+		if inst := buscarInstalada(nombre); inst != nil {
+			return inst
+		}
+	}
+	return nil
+}
+
 // buscarInstalada busca por DisplayName en HKLM (64 y 32 bits) y HKCU.
 func buscarInstalada(nombre string) *Instalada {
 	lugares := []struct {

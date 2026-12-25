@@ -3,6 +3,17 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.5.10] - 2026-12-25
+
+### Corregido
+- Codex avisa de las actualizaciones de todas las apps. Hasta ahora las ocultaba en las que traen su propio actualizador (Orchard, Recordly, Concat, Aeri, Ghost Downloader, Arke y PixelPerch) y siempre las mostraba «al día». Las de Orchard se descargan desde su página oficial.
+- Si una app publica una versión y sube su instalador más tarde, Codex vuelve a preguntar hasta encontrarlo. Antes podía quedarse sin mostrar esa versión.
+- Las versiones previas se comparan bien: de `2.0.14-canary.1` a `2.0.14-canary.2`, o de una beta a la versión final, hay actualización.
+- El botón «···» ya no se sale de la losa cuando la ventana es angosta.
+
+### Cambiado
+- ytm-rs ahora se llama Aeri, como la renombró su autor. Codex reconoce las instalaciones con los dos nombres.
+
 ## [0.5.9] - 2026-12-11
 
 ### Cambiado
