@@ -342,12 +342,12 @@
         "texto": "Escucha cada posición hasta el traste 24, con cuatro, cinco o seis cuerdas."
       },
       {
-        "titulo": "Oído y ritmo",
-        "texto": "Preguntas de oído musical y ejercicios de ritmo que miden tus toques con Espacio."
+        "titulo": "Juegos, oído y ritmo",
+        "texto": "Cinco juegos cortos para leer notas, cazar trastes y clavar el pulso, más preguntas de oído musical."
       },
       {
         "titulo": "Toca y escucha",
-        "texto": "Afina, graba una línea con tu bajo y revisa las notas y los ataques."
+        "texto": "Afina, graba dos tomas por lección con tu bajo y compara notas, ataques y duración."
       }
     ],
     "traducciones": {
@@ -372,12 +372,12 @@
             "texto": "Hear every position up to fret 24, with four, five or six strings."
           },
           {
-            "titulo": "Ear and rhythm",
-            "texto": "Ear training questions and rhythm exercises that time your taps on the space bar."
+            "titulo": "Games, ear and rhythm",
+            "texto": "Five short games for reading notes, finding frets and locking in the beat, plus ear training questions."
           },
           {
             "titulo": "Play and listen",
-            "texto": "Tune up, record a line on your bass and review its notes and attacks."
+            "texto": "Tune up, record two takes per lesson on your bass and compare notes, attacks and note length."
           }
         ]
       }
