@@ -96,7 +96,7 @@ func asegurarAccesoDeAppInstalada(app AppCatalogo) error {
 		}
 		return fmt.Errorf("no se encontró el ejecutable de %s", app.NombreCompleto())
 	}
-	return crearAccesoEscritorio(app.NombreCompleto(), exe)
+	return crearAccesoEscritorio(app.NombreAcceso(), exe)
 }
 
 // asegurarAccesosDeAppsInstaladas repara los enlaces que falten para las instalaciones

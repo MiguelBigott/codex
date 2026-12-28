@@ -3,6 +3,11 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [0.5.11] - 2026-12-28
+
+### Añadido
+- Pulso en la sección Codex, creada por Enmanuel Pereira: bajo eléctrico y armonía jazz desde cero, con lecciones, partituras, escalas y una banda para practicar sin conexión. Su instalador abre su propia ventana, y Codex espera a que termine.
+
 ## [0.5.10] - 2026-12-25
 
 ### Corregido

@@ -231,6 +231,53 @@
       }
     },
     {
+      "id": "pulso",
+      "nombre": "Pulso",
+      "sufijo": "",
+      "descripcion": "Bajo eléctrico y armonía jazz desde cero",
+      "similar": "24 lecciones, partituras, escalas y una banda para practicar sin conexión",
+      "color": "#8fc93a",
+      "categoria": "codex",
+      "repo": "Mrgamessurvivor/Pulso",
+      "web": "",
+      "autor": "Enmanuel Pereira",
+      "nombreRegistro": "Pulso · Bajo y armonía jazz",
+      "accesoDirecto": "Pulso - Bajo y jazz",
+      "icono": "https://raw.githubusercontent.com/Mrgamessurvivor/Pulso/HEAD/docs/pulso.svg",
+      "traducciones": {
+        "en": {
+          "descripcion": "Electric bass and jazz harmony from scratch",
+          "similar": "24 lessons, sheet music, scales and a practice band, all offline"
+        },
+        "fr": {
+          "descripcion": "Basse électrique et harmonie jazz en partant de zéro",
+          "similar": "24 leçons, partitions, gammes et un groupe pour s'exercer hors ligne"
+        },
+        "de": {
+          "descripcion": "E-Bass und Jazzharmonie von Grund auf",
+          "similar": "24 Lektionen, Noten, Tonleitern und eine Übungsband, alles offline"
+        },
+        "ru": {
+          "descripcion": "Бас-гитара и джазовая гармония с нуля",
+          "similar": "24 урока, ноты, гаммы и ансамбль для занятий без интернета"
+        },
+        "pt": {
+          "descripcion": "Baixo elétrico e harmonia do jazz do zero",
+          "similar": "24 lições, partituras, escalas e uma banda para praticar sem internet"
+        },
+        "zh": {
+          "descripcion": "从零学习电贝斯与爵士和声",
+          "similar": "24 节课程、乐谱、音阶和伴奏乐队，离线即可练习"
+        },
+        "ja": {
+          "descripcion": "エレキベースとジャズ和声をゼロから",
+          "similar": "24 のレッスン、楽譜、スケール、練習用バンドをオフラインで"
+        }
+      },
+      "porUsuario": true,
+      "conVentana": true
+    },
+    {
       "id": "photocraft",
       "nombre": "Photo",
       "sufijo": "Craft",

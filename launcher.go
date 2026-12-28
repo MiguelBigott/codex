@@ -393,6 +393,8 @@ func (l *Launcher) Instalar(id string) error {
 			l.avisar(msj("windowsOcupado", "app", nombre), true)
 		case codigo != 0 && codigo != msiReiniciar:
 			l.avisar(msj("instaladorCodigo", "app", nombre, "codigo", strconv.FormatUint(uint64(codigo), 10)), true)
+		case app.ConVentana && !quedoInstalada(app.instalada(), rel.Version):
+			// Se canceló en la ventana del setup: no hay nada que avisar.
 		default:
 			if err := asegurarAccesoDeAppInstalada(app); err != nil {
 				log.Printf("acceso directo de %s: %v", nombre, err)
@@ -407,10 +409,18 @@ func (l *Launcher) Instalar(id string) error {
 	return nil
 }
 
+// quedoInstalada dice si tras el setup la app está en Windows con esa versión o una más nueva.
+func quedoInstalada(inst *Instalada, version string) bool {
+	return inst != nil && compararVersiones(inst.Version, version) >= 0
+}
+
 // argumentosInstalador arma la línea para instalar en silencio un setup .exe (el MSI va aparte).
 func argumentosInstalador(app AppCatalogo, carpeta string) string {
 	if app.ArgumentosInstalar != "" {
 		return strings.ReplaceAll(app.ArgumentosInstalar, "{carpeta}", `"`+carpeta+`"`)
+	}
+	if app.ConVentana {
+		return ""
 	}
 	if app.EsInno() {
 		// Inno Setup: sin ventanas ni preguntas. Por usuario se queda en la carpeta que elige el
@@ -472,7 +482,11 @@ func (l *Launcher) Desinstalar(id string) error {
 			l.avisar(msj("desinstalarFallo", "app", app.NombreCompleto()), true)
 		case conVentana:
 			// Se avisa cuando de verdad se fue; si se canceló en su ventana, no se dice nada.
-			if esperarDesinstalada(app, 10*time.Minute) {
+			espera := 10 * time.Minute
+			if app.ConVentana {
+				espera = 2 * time.Second // termina al cerrar su ventana: ya se sabe si se canceló
+			}
+			if esperarDesinstalada(app, espera) {
 				l.avisar(msj("appDesinstalada", "app", app.NombreCompleto()), false)
 			}
 		default:

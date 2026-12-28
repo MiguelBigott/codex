@@ -319,6 +319,70 @@
       }
     }
   },
+  "pulso": {
+    "idioma": "es",
+    "titular": "Aprende bajo y armonía jazz desde la primera cuerda al aire.",
+    "acerca": "Pulso es un estudio de bajo eléctrico en español. Empieza con las cuerdas al aire y sigue con la lectura en clave de Fa, las armaduras y tus primeras líneas de jazz, con 24 lecciones y 240 prácticas.\n\nPuedes ir a tu ritmo, ocultar las pistas cuando te sientas listo y medir cuánto tardas en responder. Funciona sin conexión y tu progreso se guarda en tu PC.",
+    "plataformas": "Windows",
+    "funciones": [
+      {
+        "titulo": "Partituras",
+        "texto": "Lee en clave de Fa con ejercicios cortos y cuatro clics de entrada."
+      },
+      {
+        "titulo": "Armaduras y escalas",
+        "texto": "15 armaduras en el círculo de quintas y 18 escalas y modos para comparar y escuchar."
+      },
+      {
+        "titulo": "Banda de jazz",
+        "texto": "Practica progresiones con acompañamiento; cambia el tono, el estilo y la mezcla."
+      },
+      {
+        "titulo": "Diapasón interactivo",
+        "texto": "Escucha cada posición hasta el traste 24, con cuatro, cinco o seis cuerdas."
+      },
+      {
+        "titulo": "Oído y ritmo",
+        "texto": "Preguntas de oído musical y ejercicios de ritmo que miden tus toques con Espacio."
+      },
+      {
+        "titulo": "Toca y escucha",
+        "texto": "Afina, graba una línea con tu bajo y revisa las notas y los ataques."
+      }
+    ],
+    "traducciones": {
+      "en": {
+        "titular": "Learn bass and jazz harmony, starting from the first open string.",
+        "acerca": "Pulso is an electric bass studio with its interface in Spanish. It starts with open strings and moves on to reading in bass clef, key signatures and your first jazz lines, with 24 lessons and 240 exercises.\n\nGo at your own pace, hide the hints when you feel ready and measure how long you take to answer. It works offline and your progress stays on your PC.",
+        "funciones": [
+          {
+            "titulo": "Sheet music",
+            "texto": "Read in bass clef with short exercises and a four-click count-in."
+          },
+          {
+            "titulo": "Key signatures and scales",
+            "texto": "15 key signatures on the circle of fifths and 18 scales and modes to compare and hear."
+          },
+          {
+            "titulo": "Jazz band",
+            "texto": "Practice progressions with backing; change the key, the style and the mix."
+          },
+          {
+            "titulo": "Interactive fretboard",
+            "texto": "Hear every position up to fret 24, with four, five or six strings."
+          },
+          {
+            "titulo": "Ear and rhythm",
+            "texto": "Ear training questions and rhythm exercises that time your taps on the space bar."
+          },
+          {
+            "titulo": "Play and listen",
+            "texto": "Tune up, record a line on your bass and review its notes and attacks."
+          }
+        ]
+      }
+    }
+  },
   "photocraft": {
     "idioma": "en",
     "titular": "The image editor you already know how to use.",

@@ -82,6 +82,12 @@ type AppCatalogo struct {
 	// ArgumentosInstalar: para setups propios, que no son NSIS, Inno ni MSI (PixelPerch), la
 	// línea que los instala sin ventanas; {carpeta} es la carpeta de la app.
 	ArgumentosInstalar string `json:"argumentosInstalar,omitempty"`
+	// ConVentana: el setup y el desinstalador no tienen modo silencioso (Pulso). Abren su propia
+	// ventana, donde se puede cancelar, y terminan al cerrarla.
+	ConVentana bool `json:"conVentana,omitempty"`
+	// AccesoDirecto: nombre del acceso directo que crea su propio setup, si no es el de la app,
+	// para no dejar dos en el escritorio.
+	AccesoDirecto string `json:"accesoDirecto,omitempty"`
 }
 
 type Traduccion struct {
@@ -98,6 +104,13 @@ func (a AppCatalogo) NombreCompleto() string { return a.Nombre + a.Sufijo }
 func (a AppCatalogo) Registro() string {
 	if a.NombreRegistro != "" {
 		return a.NombreRegistro
+	}
+	return a.NombreCompleto()
+}
+
+func (a AppCatalogo) NombreAcceso() string {
+	if a.AccesoDirecto != "" {
+		return a.AccesoDirecto
 	}
 	return a.NombreCompleto()
 }
