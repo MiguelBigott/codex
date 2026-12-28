@@ -3,7 +3,7 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
-## [Sin publicar]
+## [0.5.12] - 2026-12-28
 
 ### Cambiado
 - Pulso estrena icono, y su color y su panel de detalles en Codex van a juego con la 4.1.2: cinco juegos cortos y dos tomas por lección para comparar.
