@@ -319,6 +319,71 @@
       }
     }
   },
+  "harness-grill": {
+    "idioma": "es",
+    "titular": "Pon tu idea a la parrilla antes de escribir código.",
+    "acerca": "Harness Grill es un skill: un conjunto de instrucciones que un agente como Claude Code sigue cuando se lo pides. Te entrevista sobre tu idea o tu repositorio y deja el proyecto preparado para que el agente trabaje con orden.\n\nCodex lo instala en la carpeta de skills de Claude Code y, si usas la CLI de Codex de OpenAI o Antigravity, también en la que leen esas herramientas. Sus scripts necesitan Python 3.",
+    "plataformas": "Claude Code, Codex CLI y Antigravity",
+    "funciones": [
+      {
+        "titulo": "Entrevista guiada",
+        "texto": "Una pregunta a la vez, en tu idioma, con opciones y la recomendada primero."
+      },
+      {
+        "titulo": "Especificación y tareas",
+        "texto": "Escribe la especificación y una lista de tareas pequeñas con criterios de aceptación."
+      },
+      {
+        "titulo": "Un agente con skills",
+        "texto": "Un solo agente carga lo que necesita para cada tarea y un revisor de solo lectura mira el resultado."
+      },
+      {
+        "titulo": "Permisos claros",
+        "texto": "Eliges cuánta autonomía tiene. Protege claves y archivos .env, y pide permiso antes de subir a la rama principal."
+      },
+      {
+        "titulo": "Comprobaciones",
+        "texto": "Prepara scripts para verificar el trabajo y elegir la siguiente tarea."
+      },
+      {
+        "titulo": "Proyectos en marcha",
+        "texto": "También sirve en un repositorio existente y puede actualizar un arnés anterior sin borrar tus documentos."
+      }
+    ],
+    "traducciones": {
+      "en": {
+        "titular": "Put your idea on the grill before writing code.",
+        "acerca": "Harness Grill is a skill: a set of instructions that an agent such as Claude Code follows when you ask for it. It interviews you about your idea or repository and prepares the project so the agent can work in an orderly way.\n\nCodex installs it in the Claude Code skills folder and, if you use OpenAI's Codex CLI or Antigravity, in the folder those tools read too. Its scripts need Python 3.",
+        "plataformas": "Claude Code, Codex CLI and Antigravity",
+        "funciones": [
+          {
+            "titulo": "Guided interview",
+            "texto": "One question at a time, in your language, with options and the recommended one first."
+          },
+          {
+            "titulo": "Spec and tasks",
+            "texto": "Writes the specification and a list of small tasks with acceptance criteria."
+          },
+          {
+            "titulo": "One agent with skills",
+            "texto": "A single agent loads what each task needs, and a read-only reviewer checks the result."
+          },
+          {
+            "titulo": "Clear permissions",
+            "texto": "You choose how much autonomy it has. It protects keys and .env files, and asks before pushing to the main branch."
+          },
+          {
+            "titulo": "Checks",
+            "texto": "Sets up scripts to verify the work and pick the next task."
+          },
+          {
+            "titulo": "Existing projects",
+            "texto": "Also works in an existing repository and can upgrade an earlier harness without deleting your documents."
+          }
+        ]
+      }
+    }
+  },
   "pulso": {
     "idioma": "es",
     "titular": "Aprende bajo y armonía jazz desde la primera cuerda al aire.",

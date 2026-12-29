@@ -103,7 +103,7 @@ func asegurarAccesoDeAppInstalada(app AppCatalogo) error {
 // anteriores y para las apps que se instalaron fuera de la sesión actual de Codex.
 func asegurarAccesosDeAppsInstaladas(cat Catalogo) {
 	for _, app := range cat.Apps {
-		if app.Ejemplo {
+		if app.Ejemplo || app.Skill != "" { // un skill no es un programa: no lleva acceso directo
 			continue
 		}
 		if _, instalada := ejecutableInstalado(app); !instalada {

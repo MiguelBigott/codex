@@ -76,6 +76,7 @@ func (s *servidor) handler() http.Handler {
 	}
 	mux.HandleFunc("/api/instalar", conID(s.l.Instalar))
 	mux.HandleFunc("/api/desinstalar", conID(s.l.Desinstalar))
+	mux.HandleFunc("/api/skill/reemplazar", conID(s.l.ReemplazarSkill))
 	mux.HandleFunc("/api/abrir", conID(s.l.Abrir))
 	mux.HandleFunc("/api/launcher/actualizar", s.post(func(w http.ResponseWriter, r *http.Request) {
 		if err := s.l.ActualizarLauncher(); err != nil {

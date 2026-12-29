@@ -71,6 +71,9 @@ func coincideNombre(registrado, nombre string) bool {
 
 // instalada busca la app en Windows por su nombre actual y, si no está, por los anteriores.
 func (a AppCatalogo) instalada() *Instalada {
+	if a.Skill != "" {
+		return a.skillInstalado() // un skill no está en el registro de Windows
+	}
 	for _, nombre := range append([]string{a.Registro()}, a.NombresAnteriores...) {
 		if inst := buscarInstalada(nombre); inst != nil {
 			return inst

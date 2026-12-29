@@ -3,6 +3,13 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [Sin publicar]
+
+### Añadido
+- Codex también instala skills para agentes. El primero es Harness Grill, de Mauricio Poblete, en la sección Codex: te entrevista sobre tu idea y prepara el proyecto para que Claude Code trabaje con orden.
+- Los skills se instalan, se actualizan y se quitan como una app más. «Usar» muestra la frase para pedírselo al agente y la copia.
+- Si ya tenías una carpeta con el nombre del skill, Codex pregunta antes de reemplazarla. Las carpetas con cambios tuyos se guardan aparte, no se borran.
+
 ## [0.5.12] - 2026-12-28
 
 ### Cambiado

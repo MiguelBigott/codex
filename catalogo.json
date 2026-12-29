@@ -278,6 +278,58 @@
       "conVentana": true
     },
     {
+      "id": "harness-grill",
+      "nombre": "Harness Grill",
+      "sufijo": "",
+      "descripcion": "Convierte tu idea en un proyecto listo para agentes",
+      "similar": "Te entrevista y prepara tareas, permisos y revisión para Claude Code y otros agentes",
+      "color": "#e63b19",
+      "categoria": "codex",
+      "repo": "mauricloudz/harness-grill",
+      "web": "https://mauricloudz.github.io/harness-grill/",
+      "autor": "Mauricio Poblete",
+      "icono": "https://raw.githubusercontent.com/mauricloudz/harness-grill/HEAD/docs/assets/favicon.svg",
+      "traducciones": {
+        "en": {
+          "descripcion": "Turns your idea into an agent-ready project",
+          "similar": "Interviews you and sets up tasks, permissions and review for Claude Code and other agents",
+          "frase": "Use the harness-grill skill to interview me about my project idea and set up its agentic harness."
+        },
+        "fr": {
+          "descripcion": "Transforme votre idée en projet prêt pour les agents",
+          "similar": "Vous interroge et prépare tâches, autorisations et revue pour Claude Code et d'autres agents",
+          "frase": "Utilise le skill harness-grill pour m'interroger sur l'idée de mon projet et préparer son harnais agentique."
+        },
+        "de": {
+          "descripcion": "Macht aus deiner Idee ein Projekt für Agenten",
+          "similar": "Befragt dich und richtet Aufgaben, Rechte und Prüfung für Claude Code und andere Agenten ein",
+          "frase": "Verwende den Skill harness-grill, um mich zu meiner Projektidee zu befragen und das agentische Harness einzurichten."
+        },
+        "ru": {
+          "descripcion": "Превращает идею в проект, готовый для агентов",
+          "similar": "Расспрашивает вас и готовит задачи, права и проверку для Claude Code и других агентов",
+          "frase": "Используй скилл harness-grill: расспроси меня об идее проекта и подготовь для него агентную обвязку."
+        },
+        "pt": {
+          "descripcion": "Transforma sua ideia em um projeto pronto para agentes",
+          "similar": "Entrevista você e prepara tarefas, permissões e revisão para o Claude Code e outros agentes",
+          "frase": "Use a skill harness-grill para me entrevistar sobre a ideia do meu projeto e preparar seu harness agêntico."
+        },
+        "zh": {
+          "descripcion": "把你的想法变成适合智能体开发的项目",
+          "similar": "通过提问为 Claude Code 等智能体准备任务、权限和审查",
+          "frase": "使用 harness-grill 技能，就我的项目想法向我提问，并为它搭建智能体开发框架。"
+        },
+        "ja": {
+          "descripcion": "アイデアをエージェント対応のプロジェクトに",
+          "similar": "質問しながら、Claude Code などのエージェント向けにタスク、権限、レビューを準備します",
+          "frase": "harness-grill スキルを使って、プロジェクトのアイデアについて私に質問し、エージェント用のハーネスを準備してください。"
+        }
+      },
+      "skill": "skills/harness-grill",
+      "frase": "Usa el skill harness-grill para entrevistarme sobre la idea de mi proyecto y preparar su arnés agéntico."
+    },
+    {
       "id": "photocraft",
       "nombre": "Photo",
       "sufijo": "Craft",

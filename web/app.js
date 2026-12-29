@@ -72,6 +72,7 @@ function haceCuanto(iso) {
 // Descripción y lema de una app en el idioma elegido (si no hay traducción, en español).
 const descripcion = (a) => a.traducciones?.[idiomaActual]?.descripcion || a.descripcion;
 const similar = (a) => a.traducciones?.[idiomaActual]?.similar || a.similar;
+const frase = (a) => a.traducciones?.[idiomaActual]?.frase || a.frase;
 
 /* ---------------- Colores por app ---------------- */
 
@@ -158,8 +159,11 @@ function iconoApp(a) {
 
 const nombreCompleto = (a) => a.nombre + a.sufijo;
 
+const etiquetaSkill = (a) => (a.skill ? el("span", { class: "etiqueta-skill", text: "Skill" }) : null);
+
 function nombreApp(a, etiqueta = "h3") {
-  return el(etiqueta, { class: "nombre", text: nombreCompleto(a) });
+  // En la losa la etiqueta va junto al autor: al lado del nombre no cabe.
+  return el(etiqueta, { class: "nombre" }, nombreCompleto(a), etiqueta === "h3" ? null : etiquetaSkill(a));
 }
 
 // Estado en una línea de texto de color, bajo el nombre (o el avance de la tarea en curso).
@@ -168,7 +172,7 @@ function estadoTexto(a) {
     const pct = a.tarea.progreso >= 0 && a.tarea.texto === "descargando" ? ` ${Math.round(a.tarea.progreso * 100)} %` : "";
     return el("p", { class: "estado estado-tarea", text: `${t("tarea." + a.tarea.texto)}${pct}` });
   }
-  return el("p", { class: `estado estado-${a.estado}`, text: t("estado." + a.estado) });
+  return el("p", { class: `estado estado-${a.estado}`, text: t(a.skill && a.estado === "instalada" ? "estado.skill" : "estado." + a.estado) });
 }
 
 // Versión y fecha. En actualización se muestra la versión que se va a instalar. La fecha es la de
@@ -202,6 +206,13 @@ function botonPrincipal(a) {
     boton.disabled = false;
     refrescar();
   };
+  // Si ya hay una carpeta con el nombre del skill que Codex no puso, primero se pregunta.
+  if (a.carpetaAjena && (a.estado === "disponible" || a.estado === "actualizacion")) {
+    return el("button", { class: "boton boton-accion", type: "button", onclick: () => preguntarReemplazo(a) }, el("span", { text: t(a.estado === "disponible" ? "instalar" : "actualizar") }));
+  }
+  if (a.skill && a.estado === "instalada") {
+    return el("button", { class: "boton boton-abrir", type: "button", onclick: () => mostrarUso(a) }, el("span", { text: t("skill.boton") }));
+  }
   switch (a.estado) {
     case "instalada": return el("button", { class: "boton boton-abrir", type: "button", onclick: accion("/api/abrir") }, el("span", { text: t("abrir") }));
     case "actualizacion":
@@ -245,7 +256,7 @@ function losa(a) {
       el("div", { class: "losa-nombre" }, nombreApp(a), estadoTexto(a)),
       enlaceGitHub(a, "losa-enlace")),
     el("p", { class: "losa-desc", text: descripcion(a) }),
-    a.autor && a.categoria !== "artcraft" ? el("p", { class: "autor", text: t("de", { autor: a.autor }) }) : null,
+    a.autor && a.categoria !== "artcraft" ? el("p", { class: "autor" }, t("de", { autor: a.autor }), etiquetaSkill(a)) : null,
     errorApp(a),
     el("div", { class: "losa-pie" },
       botonPrincipal(a),
@@ -599,11 +610,12 @@ function cerrarMenu() { $("#menu").hidden = true; }
 function abrirMenu(a, boton) {
   const menu = $("#menu");
   const opciones = [];
+  if (a.skill && a.instalada) opciones.push([t("skill.usar"), () => mostrarUso(a)]);
   if (a.ultima?.notas) opciones.push([t("menu.notas"), () => abrirEnlace(a.ultima.notas)]);
   if (a.urlRepo) opciones.push([t("menu.github"), () => abrirEnlace(a.urlRepo)]);
   if (a.web) opciones.push([t("menu.sitio"), () => abrirEnlace(a.web)]);
   if (a.instalada && !a.tarea) {
-    if (a.ultima?.instalador && !a.instalarDesdeWeb) opciones.push([t("menu.reinstalar"), () => api("/api/instalar", { id: a.id }).then(refrescar, (e) => avisar(e.message, true))]);
+    if (a.ultima?.instalador && !a.instalarDesdeWeb) opciones.push([t("menu.reinstalar"), () => a.carpetaAjena ? preguntarReemplazo(a) : api("/api/instalar", { id: a.id }).then(refrescar, (e) => avisar(e.message, true))]);
     opciones.push([t("menu.desinstalar"), () => api("/api/desinstalar", { id: a.id }).then(refrescar, (e) => avisar(e.message, true)), true]);
   }
   if (!opciones.length) opciones.push([t("menu.sinOpciones"), null]);
@@ -621,6 +633,7 @@ document.addEventListener("click", (ev) => {
   if (!$("#menu").hidden && !ev.target.closest("#menu, .boton-cuadro")) cerrarMenu();
 });
 document.addEventListener("keydown", (ev) => {
+  if ($("#dialogo")) return; // el diálogo abierto atiende su teclado
   if (ev.key === "Escape") {
     if (!$("#menu").hidden) return cerrarMenu();
     if (ui.detalle) return cerrarDetalles();
@@ -632,6 +645,54 @@ document.addEventListener("keydown", (ev) => {
     if (ev.key === "ArrowRight") navegarDetalles(1);
   }
 });
+
+/* ---------------- Diálogos ----------------
+   Los usan los skills: «Cómo usarlo» (la frase para pegar en el agente) y la pregunta antes de
+   reemplazar una carpeta que Codex no instaló. */
+
+function abrirDialogo(titulo, cuerpo, acciones) {
+  $("#dialogo")?.remove();
+  const d = el("dialog", { id: "dialogo", class: "dialogo", "aria-labelledby": "dialogo-titulo" },
+    el("h2", { id: "dialogo-titulo", text: titulo }), cuerpo, el("div", { class: "dialogo-acciones" }, acciones));
+  d.addEventListener("close", () => d.remove());
+  // Un clic fuera (en el velo, que es del propio <dialog>) lo cierra.
+  d.addEventListener("mousedown", (ev) => {
+    const r = d.getBoundingClientRect();
+    if (ev.target === d && (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom)) d.close();
+  });
+  document.body.append(d);
+  d.showModal();
+  return d;
+}
+
+async function copiar(texto, nodo) {
+  try { await navigator.clipboard.writeText(texto); return true; } catch { /* sin permiso: se copia lo seleccionado */ }
+  getSelection().selectAllChildren(nodo);
+  return document.execCommand("copy");
+}
+
+function mostrarUso(a) {
+  const texto = el("p", { class: "dialogo-frase", text: frase(a) });
+  const boton = el("button", { type: "button", class: "boton boton-abrir", autofocus: true, onclick: async () => {
+    if (await copiar(frase(a), texto)) boton.firstChild.textContent = t("skill.copiada");
+  } }, el("span", { text: t("skill.copiar") }));
+  const cerrar = el("button", { type: "button", class: "boton boton-neutro", onclick: () => $("#dialogo").close() }, el("span", { text: t("cerrar") }));
+  abrirDialogo(t("skill.titulo", { app: nombreCompleto(a) }), [
+    el("ol", { class: "dialogo-pasos" }, el("li", { text: t("skill.paso1") }), el("li", { text: t("skill.paso2") })),
+    texto,
+    a.carpetaSkill ? el("p", { class: "dialogo-nota", text: t("skill.carpeta", { carpeta: a.carpetaSkill }) }) : null,
+  ], [cerrar, boton]);
+}
+
+function preguntarReemplazo(a) {
+  const cancelar = el("button", { type: "button", class: "boton boton-neutro", autofocus: true, onclick: () => $("#dialogo").close() }, el("span", { text: t("skill.cancelar") }));
+  const reemplazar = el("button", { type: "button", class: "boton boton-accion", onclick: async () => {
+    $("#dialogo").close();
+    try { await api("/api/skill/reemplazar", { id: a.id }); } catch (e) { avisar(e.message, true); }
+    refrescar();
+  } }, el("span", { text: t("skill.reemplazar") }));
+  abrirDialogo(t("skill.ajena", { app: nombreCompleto(a) }), [el("p", { text: t("skill.ajenaTexto", { carpeta: a.carpetaAjena }) })], [cancelar, reemplazar]);
+}
 
 /* ---------------- Panel de detalles ----------------
    Al hacer clic en una app (fuera de sus botones) se abre su página: titular, descripción,
@@ -883,9 +944,9 @@ function pintarDetalles() {
           el("dl", { class: "det-datos" }, [
             [t("det.version"), ultima?.version || "—"],
             [t("det.publicada"), ultima?.fecha ? formatoFecha(ultima.fecha) : "—"],
-            [t("det.descarga"), tamano],
+            !a.skill && [t("det.descarga"), tamano],
             [t("det.plataformas"), d?.plataformas || "Windows"],
-          ].map(([k, v]) => el("div", {}, el("dt", { text: k }), el("dd", { text: v })))),
+          ].filter(Boolean).map(([k, v]) => el("div", {}, el("dt", { text: k }), el("dd", { text: v })))),
           el("h3", { class: "det-h", text: t("det.novedades") }),
           notas,
           ultima?.notas ? el("button", { type: "button", class: "det-registro", text: t("det.registro"), onclick: () => abrirEnlace(ultima.notas) }) : null))));

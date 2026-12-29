@@ -86,6 +86,11 @@ const TEXTOS = {
     "sinConexionGitHub": "Sin conexión con GitHub", "respuestaIlegible": "Respuesta de GitHub ilegible",
     "sinSuma": "El instalador no aparece en el archivo de sumas",
     "peticionInvalida": "Petición inválida.", "accesoDenegado": "Acceso denegado.", "enlaceNoPermitido": "Enlace no permitido.",
+    // Skills
+    "estado.skill": "Instalado · al día", "skill.usar": "Cómo usarlo", "skill.boton": "Usar", "skill.titulo": "Cómo usar {app}", "skill.paso1": "Abre tu proyecto en Claude Code, en una sesión nueva.",
+    "skill.paso2": "Pega esta frase y envíala:", "skill.copiar": "Copiar frase", "skill.copiada": "Copiada", "skill.carpeta": "Instalado en {carpeta}",
+    "skill.ajena": "Ya tienes una carpeta de {app}", "skill.ajenaTexto": "Codex no instaló {carpeta}. Si la reemplazas, la tuya no se borra: se guarda aparte.", "skill.reemplazar": "Reemplazar", "skill.cancelar": "Cancelar",
+    "skillAjeno": "Ya existe {carpeta} y Codex no la instaló, así que no la cambió.", "skillNoCoincide": "{app}: los archivos descargados no coinciden con los publicados en GitHub; no se instaló.", "skillRespaldado": "{app} se instaló. Tu carpeta anterior quedó en {carpeta}.", "skillQuitadoRespaldo": "{app} se desinstaló. Como tenía cambios tuyos, la carpeta quedó en {carpeta}.",
   },
 
   en: {
@@ -157,6 +162,11 @@ const TEXTOS = {
     "sinConexionGitHub": "No connection to GitHub", "respuestaIlegible": "Unreadable response from GitHub",
     "sinSuma": "The installer isn't listed in the checksums file",
     "peticionInvalida": "Invalid request.", "accesoDenegado": "Access denied.", "enlaceNoPermitido": "Link not allowed.",
+    // Skills
+    "estado.skill": "Installed · up to date", "skill.usar": "How to use it", "skill.boton": "Use", "skill.titulo": "How to use {app}", "skill.paso1": "Open your project in Claude Code, in a new session.",
+    "skill.paso2": "Paste this sentence and send it:", "skill.copiar": "Copy sentence", "skill.copiada": "Copied", "skill.carpeta": "Installed in {carpeta}",
+    "skill.ajena": "You already have a folder for {app}", "skill.ajenaTexto": "Codex did not install {carpeta}. If you replace it, yours is not deleted: it is kept aside.", "skill.reemplazar": "Replace", "skill.cancelar": "Cancel",
+    "skillAjeno": "{carpeta} already exists and Codex did not install it, so it was left unchanged.", "skillNoCoincide": "{app}: the downloaded files do not match the ones published on GitHub; it was not installed.", "skillRespaldado": "{app} was installed. Your previous folder is now in {carpeta}.", "skillQuitadoRespaldo": "{app} was uninstalled. It had changes of yours, so the folder is now in {carpeta}.",
   },
 
   fr: {
@@ -228,6 +238,11 @@ const TEXTOS = {
     "sinConexionGitHub": "Pas de connexion à GitHub", "respuestaIlegible": "Réponse de GitHub illisible",
     "sinSuma": "Le programme d'installation ne figure pas dans le fichier des sommes",
     "peticionInvalida": "Requête invalide.", "accesoDenegado": "Accès refusé.", "enlaceNoPermitido": "Lien non autorisé.",
+    // Skills
+    "estado.skill": "Installé · à jour", "skill.usar": "Comment l'utiliser", "skill.boton": "Utiliser", "skill.titulo": "Comment utiliser {app}", "skill.paso1": "Ouvrez votre projet dans Claude Code, dans une nouvelle session.",
+    "skill.paso2": "Collez cette phrase et envoyez-la :", "skill.copiar": "Copier la phrase", "skill.copiada": "Copiée", "skill.carpeta": "Installé dans {carpeta}",
+    "skill.ajena": "Vous avez déjà un dossier pour {app}", "skill.ajenaTexto": "Codex n'a pas installé {carpeta}. Si vous le remplacez, le vôtre n'est pas supprimé : il est mis de côté.", "skill.reemplazar": "Remplacer", "skill.cancelar": "Annuler",
+    "skillAjeno": "{carpeta} existe déjà et Codex ne l'a pas installé ; il n'a donc pas été modifié.", "skillNoCoincide": "{app} : les fichiers téléchargés ne correspondent pas à ceux publiés sur GitHub ; rien n'a été installé.", "skillRespaldado": "{app} a été installé. Votre dossier précédent se trouve dans {carpeta}.", "skillQuitadoRespaldo": "{app} a été désinstallé. Comme il contenait vos modifications, le dossier se trouve dans {carpeta}.",
   },
 
   de: {
@@ -299,6 +314,11 @@ const TEXTOS = {
     "sinConexionGitHub": "Keine Verbindung zu GitHub", "respuestaIlegible": "Unlesbare Antwort von GitHub",
     "sinSuma": "Der Installer ist nicht in der Prüfsummendatei aufgeführt",
     "peticionInvalida": "Ungültige Anfrage.", "accesoDenegado": "Zugriff verweigert.", "enlaceNoPermitido": "Link nicht erlaubt.",
+    // Skills
+    "estado.skill": "Installiert · aktuell", "skill.usar": "So geht's", "skill.boton": "Nutzen", "skill.titulo": "So verwendest du {app}", "skill.paso1": "Öffne dein Projekt in Claude Code in einer neuen Sitzung.",
+    "skill.paso2": "Füge diesen Satz ein und sende ihn:", "skill.copiar": "Satz kopieren", "skill.copiada": "Kopiert", "skill.carpeta": "Installiert in {carpeta}",
+    "skill.ajena": "Du hast schon einen Ordner für {app}", "skill.ajenaTexto": "Codex hat {carpeta} nicht installiert. Wenn du ihn ersetzt, wird deiner nicht gelöscht, sondern beiseitegelegt.", "skill.reemplazar": "Ersetzen", "skill.cancelar": "Abbrechen",
+    "skillAjeno": "{carpeta} gibt es bereits und wurde nicht von Codex installiert; der Ordner blieb unverändert.", "skillNoCoincide": "{app}: Die heruntergeladenen Dateien stimmen nicht mit denen auf GitHub überein; nichts wurde installiert.", "skillRespaldado": "{app} wurde installiert. Dein bisheriger Ordner liegt jetzt in {carpeta}.", "skillQuitadoRespaldo": "{app} wurde deinstalliert. Wegen deiner Änderungen liegt der Ordner jetzt in {carpeta}.",
   },
 
   ru: {
@@ -370,6 +390,11 @@ const TEXTOS = {
     "sinConexionGitHub": "Нет подключения к GitHub", "respuestaIlegible": "Не удалось прочитать ответ GitHub",
     "sinSuma": "Установщика нет в файле контрольных сумм",
     "peticionInvalida": "Неверный запрос.", "accesoDenegado": "Доступ запрещён.", "enlaceNoPermitido": "Ссылка не разрешена.",
+    // Skills
+    "estado.skill": "Установлено · актуально", "skill.usar": "Как использовать", "skill.boton": "Начать", "skill.titulo": "Как использовать {app}", "skill.paso1": "Откройте свой проект в Claude Code в новой сессии.",
+    "skill.paso2": "Вставьте эту фразу и отправьте её:", "skill.copiar": "Копировать фразу", "skill.copiada": "Скопировано", "skill.carpeta": "Установлено в {carpeta}",
+    "skill.ajena": "У вас уже есть папка {app}", "skill.ajenaTexto": "Папку {carpeta} установил не Codex. Если её заменить, ваша не удалится: она сохранится отдельно.", "skill.reemplazar": "Заменить", "skill.cancelar": "Отмена",
+    "skillAjeno": "{carpeta} уже существует, и её установил не Codex, поэтому она не изменена.", "skillNoCoincide": "{app}: загруженные файлы не совпадают с опубликованными на GitHub; установка не выполнена.", "skillRespaldado": "{app} установлено. Ваша прежняя папка теперь в {carpeta}.", "skillQuitadoRespaldo": "{app} удалено. В папке были ваши изменения, поэтому она сохранена в {carpeta}.",
   },
 
   pt: {
@@ -441,6 +466,11 @@ const TEXTOS = {
     "sinConexionGitHub": "Sem conexão com o GitHub", "respuestaIlegible": "Resposta ilegível do GitHub",
     "sinSuma": "O instalador não aparece no arquivo de somas",
     "peticionInvalida": "Solicitação inválida.", "accesoDenegado": "Acesso negado.", "enlaceNoPermitido": "Link não permitido.",
+    // Skills
+    "estado.skill": "Instalado · atualizado", "skill.usar": "Como usar", "skill.boton": "Usar", "skill.titulo": "Como usar {app}", "skill.paso1": "Abra seu projeto no Claude Code, em uma nova sessão.",
+    "skill.paso2": "Cole esta frase e envie:", "skill.copiar": "Copiar frase", "skill.copiada": "Copiada", "skill.carpeta": "Instalado em {carpeta}",
+    "skill.ajena": "Você já tem uma pasta de {app}", "skill.ajenaTexto": "O Codex não instalou {carpeta}. Se você a substituir, a sua não será apagada: ela fica guardada à parte.", "skill.reemplazar": "Substituir", "skill.cancelar": "Cancelar",
+    "skillAjeno": "{carpeta} já existe e não foi instalada pelo Codex, então não foi alterada.", "skillNoCoincide": "{app}: os arquivos baixados não coincidem com os publicados no GitHub; não foi instalado.", "skillRespaldado": "{app} foi instalado. Sua pasta anterior ficou em {carpeta}.", "skillQuitadoRespaldo": "{app} foi desinstalado. Como tinha alterações suas, a pasta ficou em {carpeta}.",
   },
 
   zh: {
@@ -512,6 +542,11 @@ const TEXTOS = {
     "sinConexionGitHub": "无法连接 GitHub", "respuestaIlegible": "无法读取 GitHub 的响应",
     "sinSuma": "校验和文件中没有该安装程序",
     "peticionInvalida": "请求无效。", "accesoDenegado": "拒绝访问。", "enlaceNoPermitido": "不允许打开此链接。",
+    // Skills
+    "estado.skill": "已安装 · 最新", "skill.usar": "使用方法", "skill.boton": "使用", "skill.titulo": "如何使用 {app}", "skill.paso1": "在 Claude Code 中打开你的项目，并新建会话。",
+    "skill.paso2": "粘贴这句话并发送：", "skill.copiar": "复制这句话", "skill.copiada": "已复制", "skill.carpeta": "安装在 {carpeta}",
+    "skill.ajena": "你已经有 {app} 的文件夹", "skill.ajenaTexto": "{carpeta} 不是由 Codex 安装的。替换后，你原来的文件夹不会被删除，而是另外保存。", "skill.reemplazar": "替换", "skill.cancelar": "取消",
+    "skillAjeno": "{carpeta} 已存在，且不是由 Codex 安装的，因此未作更改。", "skillNoCoincide": "{app}：下载的文件与 GitHub 上发布的不一致，未安装。", "skillRespaldado": "{app} 已安装。你原来的文件夹已移到 {carpeta}。", "skillQuitadoRespaldo": "{app} 已卸载。其中有你的改动，因此文件夹保存在 {carpeta}。",
   },
 
   ja: {
@@ -583,6 +618,11 @@ const TEXTOS = {
     "sinConexionGitHub": "GitHub に接続できません", "respuestaIlegible": "GitHub の応答を読み取れません",
     "sinSuma": "チェックサムファイルにインストーラーが含まれていません",
     "peticionInvalida": "無効なリクエストです。", "accesoDenegado": "アクセスが拒否されました。", "enlaceNoPermitido": "このリンクは開けません。",
+    // Skills
+    "estado.skill": "インストール済み · 最新", "skill.usar": "使い方", "skill.boton": "使う", "skill.titulo": "{app} の使い方", "skill.paso1": "Claude Code でプロジェクトを開き、新しいセッションを始めます。",
+    "skill.paso2": "この文を貼り付けて送信します：", "skill.copiar": "文をコピー", "skill.copiada": "コピーしました", "skill.carpeta": "インストール先：{carpeta}",
+    "skill.ajena": "{app} のフォルダーがすでにあります", "skill.ajenaTexto": "{carpeta} は Codex がインストールしたものではありません。置き換えても、元のフォルダーは削除されず別の場所に保存されます。", "skill.reemplazar": "置き換える", "skill.cancelar": "キャンセル",
+    "skillAjeno": "{carpeta} はすでに存在し、Codex がインストールしたものではないため、変更しませんでした。", "skillNoCoincide": "{app}：ダウンロードしたファイルが GitHub で公開されているものと一致しないため、インストールしませんでした。", "skillRespaldado": "{app} をインストールしました。以前のフォルダーは {carpeta} にあります。", "skillQuitadoRespaldo": "{app} をアンインストールしました。変更が含まれていたため、フォルダーは {carpeta} に保存しました。",
   },
 };
 

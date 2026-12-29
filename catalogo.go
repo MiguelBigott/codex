@@ -4,6 +4,8 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"path"
+	"path/filepath"
 	"strings"
 )
 
@@ -88,11 +90,17 @@ type AppCatalogo struct {
 	// AccesoDirecto: nombre del acceso directo que crea su propio setup, si no es el de la app,
 	// para no dejar dos en el escritorio.
 	AccesoDirecto string `json:"accesoDirecto,omitempty"`
+	// Skill: carpeta del skill dentro del repo («skills/harness-grill»). No es un programa: Codex
+	// copia esa carpeta donde la leen Claude Code y los demás agentes (skill.go).
+	Skill string `json:"skill,omitempty"`
+	// Frase: lo que se le pide al agente para usar el skill; se muestra en «Cómo usarlo».
+	Frase string `json:"frase,omitempty"`
 }
 
 type Traduccion struct {
 	Descripcion string `json:"descripcion,omitempty"`
 	Similar     string `json:"similar,omitempty"`
+	Frase       string `json:"frase,omitempty"`
 }
 
 func (a AppCatalogo) EsMSI() bool { return strings.EqualFold(a.Formato, "msi") }
@@ -166,6 +174,9 @@ func cargarCatalogo() (Catalogo, error) {
 		}
 		if a.InstalarDesdeWeb && !strings.HasPrefix(a.Web, "https://") {
 			return c, fmt.Errorf("catálogo: %s se instala desde su web, pero no tiene una web https", a.ID)
+		}
+		if a.Skill != "" && (a.Repo == "" || a.Formato != "" || a.Frase == "" || path.Clean(a.Skill) != a.Skill || !filepath.IsLocal(a.Skill) || a.Skill == ".") {
+			return c, fmt.Errorf("catálogo: al skill %s le falta el repo o la frase, o su carpeta no es válida", a.ID)
 		}
 		ids[a.ID] = true
 	}

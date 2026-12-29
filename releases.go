@@ -255,20 +255,28 @@ type releaseGitHub struct {
 // ultimaRelease consulta /releases/latest del repositorio y elige el instalador según el
 // formato: setup .exe (NSIS) o .msi. Con betas, mira también las versiones beta.
 func ultimaRelease(repo string, msi, betas bool, archivo string) (*Release, error) {
+	if betas {
+		cacheRel.mu.Lock()
+		previa, pausa := cacheRel.datos[repo], cacheRel.limiteHasta
+		cacheRel.mu.Unlock()
+		return releaseConBetas(repo, msi, archivo, previa, pausa)
+	}
+	return consultarUltima(repo, (*Release).completa, func(gh releaseGitHub) *Release { return releaseDe(gh, msi, archivo) })
+}
+
+// consultarUltima pide la última versión estable y la arma con armar. Si la etiqueta es la misma
+// que ya se conocía y está completa, no gasta la API.
+func consultarUltima(repo string, completa func(*Release) bool, armar func(releaseGitHub) *Release) (*Release, error) {
 	cacheRel.mu.Lock()
 	previa := cacheRel.datos[repo]
 	pausa := cacheRel.limiteHasta
 	cacheRel.mu.Unlock()
 
-	if betas {
-		return releaseConBetas(repo, msi, archivo, previa, pausa)
-	}
-
 	// Primero la página pública (gratis): si la etiqueta es la misma, no hace falta la API.
 	if etiqueta, err := etiquetaPublica(repo); err == nil {
 		// Muchas apps publican la versión y suben su instalador un rato después: mientras falte,
 		// se vuelve a preguntar.
-		if previa.Release != nil && previa.Release.Tag == etiqueta && previa.ConCambios && previa.Release.completa() {
+		if previa.Release != nil && previa.Release.Tag == etiqueta && previa.ConCambios && completa(previa.Release) {
 			return previa.Release, nil
 		}
 	} else if errors.Is(err, errSinVersiones) {
@@ -295,7 +303,7 @@ func ultimaRelease(repo string, msi, betas bool, archivo string) (*Release, erro
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 4<<20)).Decode(&gh); err != nil {
 		return nil, msj("respuestaIlegible")
 	}
-	rel = releaseDe(gh, msi, archivo)
+	rel = armar(gh)
 	cacheRel.mu.Lock()
 	cacheRel.datos[repo] = entradaCache{ETag: resp.Header.Get("ETag"), Release: rel, Cambios: recortarCambios(gh.Cuerpo), ConCambios: true}
 	cacheRel.mu.Unlock()

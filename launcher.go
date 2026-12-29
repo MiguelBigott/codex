@@ -164,6 +164,8 @@ func (l *Launcher) Revisar() {
 			rel, err = releaseDeManifiesto(app) // versiones fuera de GitHub (solo para mostrar)
 		} else if app.EstadoOficial != "" {
 			rel, err = releaseOficial(app) // instalador en el servidor de la app, con su suma
+		} else if app.Skill != "" {
+			rel, err = releaseSkill(app) // el código de su última versión
 		} else {
 			rel, err = ultimaRelease(app.Repo, app.EsMSI(), app.Betas, app.ArchivoInstalador)
 		}
@@ -198,6 +200,9 @@ type EstadoApp struct {
 	Error            *Mensaje `json:"error"`
 	Tarea            *Tarea   `json:"tarea"`
 	URLRepoGitHub    string   `json:"urlRepo"`
+	// Solo skills: dónde lo instaló Codex, y la carpeta con su nombre que puso otro.
+	CarpetaSkill string `json:"carpetaSkill,omitempty"`
+	CarpetaAjena string `json:"carpetaAjena,omitempty"`
 }
 
 type EstadoLauncher struct {
@@ -221,9 +226,13 @@ type EstadoLauncher struct {
 func (l *Launcher) Estado() EstadoLauncher {
 	// El registro se lee fuera del candado: puede tardar unos milisegundos.
 	inst := map[string]*Instalada{}
+	ajenas := map[string]string{}
 	for _, app := range l.cat.Apps {
 		if !app.Ejemplo {
 			inst[app.ID] = app.instalada()
+		}
+		if app.Skill != "" {
+			ajenas[app.ID] = app.skillAjeno()
 		}
 	}
 	l.mu.Lock()
@@ -243,7 +252,11 @@ func (l *Launcher) Estado() EstadoLauncher {
 		ea := EstadoApp{AppCatalogo: app, Ultima: l.releases[app.ID], Error: l.errores[app.ID], Tarea: l.tareas[app.ID], URLRepoGitHub: app.URLRepo()}
 		if i := inst[app.ID]; i != nil {
 			ea.Instalada, ea.VersionInstalada = true, i.Version
+			if app.Skill != "" {
+				ea.CarpetaSkill = i.Carpeta
+			}
 		}
+		ea.CarpetaAjena = ajenas[app.ID]
 		ea.Estado = ea.estado()
 		e.Apps = append(e.Apps, ea)
 	}
@@ -337,6 +350,9 @@ func (l *Launcher) Instalar(id string) error {
 	// Las que se instalan desde su web nunca se descargan, aunque quede una versión vieja guardada.
 	if !ok || app.Ejemplo || app.InstalarDesdeWeb {
 		return msj("appNoDisponible")
+	}
+	if app.Skill != "" {
+		return l.instalarSkill(id, false)
 	}
 	l.mu.Lock()
 	rel := l.releases[id]
@@ -442,6 +458,9 @@ func (l *Launcher) Desinstalar(id string) error {
 	if !ok {
 		return msj("appDesconocida")
 	}
+	if app.Skill != "" {
+		return l.desinstalarSkill(app)
+	}
 	inst := app.instalada()
 	if inst == nil || inst.Desinstalar == "" {
 		return msj("appNoInstalada")
@@ -502,6 +521,9 @@ func (l *Launcher) Abrir(id string) error {
 	app, ok := l.app(id)
 	if !ok {
 		return msj("appDesconocida")
+	}
+	if app.Skill != "" {
+		return msj("appNoDisponible") // se usa desde el agente; la interfaz muestra «Cómo usarlo»
 	}
 	inst := app.instalada()
 	if inst == nil {
