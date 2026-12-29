@@ -283,12 +283,12 @@
       "sufijo": "",
       "descripcion": "Convierte tu idea en un proyecto listo para agentes",
       "similar": "Te entrevista y prepara tareas, permisos y revisión para Claude Code y otros agentes",
-      "color": "#e63b19",
+      "color": "#c8483a",
       "categoria": "codex",
       "repo": "mauricloudz/harness-grill",
       "web": "https://mauricloudz.github.io/harness-grill/",
       "autor": "Mauricio Poblete",
-      "icono": "https://raw.githubusercontent.com/mauricloudz/harness-grill/HEAD/docs/assets/favicon.svg",
+      "icono": "https://raw.githubusercontent.com/MiguelBigott/codex/main/iconos/harness-grill.svg",
       "traducciones": {
         "en": {
           "descripcion": "Turns your idea into an agent-ready project",

@@ -3,6 +3,11 @@
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/). Cada una tiene su
 etiqueta `vX.Y.Z` y su página en [Releases](../../releases).
 
+## [Sin publicar]
+
+### Cambiado
+- Harness Grill lleva un icono con el estilo de la sección Codex: su collar sobre la parrilla, en pergamino, dorado y rojo.
+
 ## [0.6.0] - 2026-12-28
 
 ### Añadido
